@@ -1,0 +1,17 @@
+CTS Verification Report
+timestamp: 2026-06-29T16:13:39Z
+mode: local
+asset: phase3a-canonical-jpg
+filename: 1723784211493.jpg
+result: MANUAL_REQUIRED
+
+checks:
+- vps_file: PASS expected=exists actual=exists
+- http_status: PASS expected=200 actual=200
+- content_type: PASS expected=image/jpeg actual=image/jpeg
+- content_length: PASS expected=714850 actual=714850
+- x_archive_origin: PASS expected=absent actual=absent
+- body_sha256: PASS expected=3a459bb2276890dee91da1f697455017c0918e63403f6051f2e57759b1897501 actual=3a459bb2276890dee91da1f697455017c0918e63403f6051f2e57759b1897501
+- vps_access_log: MANUAL_REQUIRED expected=manual root log verification actual=not attempted by CTS
+
+notes: VPS access log requires root; CTS did not attempt sudo

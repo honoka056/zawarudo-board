@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "timestamp": "2026-06-29T16:09:16Z",
+    "mode": "range",
+    "asset_id": "phase3a-canonical-jpg",
+    "filename": "1723784211493.jpg",
+    "result": "SKIPPED",
+    "checks": [
+        {
+            "name": "mode",
+            "expected": "range",
+            "actual": "asset does not require range",
+            "status": "SKIPPED"
+        }
+    ],
+    "notes": "range mode skipped because asset range_required=false"
+}

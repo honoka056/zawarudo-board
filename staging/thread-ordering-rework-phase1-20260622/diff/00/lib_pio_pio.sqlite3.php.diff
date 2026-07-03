@@ -1,0 +1,30 @@
+--- /home/linne056/codex-test/projects/zawarudo-board/staging/thread-ordering-rework-phase1-20260622/original/00/lib/pio/pio.sqlite3.php	2026-05-31 22:33:12.541332553 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/thread-ordering-rework-phase1-20260622/patched/00/lib/pio/pio.sqlite3.php	2026-06-22 01:54:15.944814998 +0000
+@@ -373,10 +373,27 @@
+ 
+         $files = $this->removeAttachments($posts, true); // 先遞迴取得刪除文章及其回應附件清單
+         $params = str_repeat('?,', count($posts) - 1) . '?';
++        // [bump-rework] 刪除前先記下受影響的討論串首篇 (被刪回應所屬的 resto)
++        $affected = array();
++        $sthAff = $this->con->prepare("SELECT DISTINCT resto FROM {$this->tablename} WHERE no IN ($params) AND resto <> 0");
++        $sthAff->execute($posts);
++        while (($aff = $sthAff->fetch(PDO::FETCH_NUM)) !== false) {
++            $affected[] = (int)$aff[0];
++        }
+         $sth = $this->con->prepare("DELETE FROM {$this->tablename} WHERE no IN ($params) OR resto IN($params)");
+         if (!$sth->execute($posts)) {
+             $this->_error_handler('Delete old posts and replies failed', __LINE__);
+         }
++        // [bump-rework] 依剩餘文章重算 thread root 排序值，避免推文後刪除造成排序異常 (免新增欄位，沿用 time)
++        foreach (array_unique($affected) as $tid) {
++            $sel = $this->con->prepare("SELECT MAX(time) FROM {$this->tablename} WHERE no = :t OR resto = :t");
++            $sel->execute(array(':t' => $tid));
++            $maxtime = $sel->fetchColumn();
++            if ($maxtime !== false && $maxtime !== null) { // 首篇仍存在才重算
++                $upd = $this->con->prepare("UPDATE {$this->tablename} SET root = :root WHERE no = :t AND resto = 0");
++                $upd->execute(array(':root' => gmdate('Y-m-d H:i:s', (int)$maxtime), ':t' => $tid));
++            }
++        }
+         return $files;
+     }
+ 

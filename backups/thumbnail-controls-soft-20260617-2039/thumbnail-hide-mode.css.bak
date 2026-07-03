@@ -1,0 +1,56 @@
+#thumbnail-hide-mode-controls {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#thumbnail-hide-mode-controls button {
+  min-width: 2.4em;
+  height: 2.1em;
+  padding: 2px 7px;
+  border: 1px solid #789922;
+  border-radius: 2px;
+  background: #f0e0d6;
+  color: #800000;
+  font: 13px/1.2 sans-serif;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+#thumbnail-hide-mode-controls button:hover,
+#thumbnail-hide-mode-controls button:focus {
+  background: #ffffee;
+  outline: 1px solid #789922;
+}
+
+#thumbnail-hide-mode-toggle.is-active {
+  background: #d6daf0;
+  color: #000080;
+}
+
+.file-thumb img.thumbnail-hide-mode-placeholder {
+  object-fit: cover;
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  #thumbnail-hide-mode-controls {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(68px, calc(env(safe-area-inset-bottom) + 56px));
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  #thumbnail-hide-mode-controls button {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+  }
+}

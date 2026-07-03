@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "generated_at": "2026-06-29T00:00:00Z",
+  "base_url": "https://majeur.zawarudo.org",
+  "archive_prefix": "/virtuelles/archive/src",
+  "vps_root": "/srv/majeur/virtuelles/archive/src",
+  "nas_root": "/srv/ssd-public/zawarudo/virtuelles/archive/src",
+  "assets": [
+    {
+      "id": "phase3a-canonical-jpg",
+      "filename": "1723784211493.jpg",
+      "type": "image",
+      "extension": "jpg",
+      "content_type": "image/jpeg",
+      "size": 714850,
+      "sha256": "3a459bb2276890dee91da1f697455017c0918e63403f6051f2e57759b1897501",
+      "range_required": false,
+      "roles": ["local", "fallback", "content"]
+    }
+  ]
+}

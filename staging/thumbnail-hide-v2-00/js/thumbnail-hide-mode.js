@@ -1,0 +1,225 @@
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'thumbnailHideMode';
+  var PORTRAIT_PLACEHOLDER_SRC = 'assets/thumbnail-hide-portrait.webp';
+  var LANDSCAPE_PLACEHOLDER_SRC = 'assets/thumbnail-hide-landscape.webp';
+  var THUMB_SELECTOR = '.file-thumb img';
+  var CONTROLS_ID = 'thumbnail-hide-mode-controls';
+  var HIDE_BUTTON_ID = 'thumbnail-hide-mode-toggle';
+  var PLACEHOLDER_CLASS = 'thumbnail-hide-mode-placeholder';
+  var ENABLED_CLASS = 'thumbnail-hide-mode-enabled';
+  var pendingScan = false;
+
+  function readEnabled() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY) === 'true';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function writeEnabled(enabled) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, enabled ? 'true' : 'false');
+    } catch (e) {
+      // Storage can be unavailable in private mode; keep page behavior usable.
+    }
+  }
+
+  function getAbsoluteUrl(src) {
+    var link = document.createElement('a');
+    link.href = src;
+    return link.href;
+  }
+
+  function isPlaceholderSrc(src) {
+    var url = getAbsoluteUrl(src || '');
+    return url === getAbsoluteUrl(PORTRAIT_PLACEHOLDER_SRC) ||
+      url === getAbsoluteUrl(LANDSCAPE_PLACEHOLDER_SRC);
+  }
+
+  function getDisplayedSize(img) {
+    var width = img.clientWidth;
+    var height = img.clientHeight;
+
+    if ((!width || !height) && img.getBoundingClientRect) {
+      var rect = img.getBoundingClientRect();
+      width = width || rect.width;
+      height = height || rect.height;
+    }
+
+    return {
+      width: width || 0,
+      height: height || 0
+    };
+  }
+
+  function getPlaceholderSrc(img) {
+    var size = getDisplayedSize(img);
+    var ratio = size.height > 0 ? size.width / size.height : 0;
+
+    return ratio > 1.5 ? LANDSCAPE_PLACEHOLDER_SRC : PORTRAIT_PLACEHOLDER_SRC;
+  }
+
+  function eachThumb(root, callback) {
+    if (!root) return;
+
+    if (root.nodeType === 1 && root.matches && root.matches(THUMB_SELECTOR)) {
+      callback(root);
+    }
+
+    if (root.querySelectorAll) {
+      var thumbs = root.querySelectorAll(THUMB_SELECTOR);
+      for (var i = 0; i < thumbs.length; i++) callback(thumbs[i]);
+    }
+  }
+
+  function hideImage(img) {
+    var currentSrc = img.getAttribute('src') || img.src;
+
+    if (!currentSrc) return;
+
+    if (!img.getAttribute('data-original-src') && !isPlaceholderSrc(currentSrc)) {
+      img.setAttribute('data-original-src', currentSrc);
+    }
+
+    var placeholderSrc = getPlaceholderSrc(img);
+    if (getAbsoluteUrl(currentSrc) !== getAbsoluteUrl(placeholderSrc)) {
+      img.setAttribute('src', placeholderSrc);
+    }
+
+    img.classList.add(PLACEHOLDER_CLASS);
+  }
+
+  function restoreImage(img) {
+    var originalSrc = img.getAttribute('data-original-src');
+
+    if (originalSrc) {
+      img.setAttribute('src', originalSrc);
+    }
+
+    img.classList.remove(PLACEHOLDER_CLASS);
+  }
+
+  function applyAll(root) {
+    if (!readEnabled()) return;
+    eachThumb(root || document, hideImage);
+  }
+
+  function restoreAll(root) {
+    eachThumb(root || document, restoreImage);
+  }
+
+  function updateButton() {
+    var button = document.getElementById(HIDE_BUTTON_ID);
+    var enabled = readEnabled();
+
+    if (document.body) {
+      document.body.classList.toggle(ENABLED_CLASS, enabled);
+    }
+
+    if (!button) return;
+
+    button.title = enabled ? 'Show thumbnails' : 'Hide thumbnails';
+    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    button.classList.toggle('is-active', enabled);
+    button.textContent = enabled ? '顯圖' : '隱圖';
+  }
+
+  function setEnabled(enabled) {
+    writeEnabled(enabled);
+
+    if (enabled) {
+      applyAll(document);
+    } else {
+      restoreAll(document);
+    }
+
+    updateButton();
+  }
+
+  function createControlButton(id, text, title, onClick) {
+    var button = document.createElement('button');
+    button.id = id;
+    button.type = 'button';
+    button.textContent = text;
+    button.title = title;
+    button.setAttribute('aria-label', title);
+    button.addEventListener('click', onClick);
+    return button;
+  }
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function scrollToBottom() {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+
+  function createControls() {
+    if (document.getElementById(CONTROLS_ID)) return;
+
+    var controls = document.createElement('div');
+    controls.id = CONTROLS_ID;
+
+    var topButton = createControlButton('thumbnail-hide-mode-top', '↑', '回到頂端', scrollToTop);
+    var hideButton = createControlButton(HIDE_BUTTON_ID, '隱圖', 'Hide thumbnails', function () {
+      setEnabled(!readEnabled());
+    });
+    var bottomButton = createControlButton('thumbnail-hide-mode-bottom', '↓', '移至頁底', scrollToBottom);
+
+    hideButton.setAttribute('aria-pressed', 'false');
+    controls.appendChild(topButton);
+    controls.appendChild(hideButton);
+    controls.appendChild(bottomButton);
+    document.body.appendChild(controls);
+    updateButton();
+  }
+
+  function scheduleScan() {
+    if (pendingScan || !readEnabled()) return;
+    pendingScan = true;
+
+    window.requestAnimationFrame(function () {
+      pendingScan = false;
+      applyAll(document);
+    });
+  }
+
+  function observeMutations() {
+    if (!window.MutationObserver || !document.body) return;
+
+    var root = document.getElementById('threads') || document.body;
+    var observer = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        if (mutations[i].addedNodes && mutations[i].addedNodes.length) {
+          scheduleScan();
+          return;
+        }
+      }
+    });
+
+    observer.observe(root, { childList: true, subtree: true });
+  }
+
+  function init() {
+    if (!document.body) return;
+
+    createControls();
+    observeMutations();
+
+    if (readEnabled()) {
+      applyAll(document);
+      updateButton();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

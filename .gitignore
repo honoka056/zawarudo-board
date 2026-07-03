@@ -1,0 +1,3 @@
+# Never commit the production code/config tar: it contains instance-config secrets.
+# Its sha256 is pinned in backups/milestone-phase3c1b-complete-20260703/SHA256-MANIFEST.txt
+backups/milestone-phase3c1b-complete-20260703/srv-majeur-code-config-*.tar.gz

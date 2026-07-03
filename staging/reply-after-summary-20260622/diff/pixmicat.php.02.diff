@@ -1,0 +1,12 @@
+--- /home/linne056/codex-test/projects/zawarudo-board/staging/reply-after-summary-20260622/original/pixmicat.php.02	2026-06-18 18:24:05.458073496 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/reply-after-summary-20260622/patched/pixmicat.php.02	2026-06-22 01:24:17.756281676 +0000
+@@ -550,6 +550,9 @@
+             $thdat .= $PTE->ParseBlock('THREAD', $arrLabels);
+         }
+     }
++    if (!$resno) { // 首頁/分頁/remake 列表模式才輸出；單串頁 (res=xxxx) $resno 為真不顯示
++        $thdat .= '<div class="rlink thread-reply-bottom">[<a href="'.PHP_SELF.'?res='.$tree[0].'">'._T('reply_btn').'</a>]</div>';
++    }
+     $thdat .= $PTE->ParseBlock('THREADSEPARATE', ($resno)?array('{$RESTO}'=>$resno):array());
+     $thdat .= '</div>';
+     return $thdat;

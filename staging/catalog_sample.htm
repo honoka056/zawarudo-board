@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>相簿模式（串卡）改版預覽</title>
+
+<!-- 改版預覽（假資料、純前端）。配色沿用現站主題；含輕量進場動畫。 -->
+<link id="first-style" rel="stylesheet" type="text/css" href="/common/css/mainstyle.css?t=151" />
+<link class="second-style" rel="stylesheet" href="/custom_css" />
+
+<style>
+  /* ===== 只放版面與動畫，不放顏色：顏色一律由現站主題提供 ===== */
+  .catalog-grid{
+    display:grid; gap:6px; padding:8px;
+    grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));
+    align-items:start;
+  }
+  .catalog-grid .thread-card.reply{
+    display:flex; flex-direction:column; gap:3px;
+    margin:0; padding:4px;
+    border:1px solid rgba(0,0,0,.18); border-radius:5px;
+    box-shadow:0 1px 2px rgba(0,0,0,.10);
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  /* 滑鼠懸停：卡片微浮（純 CSS、GPU） */
+  .catalog-grid .thread-card.reply:hover{box-shadow:0 3px 8px rgba(0,0,0,.25); transform:translateY(-1px);}
+
+  .file-thumb{
+    width:100%; height:200px;
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    background:rgba(0,0,0,.05); border-radius:3px;
+  }
+  .file-thumb img{max-width:100%; max-height:200px; object-fit:contain; display:block; transition:transform .18s ease;}
+  /* 懸停：縮圖輕微放大（純 CSS、GPU） */
+  .thread-card.reply:hover .file-thumb img{transform:scale(1.04);}
+
+  .card-stats{font-weight:bold; font-size:.82em; text-align:center; opacity:.95; letter-spacing:.3px; padding:1px 0;}
+  .card-stats .no{font-weight:normal; opacity:.6; font-size:.92em;}
+  .card-title.title{font-size:.92em; line-height:1.25; max-height:2.5em; overflow:hidden; text-align:center;}
+  .card-excerpt{
+    font-size:.76em; line-height:1.32; opacity:.7;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .no-image .file-thumb{font-style:italic; opacity:.7; font-size:.85em;}
+
+  @media (max-width:480px){
+    .catalog-grid{grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:5px;}
+    .file-thumb, .file-thumb img{height:150px; max-height:150px;}
+  }
+
+  .topbar{padding:8px 12px; border-bottom:1px solid rgba(0,0,0,.15); display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+  .seg{margin-left:auto; display:flex; border:1px solid rgba(0,0,0,.25); border-radius:4px; overflow:hidden;}
+  .seg button{border:0; background:transparent; padding:4px 12px; cursor:pointer; font:inherit;}
+  .seg button.active{background:rgba(0,0,0,.08); font-weight:bold;}
+
+  /* ===== 進場動畫：預設「可見」，只有在 JS 啟用時才先隱藏再淡入 =====
+     好處：若瀏覽器擋掉 JS / 不支援，卡片仍正常顯示，不會整片消失。 */
+  .js-anim .thread-card{opacity:0; transform:translateY(10px); transition:opacity .35s ease, transform .35s ease;}
+  .js-anim .thread-card.shown{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .js-anim .thread-card{opacity:1; transform:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="#">[回到版面]</a>
+  <span class="title" style="font-size:1.1em;">相簿模式</span>
+  <span style="opacity:.6;">（改版預覽・假資料）</span>
+  <span class="seg">
+    <button class="active" title="每串一張卡片">卡片模式</button>
+    <button title="保留舊版逐圖瀏覽">純圖模式</button>
+  </span>
+</div>
+
+<div class="catalog-grid">
+
+  <div class="thread-card reply">
+    <a class="file-thumb" href="#" target="_blank">
+      <img alt="thumb" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='200' height='300'&gt;&lt;rect width='100%25' height='100%25' fill='%23b9a6d6'/&gt;&lt;text x='50%25' y='50%25' font-size='20' fill='%23fff' text-anchor='middle' dominant-baseline='middle'&gt;200×300&lt;/text&gt;&lt;/svg&gt;" />
+    </a>
+    <div class="card-stats">R: 42 / I: 12 <span class="no">No.124880</span></div>
+    <div class="card-title title">關於這次改版的縮圖隱藏模式</div>
+    <div class="card-excerpt">大家覺得新的隱圖選單怎麼樣？預設設成模糊在手機上比較舒服…</div>
+  </div>
+
+  <div class="thread-card reply">
+    <a class="file-thumb" href="#" target="_blank">
+      <img alt="thumb" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'&gt;&lt;rect width='100%25' height='100%25' fill='%237fb3d5'/&gt;&lt;text x='50%25' y='50%25' font-size='22' fill='%23fff' text-anchor='middle' dominant-baseline='middle'&gt;320×180&lt;/text&gt;&lt;/svg&gt;" />
+    </a>
+    <div class="card-stats">R: 8 / I: 3 <span class="no">No.124712</span></div>
+    <div class="card-title title">無題</div>
+    <div class="card-excerpt">這張風景超讚，請問是哪裡拍的？看起來像清晨的海邊。</div>
+  </div>
+
+  <div class="thread-card reply">
+    <a class="file-thumb" href="#" target="_blank">
+      <img alt="thumb" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='250' height='250'&gt;&lt;rect width='100%25' height='100%25' fill='%23e09f7d'/&gt;&lt;text x='50%25' y='50%25' font-size='22' fill='%23fff' text-anchor='middle' dominant-baseline='middle'&gt;250×250&lt;/text&gt;&lt;/svg&gt;" />
+    </a>
+    <div class="card-stats">R: 137 / I: 64 <span class="no">No.124690</span></div>
+    <div class="card-title title">這是一個非常長的標題用來測試兩行之後是否正確截斷</div>
+    <div class="card-excerpt">摘要去除 HTML、依字元安全截斷（CJK 友善），只留 2 行。</div>
+  </div>
+
+  <div class="thread-card reply no-image">
+    <span class="file-thumb">（此串無附圖）</span>
+    <div class="card-stats">R: 3 / I: 0 <span class="no">No.124655</span></div>
+    <div class="card-title title">純文字閒聊串</div>
+    <div class="card-excerpt">無圖串是否顯示可由設定決定；顯示時縮圖區用佔位提示。</div>
+  </div>
+
+  <div class="thread-card reply">
+    <a class="file-thumb" href="#" target="_blank">
+      <img alt="thumb" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='200' height='280'&gt;&lt;rect width='100%25' height='100%25' fill='%2388b04b'/&gt;&lt;text x='50%25' y='50%25' font-size='20' fill='%23fff' text-anchor='middle' dominant-baseline='middle'&gt;200×280&lt;/text&gt;&lt;/svg&gt;" />
+    </a>
+    <div class="card-stats">R: 19 / I: 7 <span class="no">No.124640</span></div>
+    <div class="card-title title">看板娘新圖募集</div>
+    <div class="card-excerpt">想做原創看板娘，歡迎丟設定參考，風格走暖色。</div>
+  </div>
+
+  <div class="thread-card reply">
+    <a class="file-thumb" href="#" target="_blank">
+      <img alt="thumb" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'&gt;&lt;rect width='100%25' height='100%25' fill='%23c0566b'/&gt;&lt;text x='50%25' y='50%25' font-size='22' fill='%23fff' text-anchor='middle' dominant-baseline='middle'&gt;300×200&lt;/text&gt;&lt;/svg&gt;" />
+    </a>
+    <div class="card-stats">R: 256 / I: 89 <span class="no">No.124601</span></div>
+    <div class="card-title title">大型活動討論</div>
+    <div class="card-excerpt">熱門串靠前（依 root 排序，與現行 bump 一致），R/I 一眼看出熱度。</div>
+  </div>
+
+  <div class="thread-card reply">
+    <a class="file-thumb" href="#" target="_blank">
+      <img alt="thumb" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'&gt;&lt;rect width='100%25' height='100%25' fill='%235c7a99'/&gt;&lt;text x='50%25' y='50%25' font-size='22' fill='%23fff' text-anchor='middle' dominant-baseline='middle'&gt;240×240&lt;/text&gt;&lt;/svg&gt;" />
+    </a>
+    <div class="card-stats">R: 0 / I: 1 <span class="no">No.124588</span></div>
+    <div class="card-title title">剛開的新串</div>
+    <div class="card-excerpt">R:0 也正常顯示。縮圖外層 a.file-thumb，正式版自動繼承隱圖模式。</div>
+  </div>
+
+  <div class="thread-card reply">
+    <a class="file-thumb" href="#" target="_blank">
+      <img alt="thumb" src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='200' height='320'&gt;&lt;rect width='100%25' height='100%25' fill='%23d4a373'/&gt;&lt;text x='50%25' y='50%25' font-size='20' fill='%23fff' text-anchor='middle' dominant-baseline='middle'&gt;200×320&lt;/text&gt;&lt;/svg&gt;" />
+    </a>
+    <div class="card-stats">R: 61 / I: 25 <span class="no">No.124550</span></div>
+    <div class="card-title title">攝影分享串</div>
+    <div class="card-excerpt">長直圖以 contain 置中、不裁切；縮圖區固定高度使格狀對齊。</div>
+  </div>
+
+</div>
+
+<p style="padding:10px; opacity:.6; font-size:.82em;">
+  ▲ 改版預覽。卡片＝每串：OP 縮圖 + R/I 統計 + 標題 + 短摘要。顏色沿用現站主題；此頁為純預覽，無實際資料。
+</p>
+
+<script>
+/* 輕量特效：低耗能、無函式庫、無外部請求。
+   1) 進場淡入：IntersectionObserver，顯示後立即 unobserve（之後零成本）。
+   2) 模式切換鈕：單一委派監聽，純視覺切換 active。
+   懸停浮起/縮圖放大為純 CSS。尊重 prefers-reduced-motion。 */
+(function(){
+  // --- 進場淡入 ---
+  var canIO = ('IntersectionObserver' in window);
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canIO && !reduce) {
+    document.documentElement.classList.add('js-anim'); // 啟用後卡片先隱藏，再逐一淡入
+    var io = new IntersectionObserver(function(entries, obs){
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { entries[i].target.classList.add('shown'); obs.unobserve(entries[i].target); }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    var cards = document.querySelectorAll('.thread-card');
+    for (var i = 0; i < cards.length; i++) io.observe(cards[i]);
+  }
+  // --- 模式切換鈕（純視覺示意） ---
+  var seg = document.querySelector('.seg');
+  if (seg) seg.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button');
+    if (!b) return;
+    var bs = seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.remove('active');
+    b.classList.add('active');
+  });
+})();
+</script>
+
+</body>
+</html>

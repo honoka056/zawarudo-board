@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>綜合</title>
+<link id="first-style" rel="stylesheet" type="text/css" href="/common/css/mainstyle.css?t=151" />
+<link class="second-style" rel="stylesheet" href="/custom_css" />
+<link rel="stylesheet" href="css/thumbnail-hide-mode.css?t=thumbnail-toolbar-three-20260618" />
+<style type="text/css">
+@media only screen and (max-device-width: 480px) {
+	#web-ad { display: none;}
+}
+@media only screen and (min-device-width: 480px) {
+	#mobile-ad { display: none;}
+}
+</style>
+<link rel="stylesheet" type="text/css" href="module/ascii_art/ascii_art.css" />
+<link rel="stylesheet" href="module/css/markdown-simplified.css?v=1.6.0-palette">
+
+<script type="text/javascript">
+// <![CDATA[
+var msgs=['在沒有附加圖檔的情況下，請寫入內文','附加圖檔為系統不支援的格式','偵測到您有輸入櫻花日文假名的可能性，將自動為您轉換'];
+var ext="GIF|JPG|JPEG|PNG|WEBP|MP4|WEBM".toUpperCase().split("|");
+// ]]>
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="js/script_optimized_with_zh_comments.js?t=id-colors-20260617124839"></script>
+<script type="text/javascript" src="js/thumbnail-hide-mode.js?t=thumbnail-toolbar-three-20260618"></script>
+
+<script type="text/javascript">
+jQuery(function($){
+        $('div.thread, div.post').find('span[id^=neta] > a').bind('click', function(){
+                $(this).parent().parent().find('*[id^=neta]')
+                        .filter('span').hide().end()
+                        .filter('div').slideDown(0);
+                return false;
+        });
+});
+	</script>
+	
+	</head>
+<body>
+
+<div id="header" style="text-align: center;">
+    
+<div id="toplink">
+    [<a href="https://2cha.org" target="_top">回首頁</a>] [<a href="pixmicat.php?mode=search">搜尋</a>] [<a href="pixmicat.php?mode=module&amp;load=mod_threadlist">檔案區</a>]
+[<a href="pixmicat.php?mode=module&amp;load=mod_catalog">相簿模式</a>]
+  [<a href="pixmicat.php?mode=admin">管理區</a>] [<a href="index.htm?">重新整理</a>]
+
+	    <select id="theme-selector">
+        <option value="">預設</option>
+        <option value="dark.css">夜間</option>
+        <option value="2cat.css">淺藍</option>
+    </select>
+
+<!-- 新增的選單 -->
+<select id="board-selector" onchange="window.location.href=this.value;" style="
+    padding: 2px 5px; /* 減小內邊距 */
+    border: 1px solid #999; /* 較淺的邊框顏色 */
+    border-radius: 2px; /* 較小的圓角邊框 */
+    background-color: #f0f0f0; /* 背景顏色與4chan一致 */
+    color: #000; /* 文字顏色黑色 */
+    font-size: 12px; /* 減小字體大小 */
+    cursor: pointer; /* 鼠標懸停時的樣式 */
+    display: inline-block; /* 使按鈕與其他連結顯示在一行 */
+    outline: none; /* 去掉按鈕焦點邊框 */
+    vertical-align: middle; /* 垂直對齊 */
+    margin-right: 10px; /* 與其他元素保持間距 */
+    float: left; /* 將選單浮動到左邊 */
+">
+    <option value="//2cha.org/00/">/00/ - 綜合</option>
+    <option value="//2cha.org/02/">/02/ - 遊戲</option>
+    <option value="//2cha.org/64/">/64/ - 掛圖</option>
+</select>
+
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    var selector = document.getElementById('board-selector');
+    
+    // 去掉 currentPath 中的文件名部分，僅保留目錄路徑
+    var currentPath = window.location.pathname.replace(/\/[^\/]*$/, "/");
+
+    for (var i = 0; i < selector.options.length; i++) {
+        var optionValue = new URL(selector.options[i].value, window.location.origin).pathname;
+
+        if (optionValue === currentPath) {
+            selector.selectedIndex = i;
+            break;
+        }
+    }
+});
+</script>
+
+</div>
+
+    <br />
+    <h1>綜合</h1>
+
+
+
+    <hr class="top" />
+</div>
+
+<form action="pixmicat.php" method="post" enctype="multipart/form-data" id="postform_main">
+<div id="postform">
+
+
+<input type="hidden" name="mode" value="regist" />
+<input type="hidden" name="MAX_FILE_SIZE" value="104857600" />
+<input type="hidden" name="upfile_path" value="" />
+
+<div style="text-align: center;">
+<table id="postform_tbl" style="padding: 10px;border-spacing; 10px; margin: 0px auto; text-align: left;">
+<tr><td class="Form_bg"><b>名 稱</b></td><td><input class="hide" value="DO NOT FIX THIS" type="text" name="sub" /><input class="hide" type="text" name="name" value="spammer" /><input maxlength="100" type="text" name="bvUFbdrIC" id="fname" size="28" value="" /> <input type="submit" name="sendbtn" value="送 出" /></td></tr>
+<tr><td class="Form_bg"><b>標 題</b></td><td><input maxlength="100"  type="text" name="SJBgiFbhj" id="fsub" size="28" value="" /></td></tr>
+<tr><td class="Form_bg"><b>內 文</b></td><td><textarea maxlength="10000" name="pOBvrtyJK" id="fcom" cols="48" rows="4" style="width: 400px; height: 80px;"></textarea><textarea name="com" class="hide" cols="48" rows="4">EID OG SMAPS</textarea></td></tr>
+<tr><td class="Form_bg"><b>附加圖檔</b></td><td><input type="file" name="upfile" id="fupfile"/><input class="hide" type="checkbox" name="reply" value="yes" />[<input type="checkbox" name="noimg" id="noimg" value="on" /><label for="noimg">無貼圖</label>]
+
+ [<input type="checkbox" name="ObHGyhdTR" id="femail" value="sage" /><input type="text" class="hide" name="email" value="foo@foo.bar" /><label for="femail">SAGE</label>]
+</td></tr>
+
+
+
+<tr><td colspan="2">
+<div id="postinfo">
+<ul><li>可附加圖檔類型：GIF, JPG, JPEG, PNG, WEBP, MP4, WEBM，瀏覽器才能正常附加圖檔</li><li>附加圖檔最大上傳資料量為 102400 KB。</li><li>當檔案超過寬 250 像素、高 250 像素時會自動縮小尺寸顯示</li>
+
+<li>AA可使用 [aa][/aa] 防止變形</li>
+<li>簡易 Markdown：<code>~~刪除~~</code> <code>==反白==</code> <code>**粗體**</code> <code>_斜體_</code> <code>[small]</code>/<code>[large]</code> <span class="markdown-help-tip" tabindex="0">色碼<span class="markdown-help-popup"><span class="markdown-help-title">柔和色碼，適合現代介面文字</span><code>[c1]寶藍[/c1]</code><span>#1E3A8A</span><code>[c2]湖翠[/c2]</code><span>#0D9488</span><code>[c3]暖橘[/c3]</code><span>#F97316</span><code>[c4]藤紫[/c4]</code><span>#8B5CF6</span><code>[c5]玫紅[/c5]</code><span>#E11D48</span><code>[c6]靛青[/c6]</code><span>#4F46E5</span><code>[c7]琥珀[/c7]</code><span>#D97706</span><code>[c8]柔灰[/c8]</code><span>#64748B</span><code>[c9]雪白[/c9]</code><span>#F8FAFC</span><code>[c10]茶褐[/c10]</code><span>#92400E</span><code>[c11]墨黑[/c11]</code><span>#111827</span><code>[c12]松綠[/c12]</code><span>#166534</span></span></span></li>
+
+
+<li>本版為限制級，允許一般的R18或二次元的R18G內容，禁止三次元血腥獵奇</li>
+<li>禁止可能誤判為未成年身體特徵的現實裸體影像（例如完全無毛、骨架細小、比例幼化），包含擬真AI圖</li>
+<li>為了對所有平台用戶友善請盡量上傳mp4影片</li>	
+<li>第一頁最多一串政治文</li>	
+<li><a href='https://discord.gg/5yDyfG8Eht' target='_blank'>有管理問題或建議歡迎來到管理群組</a></li>
+<li>Beta中</li>
+</ul>
+</div>
+</td></tr>
+</table>
+</div>
+<center>
+
+<hr />
+</div>
+</form>
+
+
+<div id="contents">
+
+<form action="pixmicat.php" method="post">
+<div id="threads" class="autopagerize_page_element">
+<div class="thread" data-no="396309">
+<div class="post threadpost" data-no="396309" id="r396309">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781522306705.jpg" target="_blank" rel="nofollow">1781522306705.jpg</a>-(928 KB, 1477x1600)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781522306705.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781522306705s.jpg" style="width: 231px; height: 250px;" class="img" alt="928 KB" title="928 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396309" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/15 星期一 19:18:26.709 ID:7aaa9d3a 🇹🇼</span><span class="qlink" data-no="396309">No.396309</span><span class="rlink">[<a href="pixmicat.php?res=396309">回應</a>]</span></div>
+<div class="quote">台灣為什麼那麼愛撥幽遊白書 灌籃高手的歌<br />數碼寶貝啊　ｃｉｔｙ　ｐｏｐ啊　　幾乎都沒聽過</div>
+
+<span class="warn_txt2">有回應 25 篇被省略。要閱讀所有回應請按下回應連結。</span><br />
+</div>
+
+<div class="post reply" data-no="396390" id="r396390">
+<div class="post-head"><input type="checkbox" name="396390" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 06:16:47.859 ID:347ef911 🇹🇼</span><span class="qlink" data-no="396390">No.396390</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781561807859.jpg" target="_blank" rel="nofollow">1781561807859.jpg</a>-(141 KB, 1280x720)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781561807859.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781561807859s.jpg" style="width: 125px; height: 71px;" class="img" alt="141 KB" title="141 KB" /></a>
+<div class="quote"><a href="https://www.youtube.com/watch?v=xhpIzIuJ6Ws" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=xhpIzIuJ6Ws</a></div>
+
+</div>
+
+<div class="post reply" data-no="396394" id="r396394">
+<div class="post-head"><input type="checkbox" name="396394" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 07:42:26.968 ID:347ef911 🇹🇼</span><span class="qlink" data-no="396394">No.396394</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781566946967.jpg" target="_blank" rel="nofollow">1781566946967.jpg</a>-(108 KB, 1280x720)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781566946967.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781566946967s.jpg" style="width: 125px; height: 71px;" class="img" alt="108 KB" title="108 KB" /></a>
+<div class="quote"><a href="https://www.youtube.com/watch?v=E-pH1CUk-NY" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=E-pH1CUk-NY</a><br /><a href="https://www.youtube.com/watch?v=tDs0W-wo8dI" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=tDs0W-wo8dI</a></div>
+
+</div>
+
+<div class="post reply" data-no="396399" id="r396399">
+<div class="post-head"><input type="checkbox" name="396399" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 08:15:34.156 ID:7aaa9d3a 🇹🇼</span><span class="qlink" data-no="396399">No.396399</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781568934154.jpg" target="_blank" rel="nofollow">1781568934154.jpg</a>-(178 KB, 693x1200)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781568934154.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781568934154s.jpg" style="width: 73px; height: 125px;" class="img" alt="178 KB" title="178 KB" /></a>
+<div class="quote"><a href="https://www.youtube.com/watch?v=NFxSCSGxCjQ" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=NFxSCSGxCjQ</a><br /><br /><a href="https://www.youtube.com/watch?v=59qzLxHMxDE" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=59qzLxHMxDE</a><br /><br /><a href="https://www.youtube.com/watch?v=Kvb2-1_iDIM" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=Kvb2-1_iDIM</a><br /><br /><a href="https://www.youtube.com/watch?v=mqnru7bLd9M" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=mqnru7bLd9M</a><br /><br /><a href="https://www.youtube.com/watch?v=A70yUwO3fOo" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=A70yUwO3fOo</a><br /><br />劍心好像也沒在路邊賣東西的聽過　　<br />女性向如橘子醬男孩這種有改編電視劇的都沒聽過....　<br />台灣是聽那兩部就爽了　而且都是只播ｅｄ1／ｏｐ1 ..</div>
+
+</div>
+
+<div class="post reply" data-no="396422" id="r396422">
+<div class="post-head"><input type="checkbox" name="396422" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 10:24:27.538 ID:347ef911 🇹🇼</span><span class="qlink" data-no="396422">No.396422</span></div>
+
+
+<div class="quote"><a href="https://www.youtube.com/watch?v=Kq0SQF12R2Q" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=Kq0SQF12R2Q</a><br />無敵鐵金鋼</div>
+
+</div>
+
+<div class="post reply" data-no="396425" id="r396425">
+<div class="post-head"><input type="checkbox" name="396425" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 10:35:56.839 ID:347ef911 🇹🇼</span><span class="qlink" data-no="396425">No.396425</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781577356839.jpg" target="_blank" rel="nofollow">1781577356839.jpg</a>-(127 KB, 1280x720)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781577356839.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781577356839s.jpg" style="width: 125px; height: 71px;" class="img" alt="127 KB" title="127 KB" /></a>
+<div class="quote">ano「貸しっぱなしデスティニー」×『新劇場版☆ケロロ軍曹』Collaboration Music Video<br /><a href="https://www.youtube.com/watch?v=y0URm3qCTpc" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=y0URm3qCTpc</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396363">
+<div class="post threadpost" data-no="396363" id="r396363">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781545282010.jpg" target="_blank" rel="nofollow">1781545282010.jpg</a>-(12 KB, 450x332)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781545282010.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781545282010s.jpg" style="width: 250px; height: 185px;" class="img" alt="12 KB" title="12 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396363" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 01:41:22.010 ID:51c46b7f 🇹🇼</span><span class="qlink" data-no="396363">No.396363</span><span class="rlink">[<a href="pixmicat.php?res=396363">回應</a>]</span></div>
+<div class="quote">叫你拿回秋海棠的國土你不要？<br />叫你放棄中華的名號你也不要？<br />那你到底想要什麼？維持現狀？<br />你以為現狀能維持多久？<br />你想維持對方還不想咧？<br />不如把它拿回來清乾淨！<br />裡面資源還能善加利用！</div>
+
+<span class="warn_txt2">有回應 2 篇被省略。要閱讀所有回應請按下回應連結。</span><br />
+</div>
+
+<div class="post reply" data-no="396375" id="r396375">
+<div class="post-head"><input type="checkbox" name="396375" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 03:48:27.278 ID:b1222dc8 🇹🇼</span><span class="qlink" data-no="396375">No.396375</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396363">&gt;&gt;396363</a></span><br />低能兒先去當兵</div>
+
+</div>
+
+<div class="post reply" data-no="396401" id="r396401">
+<div class="post-head"><input type="checkbox" name="396401" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 08:20:48.519 ID:49fea422 🇹🇼</span><span class="qlink" data-no="396401">No.396401</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396363">&gt;&gt;396363</a></span><br />原PO口中說的甚麼秋海棠的國土根本就是過時的洗腦教育<br />而且這根本不符合原生台灣民眾的靈性智慧與和諧進取的精神<br />然後，維持現狀也是現在台灣受虐症候群教育下所產生出來的話術<br />也就是不允許任何人做出相關改變以及尋找更好的辦法<br />然後原PO想要甚麼？如同希特勒的帝國主義者侵略？<br />想要殺光所有人？這就是當初希特勒殺光六百萬猶太人的做法<br />然後還有留下甚麼資源？我看早已被汙染的很徹底<br />現在，原PO表現的不只是像個失智症患者，而且是高侵略性的台灣假中國人<br />這種人，不應該活著，早該要被痛打一頓和遊街示眾</div>
+
+</div>
+
+<div class="post reply" data-no="396408" id="r396408">
+<div class="post-head"><input type="checkbox" name="396408" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 08:59:33.181 ID:452d3218 🇹🇼</span><span class="qlink" data-no="396408">No.396408</span></div>
+
+
+<div class="quote">油門的熱烈追求者ㄩㄢ<br /><br />力量 1 拿得起手機和碗筷就夠了<br /><br />感知 20 假裝被害妄想來去掩飾他對油門的愛意，總是能第一時間去回覆油門，都不用睡覺的<br /><br />耐力 1 以貌取人是不好的，可是一看外表，最高就只能給到1<br /><br />魅力 1 理由同「耐力」，也可能是將點數分配給感知<br /><br />智力 5 不上不下，只不過比一般人多讀了幾本書，就自認聰明絕頂，分享出來的東西都是從書上、網路上看到的，他不過現學現賣而已啦！<br /><br />敏捷 1 足不出戶，就是這麼簡單<br /><br />運氣 5 一個月爸媽給他5千塊的5</div>
+
+</div>
+
+<div class="post reply" data-no="396419" id="r396419">
+<div class="post-head"><input type="checkbox" name="396419" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 10:11:31.374 ID:49fea422 🇹🇼</span><span class="qlink" data-no="396419">No.396419</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396408">&gt;&gt;396408</a></span><br />這個人到底是在講甚麼？<br />為甚麼要支持油門的大一統妄想？<br />然後我還想殺了他呢！而殺人也是一種愛意嗎？<br />都是因為這個人，導致油門因此得志覺得自己的大一統妄想受人支持<br />然後還私下締結了甚麼協定，將其視為甚麼「對油門的愛意」之類的<br />這種人應該要死！因為油門不該活著！<br />還有模倣犯也一樣！</div>
+
+</div>
+
+<div class="post reply" data-no="396421" id="r396421">
+<div class="post-head"><input type="checkbox" name="396421" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 10:22:47.970 ID:49fea422 🇹🇼</span><span class="qlink" data-no="396421">No.396421</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396408">&gt;&gt;396408</a></span><br />這是我真正的想法：<br />只要油門確定死了變成骨灰了，一切的歪風就能終結<br />模倣犯無所遁形，無法再繼續模仿油門，長年下來害死人的一切終於被揭露<br />而大一統妄想的發文也永遠不會在這裡繼續出現，以後有看到就是模倣犯的發文了<br />然後我終於能夠到此為止，不再被模倣犯糾纏、不再被講甚麼「油門的愛意」等那些閒話<br />終於能獲得解放與自由，不用再聽到那些大一統妄想，而我也能重新獲取完成自身夢想的權利<br />同時我也將不再被阻撓和胡亂曲解，重新獲取一次說出真相的機會<br />到時候，那些鳥事我將永遠不會再遇到了</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396385">
+<div class="post threadpost" data-no="396385" id="r396385">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781560142761.mp4" target="_blank" rel="nofollow">1781560142761.mp4</a>-(54150 KB, 720x1280)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781560142761.mp4" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781560142761s.jpg" style="width: 141px; height: 250px;" class="img" alt="54150 KB" title="54150 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396385" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 05:49:02.589 ID:c3e94486 🇹🇼</span><span class="qlink" data-no="396385">No.396385</span><span class="rlink">[<a href="pixmicat.php?res=396385">回應</a>]</span></div>
+<div class="quote">恐怖老奶奶遊戲到底哪裡好玩?</div>
+
+</div>
+
+<div class="post reply" data-no="396416" id="r396416">
+<div class="post-head"><input type="checkbox" name="396416" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 09:53:03.474 ID:706ebc5c 🇹🇼</span><span class="qlink" data-no="396416">No.396416</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396385">&gt;&gt;396385</a></span><br />這是大約2001年左右的畫面吧？</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396404">
+<div class="post threadpost" data-no="396404" id="r396404">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781570329740.mp4" target="_blank" rel="nofollow">1781570329740.mp4</a>-(14671 KB, 1280x720)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781570329740.mp4" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781570329740s.jpg" style="width: 250px; height: 141px;" class="img" alt="14671 KB" title="14671 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396404" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 08:38:49.271 ID:9dcb1727 🇹🇼</span><span class="qlink" data-no="396404">No.396404</span><span class="rlink">[<a href="pixmicat.php?res=396404">回應</a>]</span></div>
+<div class="quote">吹牛逼呢 你開過嗎~ 這叫法蘭西大貝塔 城裡人也開不起</div>
+
+</div>
+
+<div class="post reply" data-no="396412" id="r396412">
+<div class="post-head"><input type="checkbox" name="396412" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 09:26:04.703 ID:1b89ff56 🇹🇼</span><span class="qlink" data-no="396412">No.396412</span></div>
+
+
+<div class="quote"><a href="https://gita.komica1.org/00b/src/1781573010379.jpg" target="_blank" rel="nofollow noreferrer">https://gita.komica1.org/00b/src/1781573010379.jpg</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396391">
+<div class="post threadpost" data-no="396391" id="r396391">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781564935786.jpg" target="_blank" rel="nofollow">1781564935786.jpg</a>-(834 KB, 1536x2048)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781564935786.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781564935786s.jpg" style="width: 188px; height: 250px;" class="img" alt="834 KB" title="834 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396391" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 07:08:55.791 ID:1997f973 🇹🇼</span><span class="qlink" data-no="396391">No.396391</span><span class="rlink">[<a href="pixmicat.php?res=396391">回應</a>]</span></div>
+<div class="quote">Steam有玩那個桌布程式的小心<br />最近出很兇的病毒<br />會直接狹持steam程式</div>
+
+</div>
+
+<div class="post reply" data-no="396411" id="r396411">
+<div class="post-head"><input type="checkbox" name="396411" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 09:19:11.663 ID:87b7eef1 🇹🇼</span><span class="qlink" data-no="396411">No.396411</span></div>
+
+
+<div class="quote">苦<br /><a href="https://gita.komica1.org/00b/src/1781572017153.jpg" target="_blank" rel="nofollow noreferrer">https://gita.komica1.org/00b/src/1781572017153.jpg</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396259">
+<div class="post threadpost" data-no="396259" id="r396259">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781497525012.jpg" target="_blank" rel="nofollow">1781497525012.jpg</a>-(93 KB, 1080x1350)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781497525012.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781497525012s.jpg" style="width: 200px; height: 250px;" class="img" alt="93 KB" title="93 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396259" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/15 星期一 12:25:25.012 ID:5846793a 🇹🇼</span><span class="qlink" data-no="396259">No.396259</span><span class="rlink">[<a href="pixmicat.php?res=396259">回應</a>]</span></div>
+<div class="quote">不可整形，但可隨意變性</div>
+
+</div>
+
+<div class="post reply" data-no="396261" id="r396261">
+<div class="post-head"><input type="checkbox" name="396261" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 12:26:54.372 ID:1edb1781 🇹🇼</span><span class="qlink" data-no="396261">No.396261</span></div>
+
+
+<div class="quote">以後有機娘<br />不用整了<br /><a href="https://www.youtube.com/shorts/eEaiKQg5fcA" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/shorts/eEaiKQg5fcA</a></div>
+
+</div>
+
+<div class="post reply" data-no="396292" id="r396292">
+<div class="post-head"><input type="checkbox" name="396292" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 16:10:53.132 ID:3a3afb85 🇹🇼</span><span class="qlink" data-no="396292">No.396292</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781511053661.mp4" target="_blank" rel="nofollow">1781511053661.mp4</a>-(3949 KB, 720x1280)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781511053661.mp4" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781511053661s.jpg" style="width: 71px; height: 125px;" class="img" alt="3949 KB" title="3949 KB" /></a>
+<div class="quote">無本文</div>
+
+</div>
+
+<div class="post reply" data-no="396295" id="r396295">
+<div class="post-head"><input type="checkbox" name="396295" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 16:47:11.158 ID:3a3afb85 🇹🇼</span><span class="qlink" data-no="396295">No.396295</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781513231926.mp4" target="_blank" rel="nofollow">1781513231926.mp4</a>-(4206 KB, 720x1280)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781513231926.mp4" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781513231926s.jpg" style="width: 71px; height: 125px;" class="img" alt="4206 KB" title="4206 KB" /></a>
+<div class="quote">無本文</div>
+
+</div>
+
+<div class="post reply" data-no="396395" id="r396395">
+<div class="post-head"><input type="checkbox" name="396395" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 07:52:56.181 ID:1edb1781 🇹🇼</span><span class="qlink" data-no="396395">No.396395</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396295">&gt;&gt;396295</a></span><br />黃仁勳感到欣慰</div>
+
+</div>
+
+<div class="post reply" data-no="396410" id="r396410">
+<div class="post-head"><input type="checkbox" name="396410" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 09:08:17.367 ID:2d6bae49 🇹🇼</span><span class="qlink" data-no="396410">No.396410</span></div>
+
+
+<div class="quote"><a href="https://gita.komica1.org/00b/src/1781546125585.png" target="_blank" rel="nofollow noreferrer">https://gita.komica1.org/00b/src/1781546125585.png</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396403">
+<div class="post threadpost" data-no="396403" id="r396403">
+
+
+<div class="post-head"><input type="checkbox" name="396403" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 08:25:45.414 ID:b30162d9 🇹🇼</span><span class="qlink" data-no="396403">No.396403</span><span class="rlink">[<a href="pixmicat.php?res=396403">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=YKKYl_dBmtY" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=YKKYl_dBmtY</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396173">
+<div class="post threadpost" data-no="396173" id="r396173">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781426453546.jpg" target="_blank" rel="nofollow">1781426453546.jpg</a>-(55 KB, 698x1000)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781426453546.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781426453546s.jpg" style="width: 175px; height: 250px;" class="img" alt="55 KB" title="55 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396173" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/14 星期日 16:40:53.550 ID:0090770a 🇹🇼</span><span class="qlink" data-no="396173">No.396173</span><span class="rlink">[<a href="pixmicat.php?res=396173">回應</a>]</span></div>
+<div class="quote">赤木學長 今天把我叫來又要做那個嗎? <br />好的(蹲下)</div>
+
+</div>
+
+<div class="post reply" data-no="396348" id="r396348">
+<div class="post-head"><input type="checkbox" name="396348" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 23:00:30.155 ID:3e9da835 🇹🇼</span><span class="qlink" data-no="396348">No.396348</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781535630155.jpg" target="_blank" rel="nofollow">1781535630155.jpg</a>-(24 KB, 480x360)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781535630155.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781535630155s.jpg" style="width: 126px; height: 94px;" class="img" alt="24 KB" title="24 KB" /></a>
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396173">&gt;&gt;396173</a></span><br />灌籃高手裡我最喜歡的角色...<br />海南大附中的二年級先發- 神宗一郎<br /><br />不但是位射手 且還善於助攻<br />拿過全縣最佳五人獎項 ...<br />除身高外並沒有特別天份 純粹靠苦練出身的海南先發球員<br />比起湘北三井壽我更欣賞神<br /><br />重點是...<br />總覺得神一定是海南大附中籃球隊裡的地下後宮司令//<br />在他那稚氣天然受娃娃臉下隱藏著不為人知的鬼畜S男氣息&gt;&lt;<br /><br />第一次登場時就與本命信長在一塊<br />大概經常動用學長的權力 對信長做各種&quot;特別&quot;指導&gt;&lt;<br />完全發揮隱S的人格... 並且在信長快承受不住不斷喘息時<br />偷偷從背後靠近 在耳邊說些帶暗示的挑逗... 再對耳垂舔一口&gt;&lt;<br />讓信長整個腿軟跌坐在地面紅耳赤/// 完全的鬼畜攻&gt;&lt;</div>
+
+</div>
+
+<div class="post reply" data-no="396396" id="r396396">
+<div class="post-head"><input type="checkbox" name="396396" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 08:01:48.556 ID:d29ef12f 🇹🇼</span><span class="qlink" data-no="396396">No.396396</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396348">&gt;&gt;396348</a></span><br /><span class="resquote">&gt;&gt;並沒有特別天份 純粹靠苦練出身</span><br />三分迷最愛的敘事架構<br />真幼稚<br />我來打破你的幻想<br />頂尖高手都是天賦+努力啦<br />木暮公延才是真正符合你條件的人<br />三井壽不用講<br />MVP就是天賦象徵<br />神宗一郎他可是能打先發的<br />他應該是耐力型的射手<br />耐力是射手的重要條件<br />耐力不行，命中率會嚴重下降<br />(很多人會以為爆發力差就是沒有運動細胞，殊不知耐力也是一種運動能力)<br />還有那個助攻能力更是絕對的天賦<br />這練不出來</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396236">
+<div class="post threadpost" data-no="396236" id="r396236">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781478451453.jpg" target="_blank" rel="nofollow">1781478451453.jpg</a>-(557 KB, 1440x2560)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781478451453.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781478451453s.jpg" style="width: 141px; height: 250px;" class="img" alt="557 KB" title="557 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396236" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/15 星期一 07:07:31.454 ID:26e1f9b8 🇲🇴</span><span class="qlink" data-no="396236">No.396236</span><span class="rlink">[<a href="pixmicat.php?res=396236">回應</a>]</span></div>
+<div class="quote">島民早上吃什麼</div>
+
+<span class="warn_txt2">有回應 1 篇被省略。要閱讀所有回應請按下回應連結。</span><br />
+</div>
+
+<div class="post reply" data-no="396260" id="r396260">
+<div class="post-head"><input type="checkbox" name="396260" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 12:26:11.166 ID:3ca44ea0 🇹🇼</span><span class="qlink" data-no="396260">No.396260</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="pixmicat.php?res=396236#r396237">&gt;&gt;396237</a></span><br /><span class="resquote"><a class="qlink" href="#r396236">&gt;&gt;396236</a></span><br />去死啦!支那賤畜!!</div>
+
+</div>
+
+<div class="post reply" data-no="396359" id="r396359">
+<div class="post-head"><input type="checkbox" name="396359" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 00:57:19.365 ID:975d4ecd 🇲🇴</span><span class="qlink" data-no="396359">No.396359</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781542639365.jpg" target="_blank" rel="nofollow">1781542639365.jpg</a>-(22 KB, 414x248)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781542639365.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781542639365s.jpg" style="width: 125px; height: 75px;" class="img" alt="22 KB" title="22 KB" /></a>
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396260">&gt;&gt;396260</a></span><br />廢物只能無能狂怒</div>
+
+</div>
+
+<div class="post reply" data-no="396379" id="r396379">
+<div class="post-head"><input type="checkbox" name="396379" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 05:27:20.520 ID:61fa657a 🇹🇼</span><span class="qlink" data-no="396379">No.396379</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781558840519.jpg" target="_blank" rel="nofollow">1781558840519.jpg</a>-(144 KB, 409x600)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781558840519.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781558840519s.jpg" style="width: 86px; height: 125px;" class="img" alt="144 KB" title="144 KB" /></a>
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396260">&gt;&gt;396260</a></span><br />尬拎涼咧💢<br />吃我的活殺留聲啦！ 賤畜廚！！！<br />༼⁠;⁠´⁠༎ຶ⁠ ⁠۝ ⁠༎ຶ⁠༽</div>
+
+</div>
+
+<div class="post reply" data-no="396382" id="r396382">
+<div class="post-head"><input type="checkbox" name="396382" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 05:36:38.842 ID:75bf5eeb 🇹🇼</span><span class="qlink" data-no="396382">No.396382</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781559398842.jpg" target="_blank" rel="nofollow">1781559398842.jpg</a>-(9 KB, 300x168)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781559398842.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781559398842s.jpg" style="width: 125px; height: 70px;" class="img" alt="9 KB" title="9 KB" /></a>
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396260">&gt;&gt;396260</a></span><br />馬來綠畜你媽陰道長了一顆毒瘤待我一顆手雷扔進去瞬間可以把你媽陰道開拓成寬闊無涯的大黑逼</div>
+
+</div>
+
+<div class="post reply" data-no="396417" id="r396417">
+<div class="post-head"><input type="checkbox" name="396417" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 09:57:43.619 ID:4d7df5c3 🇹🇼</span><span class="qlink" data-no="396417">No.396417</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781575063619.jpg" target="_blank" rel="nofollow">1781575063619.jpg</a>-(249 KB, 1024x1024)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781575063619.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781575063619s.jpg" style="width: 125px; height: 125px;" class="img" alt="249 KB" title="249 KB" /></a>
+<div class="quote">吃屎wwwwwwwwww</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396380">
+<div class="post threadpost" data-no="396380" id="r396380">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781559274217.mp4" target="_blank" rel="nofollow">1781559274217.mp4</a>-(6637 KB, 1280x720)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781559274217.mp4" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781559274217s.jpg" style="width: 250px; height: 141px;" class="img" alt="6637 KB" title="6637 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396380" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 05:34:34.451 ID:78bb56f1 🇹🇼</span><span class="qlink" data-no="396380">No.396380</span><span class="rlink">[<a href="pixmicat.php?res=396380">回應</a>]</span></div>
+<div class="quote">無本文</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396279">
+<div class="post threadpost" data-no="396279" id="r396279">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781505134569.jpg" target="_blank" rel="nofollow">1781505134569.jpg</a>-(148 KB, 1080x1096)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781505134569.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781505134569s.jpg" style="width: 247px; height: 250px;" class="img" alt="148 KB" title="148 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396279" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/15 星期一 14:32:14.570 ID:c46f8d84 🇹🇼</span><span class="qlink" data-no="396279">No.396279</span><span class="rlink">[<a href="pixmicat.php?res=396279">回應</a>]</span></div>
+<div class="quote">最喜歡小混蛋類型<br />雖然每一個都可愛就是了🥰</div>
+
+<span class="warn_txt2">有回應 2 篇被省略。要閱讀所有回應請按下回應連結。</span><br />
+</div>
+
+<div class="post reply" data-no="396297" id="r396297">
+<div class="post-head"><input type="checkbox" name="396297" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 17:28:36.284 ID:5d56d83a 🇹🇼</span><span class="qlink" data-no="396297">No.396297</span></div>
+
+
+<div class="quote">變態男同神父要找男童了哦</div>
+
+</div>
+
+<div class="post reply" data-no="396305" id="r396305">
+<div class="post-head"><input type="checkbox" name="396305" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 18:29:03.653 ID:f134f0b3 🇹🇼</span><span class="qlink" data-no="396305">No.396305</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781519343652.jpg" target="_blank" rel="nofollow">1781519343652.jpg</a>-(492 KB, 1473x2048)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781519343652.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781519343652s.jpg" style="width: 90px; height: 125px;" class="img" alt="492 KB" title="492 KB" /></a>
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396279">&gt;&gt;396279</a></span><br />太難選了吧 先每個都試用看看再來決定</div>
+
+</div>
+
+<div class="post reply" data-no="396313" id="r396313">
+<div class="post-head"><input type="checkbox" name="396313" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 19:53:47.245 ID:c46f8d84 🇹🇼</span><span class="qlink" data-no="396313">No.396313</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781524427245.jpg" target="_blank" rel="nofollow">1781524427245.jpg</a>-(45 KB, 704x817)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781524427245.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781524427245s.jpg" style="width: 108px; height: 125px;" class="img" alt="45 KB" title="45 KB" /></a>
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396305">&gt;&gt;396305</a></span><br />你以為在選飛機杯嗎</div>
+
+</div>
+
+<div class="post reply" data-no="396323" id="r396323">
+<div class="post-head"><input type="checkbox" name="396323" value="delete" /><span class="name">無名</span><span class="now">26/06/15 星期一 20:33:41.779 ID:cc78b07a 🇲🇴</span><span class="qlink" data-no="396323">No.396323</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781526821778.jpg" target="_blank" rel="nofollow">1781526821778.jpg</a>-(319 KB, 1448x2048)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781526821778.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781526821778s.jpg" style="width: 89px; height: 125px;" class="img" alt="319 KB" title="319 KB" /></a>
+<div class="quote"><span class="resquote"><a class="qlink" href="pixmicat.php?res=396279#r396288">&gt;&gt;396288</a></span><br />變成肌肉猛男</div>
+
+</div>
+
+<div class="post reply" data-no="396370" id="r396370">
+<div class="post-head"><input type="checkbox" name="396370" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 03:09:36.386 ID:f134f0b3 🇹🇼</span><span class="qlink" data-no="396370">No.396370</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781550576382.gif" target="_blank" rel="nofollow">1781550576382.gif</a>-(1401 KB, 498x283)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781550576382.gif" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781550576382s.jpg" style="width: 125px; height: 72px;" class="img" alt="1401 KB" title="1401 KB" /></a>
+<div class="quote"><span class="resquote"><a class="qlink" href="#r396313">&gt;&gt;396313</a></span></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396366">
+<div class="post threadpost" data-no="396366" id="r396366">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781548911875.jpg" target="_blank" rel="nofollow">1781548911875.jpg</a>-(385 KB, 2400x3000)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781548911875.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781548911875s.jpg" style="width: 200px; height: 250px;" class="img" alt="385 KB" title="385 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396366" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 02:41:51.878 ID:002662e4 🇹🇼</span><span class="qlink" data-no="396366">No.396366</span><span class="rlink">[<a href="pixmicat.php?res=396366">回應</a>]</span></div>
+<div class="quote">不誇張!! <br />300萬美元真的入袋了 ٩( &#039;ω&#039; )و</div>
+
+</div>
+
+<div class="post reply" data-no="396369" id="r396369">
+<div class="post-head"><input type="checkbox" name="396369" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 03:08:44.703 ID:efbe8163 🇹🇼</span><span class="qlink" data-no="396369">No.396369</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781550524702.jpg" target="_blank" rel="nofollow">1781550524702.jpg</a>-(396 KB, 1312x784)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781550524702.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781550524702s.jpg" style="width: 125px; height: 75px;" class="img" alt="396 KB" title="396 KB" /></a>
+<div class="quote">任豚就是盤子</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396368">
+<div class="post threadpost" data-no="396368" id="r396368">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781549685304.mp4" target="_blank" rel="nofollow">1781549685304.mp4</a>-(91720 KB, 1280x720)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781549685304.mp4" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781549685304s.jpg" style="width: 250px; height: 141px;" class="img" alt="91720 KB" title="91720 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396368" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 02:54:45.134 ID:991f8220 🇹🇼</span><span class="qlink" data-no="396368">No.396368</span><span class="rlink">[<a href="pixmicat.php?res=396368">回應</a>]</span></div>
+<div class="quote">無本文</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396367">
+<div class="post threadpost" data-no="396367" id="r396367">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781549370496.mp4" target="_blank" rel="nofollow">1781549370496.mp4</a>-(101734 KB, 1280x720)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781549370496.mp4" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781549370496s.jpg" style="width: 250px; height: 141px;" class="img" alt="101734 KB" title="101734 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396367" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 02:49:30.587 ID:9f4fdbf9 🇹🇼</span><span class="qlink" data-no="396367">No.396367</span><span class="rlink">[<a href="pixmicat.php?res=396367">回應</a>]</span></div>
+<div class="quote">測試</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="396360">
+<div class="post threadpost" data-no="396360" id="r396360">
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781542685520.jpg" target="_blank" rel="nofollow">1781542685520.jpg</a>-(153 KB, 1280x720)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781542685520.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781542685520s.jpg" style="width: 250px; height: 141px;" class="img" alt="153 KB" title="153 KB" /></a>
+<div class="post-head"><input type="checkbox" name="396360" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/06/16 星期二 00:58:05.520 ID:575049ef 🇹🇼</span><span class="qlink" data-no="396360">No.396360</span><span class="rlink">[<a href="pixmicat.php?res=396360">回應</a>]</span></div>
+<div class="quote">集體上失智列車，全部都翻船<br />又被料中了，單純的狀況演練並不是真實<br />外國懂玩，程式臭蟲，就被弄得焦慮實在很巨嬰</div>
+
+</div>
+
+<div class="post reply" data-no="396362" id="r396362">
+<div class="post-head"><input type="checkbox" name="396362" value="delete" /><span class="name">無名</span><span class="now">26/06/16 星期二 01:22:43.369 ID:575049ef 🇹🇼</span><span class="qlink" data-no="396362">No.396362</span></div>
+<div class="file-text">檔名：<a href="https://image.2cha.org/00/src/1781544163369.jpg" target="_blank" rel="nofollow">1781544163369.jpg</a>-(137 KB, 1080x1920)</div>
+<a class="file-thumb" href="https://image.2cha.org/00/src/1781544163369.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/00/thumb/1781544163369s.jpg" style="width: 71px; height: 126px;" class="img" alt="137 KB" title="137 KB" /></a>
+<div class="quote">還是看珠珠及星星這兩位寶貝，才比較療愈！</div>
+
+</div>
+
+<hr />
+</div>
+</div>
+
+
+
+</div>
+<div id="del">
+<table style="float: right;">
+<tr><td style="text-align:center;white-space: nowrap;">
+<input type="hidden" name="mode" value="usrdel" />【刪除文章】[<input type="checkbox" name="onlyimgdel" id="onlyimgdel" value="on" /><label for="onlyimgdel">僅刪除附加圖檔</label>]<br />
+刪除用密碼: <input type="text" name="pwd" size="8" value="" /><input type="submit" value=" 執行 " />
+</td></tr>
+</table>
+</div>
+
+</form>
+<div id="page_switch"><table style="border: 1px solid gray" ><tr><td><form action="8.htm" method="get"><div><input type="submit" value="上一頁" /></div></form></td><td>[<a href="index.htm?">0</a>] [<a onclick="var page=prompt('Jump to page: (0-283)', 0);if(page != null) document.location='pixmicat.php?page_num='+Math.min(283, Math.max(0, page))+''">...</a>][<a href="pixmicat.php?page_num=6">6</a>] [<a href="pixmicat.php?page_num=7">7</a>] [<a href="pixmicat.php?page_num=8">8</a>] [<b>9</b>] [<a href="pixmicat.php?page_num=10" rel="next">10</a>] [<a href="pixmicat.php?page_num=11">11</a>] [<a href="pixmicat.php?page_num=12">12</a>] [<a onclick="var page=prompt('Jump to page: (0-283)', 0);if(page != null) document.location='pixmicat.php?page_num='+Math.min(283, Math.max(0, page))+''">...</a>][<a href="pixmicat.php?page_num=283">283</a>] </td><td><form action="10.htm" method="get"><div><input type="submit" value="下一頁" /></div></form></td></tr></table>
+<br style="clear: left;" />
+</div>
+</div>
+
+<div id="footer">
+    <!-- GazouBBS v3.0 --><!-- ふたば改0.8 --><!-- Pixmicat! --><small>- <a rel="nofollow noreferrer license" href="http://php.s3.to" target="_blank">GazouBBS</a> + <a rel="nofollow noreferrer license" href="http://www.2chan.net/" target="_blank">futaba</a> + <a rel="nofollow noreferrer license" href="https://github.com/pixmicat/pixmicat" target="_blank">Pixmicat!</a> -</small>
+    <center>
+        <div id="web-ad" style="float; padding-top:5px; padding-bottom:5px;">
+            All trademarks and copyrights on this page are owned by their respective owners.<br>
+            Images uploaded are the responsibility of the Poster. Comments are owned by the Poster.
+        </div>
+	    </center>
+	</div>
+	<script type="text/javascript" src="js/flags.js?t=1126"></script>
+</body>
+</html>

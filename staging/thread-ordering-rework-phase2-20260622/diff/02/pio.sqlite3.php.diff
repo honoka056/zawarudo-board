@@ -1,0 +1,43 @@
+--- /home/linne056/codex-test/projects/zawarudo-board/staging/thread-ordering-rework-phase2-20260622/original/02/lib/pio/pio.sqlite3.php	2026-05-31 22:33:12.541332553 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/thread-ordering-rework-phase2-20260622/patched/02/lib/pio/pio.sqlite3.php	2026-06-22 02:09:12.016981812 +0000
+@@ -373,10 +373,40 @@
+ 
+         $files = $this->removeAttachments($posts, true); // 先遞迴取得刪除文章及其回應附件清單
+         $params = str_repeat('?,', count($posts) - 1) . '?';
++        // [autosage-rework] 刪除前先記下受影響的討論串首篇 (被刪回應所屬的 resto)
++        $affected = array();
++        $sthAff = $this->con->prepare("SELECT DISTINCT resto FROM {$this->tablename} WHERE no IN ($params) AND resto <> 0");
++        $sthAff->execute($posts);
++        while (($aff = $sthAff->fetch(PDO::FETCH_NUM)) !== false) {
++            $affected[] = (int)$aff[0];
++        }
+         $sth = $this->con->prepare("DELETE FROM {$this->tablename} WHERE no IN ($params) OR resto IN($params)");
+         if (!$sth->execute($posts)) {
+             $this->_error_handler('Delete old posts and replies failed', __LINE__);
+         }
++        // [autosage-rework] 依 autosage 規則重算 thread root，避免推文後刪除造成排序異常 (免新增欄位)
++        // 規則：剩餘文章依 no 升冪，bump 截點為第 min(MAX_RES+1, count) 篇 (autosage 關閉 0 則一律取最新)
++        $autosage = defined('MAX_RES') ? (int)MAX_RES : 0;
++        foreach (array_unique($affected) as $tid) {
++            $tid = (int)$tid;
++            $cntStmt = $this->con->prepare("SELECT COUNT(no) FROM {$this->tablename} WHERE no = ? OR resto = ?");
++            $cntStmt->execute(array($tid, $tid));
++            $count = (int)$cntStmt->fetchColumn();
++            if ($count <= 0) {
++                continue; // 首篇已不存在 (整串被刪)
++            }
++            $rank = ($autosage > 0) ? min($autosage + 1, $count) : $count;
++            $selStmt = $this->con->prepare("SELECT time FROM {$this->tablename} WHERE no = ? OR resto = ? ORDER BY no ASC LIMIT 1 OFFSET ?");
++            $selStmt->bindValue(1, $tid, PDO::PARAM_INT);
++            $selStmt->bindValue(2, $tid, PDO::PARAM_INT);
++            $selStmt->bindValue(3, $rank - 1, PDO::PARAM_INT);
++            $selStmt->execute();
++            $bumptime = $selStmt->fetchColumn();
++            if ($bumptime !== false && $bumptime !== null) {
++                $updStmt = $this->con->prepare("UPDATE {$this->tablename} SET root = ? WHERE no = ? AND resto = 0");
++                $updStmt->execute(array(gmdate('Y-m-d H:i:s', (int)$bumptime), $tid));
++            }
++        }
+         return $files;
+     }
+ 

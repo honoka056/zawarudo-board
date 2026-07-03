@@ -1,0 +1,6 @@
+# Phase 3C-1A local new archive files source manifest template
+# Status: TEMPLATE ONLY - not collected by this artifact preparation task
+# Source path: /srv/majeur/virtuelles/archive/src/
+# Required columns:
+# filename	size_bytes	mtime_utc	owner	group	sha256	result	notes
+filename	size_bytes	mtime_utc	owner	group	sha256	result	notes
