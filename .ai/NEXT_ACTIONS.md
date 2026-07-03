@@ -213,11 +213,14 @@ commit 25562b5, annotated tag `phase3c1b-complete`. The production tar contains
 instance-config secrets: mode 600, git-ignored, hash pinned in the manifest.
 Do not push the repo to any remote before a secret audit (GIT_MIGRATION_PLAN).
 
-1. C2 - Storage Backend Externalization (replace the ArchivePublisher
-   backend's local filesystem with a NAS backend) is the next engineering
-   phase. It is NEW work, not a continuation of Phase 3C-1B: it requires its
-   own architecture/specification governance and an explicit START
-   authorization before any coding.
+1. Phase 3C-2 Storage Backend Externalization: START approved 2026-07-03,
+   architecture stage. Architecture Review produced:
+   `PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_ARCHITECTURE_REVIEW_20260703.md`.
+   Awaiting reviewer decisions D1-D3 (accept/adjust recommendations R1-R5,
+   confirm scope excludes transaction persistence/queue, authorize spec
+   drafting). Next artifact after that: Phase 3C-2 Frozen Specification.
+   No implementation, production change, or NAS write before the new
+   specification is frozen.
 2. Future-work findings F1-F7 from the Final Verification Review (staged
    publish, DB row verification, index verification, auto-feature isolation,
    production E2E validation, .stage/.evidence retention + nginx dotfile

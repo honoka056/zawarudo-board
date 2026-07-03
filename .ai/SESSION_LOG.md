@@ -4460,3 +4460,55 @@ preserved and cross-pinned (git tag <-> sha256 manifest <-> production).
 C2 can start from a clean, comparable, restorable baseline.
 
 Not performed: C2 work, production modification, specification changes.
+
+## 2026-07-03 Phase 3C-2 START: Storage Backend Externalization Architecture Review
+
+Reviewer approved Phase 3C-2 START, current stage Architecture, with
+constraints: no production modification, no local-filesystem replacement, no
+NAS writes, Architecture Review only; a new Frozen Specification must be
+submitted before any implementation.
+
+New artifact (new phase, so a new document is permitted under the
+document-set freeze exception):
+
+```text
+.ai/PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_ARCHITECTURE_REVIEW_20260703.md
+```
+
+Inputs used: post-RI-04 production code (read-only), the frozen and
+implementation-verified C1b specification (sections 7.1-7.3), the C2
+transaction engine concept note, the architecture pivot notice, the Phase
+3C-1B architecture plan, RI ledger findings F1-F7, and the phase3c1b-complete
+milestone snapshot.
+
+Key architecture findings recorded:
+
+```text
+- The Phase 3C-1B boundary (ArchivePublisher 4 methods + ArchiveAttempt) is
+  the complete storage touchpoint of archiveThread(); backend externalization
+  inserts beneath it without touching archiveThread() or the contracts.
+- Local consumer inventory constraint: purgeArchive(), featureThread(),
+  deleteFeatured(), buildArchiveIndex(), and the nginx read path all consume
+  the LOCAL archive tree; NAS-only writes would break them. This drives the
+  dual-write recommendation.
+- Recommendation set R1-R5: interface + LocalFilesystemBackend first (zero
+  functional change); dual-write (local authoritative + optional external
+  replica) as first externalization mode; transport leaning SSH push (B3)
+  over mount (B2) because failure behavior maps cleanly to the frozen
+  failure contract and avoids hung-mount coupling to the posting flow;
+  object storage deferred; RI discipline carried forward.
+- Risks K1-K5, open questions Q1-Q8, decision gate D1-D3 recorded in the
+  review document.
+```
+
+Updated: PROJECT_MAP.md (index entry), NEXT_ACTIONS.md (phase state).
+
+Not performed:
+
+```text
+production modification
+local filesystem replacement
+NAS writes
+implementation of any kind
+Phase 3C-2 specification drafting (awaits decision gate D1-D3)
+```
