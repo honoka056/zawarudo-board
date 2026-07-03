@@ -206,6 +206,13 @@ Phase 3C-1B is CLOSED with status IMPLEMENTATION VERIFIED (see `DECISIONS.md`
 2026-07-03 and `RI_IMPLEMENTATION_HISTORY.md`). RI-01 through RI-04 all PASS;
 Final Verification Review PASS. Backups: `backups/archive.php.bak-phase3c1b-ri0{1,2,3,4}-20260703`.
 
+Milestone snapshot (2026-07-03): `backups/milestone-phase3c1b-complete-20260703/`
+(production code+config tar excluding media/generated pages, docs tar,
+SHA256-MANIFEST). Git baseline: repo initialized at `projects/zawarudo-board/`,
+commit 25562b5, annotated tag `phase3c1b-complete`. The production tar contains
+instance-config secrets: mode 600, git-ignored, hash pinned in the manifest.
+Do not push the repo to any remote before a secret audit (GIT_MIGRATION_PLAN).
+
 1. C2 - Storage Backend Externalization (replace the ArchivePublisher
    backend's local filesystem with a NAS backend) is the next engineering
    phase. It is NEW work, not a continuation of Phase 3C-1B: it requires its

@@ -4411,3 +4411,52 @@ production modification
 specification changes
 architecture expansion
 ```
+
+## 2026-07-03 Phase 3C-1B Milestone Snapshot
+
+Per reviewer suggestion, a milestone snapshot was taken before any C2 work.
+
+Snapshot directory:
+
+```text
+projects/zawarudo-board/backups/milestone-phase3c1b-complete-20260703/
+  srv-majeur-code-config-20260703.tar.gz   (16 MB, 2137 files, mode 600)
+  zawarudo-board-ai-docs-20260703.tar.gz   (1.8 MB)
+  SHA256-MANIFEST.txt
+```
+
+Production snapshot scope: /srv/majeur code and config, excluding
+generated pages and media (res/, src/, thumb/, src_stop, src.disabled*,
+src.empty*). Read-only against production. Tar integrity verified:
+inc/archive.php extracted from the tar is byte-identical to production
+(sha256 fdc1eb53...). The tar contains instance-config secrets and is
+therefore mode 600 and excluded from git.
+
+SHA256-MANIFEST.txt pins: the three deployed production files
+(archive.php fdc1eb53..., functions.php 5b882ff8...,
+mod/pages.php c835fe7e...), the full RI backup chain (faa63b94 ->
+a3375bd8 -> 5bc4d01a -> 2712cd85), the three C1a backups, and both
+snapshot tars.
+
+Git baseline:
+
+```text
+Repository: initialized at projects/zawarudo-board/ (the workspace was
+  not previously a git repository; production /srv/majeur remains
+  non-git per the frozen GIT_MIGRATION_PLAN decision).
+Commit: 25562b5 "Phase 3C-1B complete: archive writer governance +
+  RI-01..04 verified" (786 files: .ai docs, backups, staging, CTS).
+Tag: phase3c1b-complete (annotated; embeds the production archive.php
+  baseline sha256).
+.gitignore: excludes the production code/config tar (secrets); its
+  sha256 remains pinned by the committed manifest.
+Constraint recorded in the commit message: do not push this repository
+  to any remote before a secret audit (GIT_MIGRATION_PLAN
+  source-boundary rules).
+```
+
+Result: code, config, documentation, and the complete backup chain are
+preserved and cross-pinned (git tag <-> sha256 manifest <-> production).
+C2 can start from a clean, comparable, restorable baseline.
+
+Not performed: C2 work, production modification, specification changes.
