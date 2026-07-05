@@ -1,0 +1,11 @@
+CTS Verification Report
+timestamp: 2026-06-29T16:09:16Z
+mode: range
+asset: phase3a-canonical-jpg
+filename: 1723784211493.jpg
+result: SKIPPED
+
+checks:
+- mode: SKIPPED expected=range actual=asset does not require range
+
+notes: range mode skipped because asset range_required=false

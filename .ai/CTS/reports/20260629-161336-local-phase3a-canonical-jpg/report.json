@@ -1,0 +1,53 @@
+{
+    "version": 1,
+    "timestamp": "2026-06-29T16:13:39Z",
+    "mode": "local",
+    "asset_id": "phase3a-canonical-jpg",
+    "filename": "1723784211493.jpg",
+    "result": "MANUAL_REQUIRED",
+    "checks": [
+        {
+            "name": "vps_file",
+            "expected": "exists",
+            "actual": "exists",
+            "status": "PASS"
+        },
+        {
+            "name": "http_status",
+            "expected": "200",
+            "actual": "200",
+            "status": "PASS"
+        },
+        {
+            "name": "content_type",
+            "expected": "image/jpeg",
+            "actual": "image/jpeg",
+            "status": "PASS"
+        },
+        {
+            "name": "content_length",
+            "expected": "714850",
+            "actual": "714850",
+            "status": "PASS"
+        },
+        {
+            "name": "x_archive_origin",
+            "expected": "absent",
+            "actual": "absent",
+            "status": "PASS"
+        },
+        {
+            "name": "body_sha256",
+            "expected": "3a459bb2276890dee91da1f697455017c0918e63403f6051f2e57759b1897501",
+            "actual": "3a459bb2276890dee91da1f697455017c0918e63403f6051f2e57759b1897501",
+            "status": "PASS"
+        },
+        {
+            "name": "vps_access_log",
+            "expected": "manual root log verification",
+            "actual": "not attempted by CTS",
+            "status": "MANUAL_REQUIRED"
+        }
+    ],
+    "notes": "VPS access log requires root; CTS did not attempt sudo"
+}

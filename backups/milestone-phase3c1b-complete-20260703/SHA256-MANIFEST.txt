@@ -1,0 +1,17 @@
+# Phase 3C-1B Milestone Snapshot Manifest - 2026-07-03
+# Production files (as deployed, Phase 3C-1B complete):
+fdc1eb5386d6ef594148d2185204c0836618030549f7bfaef43825b4e2d7ad55  /srv/majeur/inc/archive.php
+5b882ff8b9be518b8c332479efa1b5478310111e47e85d2c50e59444fa05d16b  /srv/majeur/inc/functions.php
+c835fe7e8aed373282098387cf427673cedf3b91992d6281955d1f035bd2bcd7  /srv/majeur/inc/mod/pages.php
+# RI backup chain:
+faa63b94c1ef1e775825d4ed3ae2f2311c1bdb78578c290842129f83403408a5  /home/linne056/codex-test/projects/zawarudo-board/backups/archive.php.bak-phase3c1b-ri01-20260703
+a3375bd8cfc5d1b10c42e8e3e8c336ada15c0ee98ca896d41381d6de2a4a98ab  /home/linne056/codex-test/projects/zawarudo-board/backups/archive.php.bak-phase3c1b-ri02-20260703
+5bc4d01a147f2717c3bbb9ead23f7345bdfa6d6be176631df3159c4a3084b306  /home/linne056/codex-test/projects/zawarudo-board/backups/archive.php.bak-phase3c1b-ri03-20260703
+2712cd85372d8f9f4da686cdd30552c8009a0277d67ab2c2c6653d31151959bb  /home/linne056/codex-test/projects/zawarudo-board/backups/archive.php.bak-phase3c1b-ri04-20260703
+# C1a backups:
+faa63b94c1ef1e775825d4ed3ae2f2311c1bdb78578c290842129f83403408a5  /home/linne056/codex-test/projects/zawarudo-board/backups/archive.php.bak-phase3c1b-c1a-20260703
+4b966982fcdafa0a1e3564cadbfcda405c15a56b73a67b8e192c2ad9c22aaa20  /home/linne056/codex-test/projects/zawarudo-board/backups/functions.php.bak-phase3c1b-c1a-20260703
+af630b611c149c4af6233ccb7d7b893d86f6a486b79c8483f08ef6499ce2dc40  /home/linne056/codex-test/projects/zawarudo-board/backups/pages.php.bak-phase3c1b-c1a-20260703
+# Snapshot artifacts:
+7bef9f76bef2cfbfec4d638e13e67b7c558b3954c4a97a0dbd330bee28494ae6  /home/linne056/codex-test/projects/zawarudo-board/backups/milestone-phase3c1b-complete-20260703/srv-majeur-code-config-20260703.tar.gz
+c5b3d01dc5e48f542fe298fc8e913068968682fa4fa258aa8190650ea0fc8a4e  /home/linne056/codex-test/projects/zawarudo-board/backups/milestone-phase3c1b-complete-20260703/zawarudo-board-ai-docs-20260703.tar.gz

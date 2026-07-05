@@ -1,0 +1,11 @@
+--- /home/linne056/codex-test/projects/zawarudo-board/staging/thread-ordering-rework-phase1-20260622/original/00/config.php	2026-06-15 04:29:29.493059205 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/thread-ordering-rework-phase1-20260622/patched/00/config.php	2026-06-22 01:53:58.360419063 +0000
+@@ -8,7 +8,7 @@
+ define("TITLE", '綜合'); // 網頁標題
+ define("HOME", 'https://2cha.org'); // 回首頁的連結
+ define("TOP_LINKS", ''); // 頁面右上方的額外連結，請直接以[<a href="網址" rel="_blank">名稱</a>]格式鍵入，如果不需要開新視窗可刪除rel一段
+-define("MAX_RES", 500); // 回應筆數超過多少則不自動推文 (關閉：0)
++define("MAX_RES", 0); // 回應筆數超過多少則不自動推文 (關閉：0)
+ define("MAX_AGE_TIME", 0); // 討論串可接受推文的時間範圍 (單位：小時，討論串存在超過此時間則回應皆不再自動推文 關閉：0)
+ 
+ $LIMIT_SENSOR = array('ByPostCountCondition'=>18000); // 文章自動刪除機制設定

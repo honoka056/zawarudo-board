@@ -1,0 +1,9 @@
+rsync -a \
+  --omit-dir-times \
+  --numeric-ids \
+  --ignore-existing \
+  --itemize-changes \
+  --out-format='%i\t%n\t%l' \
+  -e 'ssh -F /dev/null -o BatchMode=yes -o IdentitiesOnly=yes -i ~/.ssh/konomi_sftp -o ConnectTimeout=30 -o ServerAliveInterval=30 -o ServerAliveCountMax=4' \
+  /srv/majeur/virtuelles/archive/src/ \
+  linne056@100.64.141.13:/srv/ssd-public/zawarudo/virtuelles/archive/src/

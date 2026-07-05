@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>綜合遊戲</title>
+<link id="first-style" rel="stylesheet" type="text/css" href="/common/css/mainstyle.css?t=51" />
+<link class="second-style" rel="stylesheet" href="/custom_css" />
+<link rel="stylesheet" href="css/thumbnail-hide-mode.css?t=thumbnail-toolbar-three-20260618" />
+<style type="text/css">
+@media only screen and (max-device-width: 480px) {
+	#web-ad { display: none;}
+}
+@media only screen and (min-device-width: 480px) {
+	#mobile-ad { display: none;}
+}
+</style>
+<link rel="stylesheet" type="text/css" href="module/ascii_art/ascii_art.css" />
+<link rel="stylesheet" href="module/css/markdown-simplified.css?v=1.6.0-palette">
+<script src='https://www.google.com/recaptcha/api.js?render=6LfnGaAqAAAAAMahaYRrENTrh53sMCv6rlLDvl0n&hl=zh-TW'></script>
+<script type="text/javascript">
+// <![CDATA[
+var msgs=['在沒有附加圖檔的情況下，請寫入內文','附加圖檔為系統不支援的格式','偵測到您有輸入櫻花日文假名的可能性，將自動為您轉換'];
+var ext="GIF|JPG|JPEG|PNG|WEBP|MP4|WEBM".toUpperCase().split("|");
+// ]]>
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="js/script.js?t=id-colors-20260617124839"></script>
+<script type="text/javascript" src="js/thumbnail-hide-mode.js?t=thumbnail-toolbar-three-20260618"></script>
+
+<script type="text/javascript">
+jQuery(function($){
+        $('div.thread, div.post').find('span[id^=neta] > a').bind('click', function(){
+                $(this).parent().parent().find('*[id^=neta]')
+                        .filter('span').hide().end()
+                        .filter('div').slideDown(0);
+                return false;
+        });
+});
+</script>
+
+</head>
+<body>
+
+<div id="header" style="text-align: center;">
+    
+<div id="toplink">
+    [<a href="https://2cha.org" target="_top">回首頁</a>] [<a href="pixmicat.php?mode=search">搜尋</a>] [<a href="pixmicat.php?mode=module&amp;load=mod_threadlist">檔案區</a>]
+[<a href="pixmicat.php?mode=module&amp;load=mod_catalog">相簿模式</a>]
+  [<a href="pixmicat.php?mode=admin">管理區</a>]
+    <select id="theme-selector">
+        <option value="">預設</option>
+        <option value="dark.css">夜間</option>
+        <option value="2cat.css">淺藍</option>
+    </select>
+
+<!-- 新增的選單 -->
+<select id="board-selector" onchange="window.location.href=this.value;" style="
+    padding: 2px 5px; /* 減小內邊距 */
+    border: 1px solid #999; /* 較淺的邊框顏色 */
+    border-radius: 2px; /* 較小的圓角邊框 */
+    background-color: #f0f0f0; /* 背景顏色與4chan一致 */
+    color: #000; /* 文字顏色黑色 */
+    font-size: 12px; /* 減小字體大小 */
+    cursor: pointer; /* 鼠標懸停時的樣式 */
+    display: inline-block; /* 使按鈕與其他連結顯示在一行 */
+    outline: none; /* 去掉按鈕焦點邊框 */
+    vertical-align: middle; /* 垂直對齊 */
+    margin-right: 10px; /* 與其他元素保持間距 */
+    float: left; /* 將選單浮動到左邊 */
+">
+    <option value="//2cha.org/00/">/00/ - 綜合</option>
+    <option value="//2cha.org/02/">/02/ - 遊戲</option>
+    <option value="//2cha.org/64/">/64/ - 掛圖</option>
+</select>
+
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    var selector = document.getElementById('board-selector');
+    
+    // 去掉 currentPath 中的文件名部分，僅保留目錄路徑
+    var currentPath = window.location.pathname.replace(/\/[^\/]*$/, "/");
+
+    for (var i = 0; i < selector.options.length; i++) {
+        var optionValue = new URL(selector.options[i].value, window.location.origin).pathname;
+
+        if (optionValue === currentPath) {
+            selector.selectedIndex = i;
+            break;
+        }
+    }
+});
+</script>
+
+</div>
+
+    <br />
+    <h1>綜合遊戲</h1>
+
+
+
+    <hr class="top" />
+</div>
+
+<form action="pixmicat.php" method="post" enctype="multipart/form-data" id="postform_main">
+<div id="postform">
+
+
+<input type="hidden" name="mode" value="regist" />
+<input type="hidden" name="MAX_FILE_SIZE" value="5242880" />
+<input type="hidden" name="upfile_path" value="" />
+
+<div style="text-align: center;">
+<table id="postform_tbl" style="padding: 10px;border-spacing; 10px; margin: 0px auto; text-align: left;">
+<tr><td class="Form_bg"><b>名 稱</b></td><td><input class="hide" value="DO NOT FIX THIS" type="text" name="sub" /><input class="hide" type="text" name="name" value="spammer" /><input maxlength="100" type="text" name="bvUFbdrIC" id="fname" size="28" value="" /> <input type="submit" name="sendbtn" value="送 出" /></td></tr>
+<tr><td class="Form_bg"><b>標 題</b></td><td><input maxlength="100"  type="text" name="SJBgiFbhj" id="fsub" size="28" value="" /></td></tr>
+<tr><td class="Form_bg"><b>內 文</b></td><td><textarea maxlength="2000" name="pOBvrtyJK" id="fcom" cols="48" rows="4" style="width: 400px; height: 80px;"></textarea><textarea name="com" class="hide" cols="48" rows="4">EID OG SMAPS</textarea></td></tr>
+<tr><td class="Form_bg"><b>附加圖檔</b></td><td><input type="file" name="upfile" id="fupfile"/><input class="hide" type="checkbox" name="reply" value="yes" />[<input type="checkbox" name="noimg" id="noimg" value="on" /><label for="noimg">無貼圖</label>]
+
+ [<input type="checkbox" name="ObHGyhdTR" id="femail" value="sage" /><input type="text" class="hide" name="email" value="foo@foo.bar" /><label for="femail">SAGE</label>]
+</td></tr>
+
+
+<tr><th class="Form_bg">驗證</th>
+<td>
+    <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response" data-sitekey="6LfnGaAqAAAAAMahaYRrENTrh53sMCv6rlLDvl0n" data-action="submit">
+    <script>
+        (function() {
+            var form = document.getElementById("postform_main") || document.querySelector("form#postform_main");
+            var tokenField = document.getElementById("g-recaptcha-response");
+            if (!form || !tokenField || typeof grecaptcha === "undefined") return;
+
+            form.addEventListener("submit", function(event) {
+                if (form.getAttribute("data-recaptcha-submitting") === "1") return;
+
+                event.preventDefault();
+                grecaptcha.ready(function() {
+                    grecaptcha.execute("6LfnGaAqAAAAAMahaYRrENTrh53sMCv6rlLDvl0n", {action: "submit"}).then(function(token) {
+                        tokenField.value = token;
+                        form.setAttribute("data-recaptcha-submitting", "1");
+                        form.submit();
+                    }).catch(function() {
+                        form.removeAttribute("data-recaptcha-submitting");
+                        alert("reCAPTCHA 驗證初始化失敗，請重新整理後再試。");
+                    });
+                });
+            });
+        })();
+    </script>
+</td></tr>
+<tr><td colspan="2">
+<div id="postinfo">
+<ul><li>可附加圖檔類型：GIF, JPG, JPEG, PNG, WEBP, MP4, WEBM，瀏覽器才能正常附加圖檔</li><li>附加圖檔最大上傳資料量為 5120 KB。</li><li>當檔案超過寬 250 像素、高 250 像素時會自動縮小尺寸顯示</li>
+<li>目前附加圖檔使用量大小： 97.22 MB  / 976.56 MB </li>
+<li>AA可使用 [aa][/aa] 防止變形</li>
+<li>簡易 Markdown：<code>~~刪除~~</code> <code>==反白==</code> <code>**粗體**</code> <code>_斜體_</code> <code>[small]</code>/<code>[large]</code> <span class="markdown-help-tip" tabindex="0">色碼<span class="markdown-help-popup"><span class="markdown-help-title">柔和色碼，適合現代介面文字</span><code>[c1]寶藍[/c1]</code><span>#1E3A8A</span><code>[c2]湖翠[/c2]</code><span>#0D9488</span><code>[c3]暖橘[/c3]</code><span>#F97316</span><code>[c4]藤紫[/c4]</code><span>#8B5CF6</span><code>[c5]玫紅[/c5]</code><span>#E11D48</span><code>[c6]靛青[/c6]</code><span>#4F46E5</span><code>[c7]琥珀[/c7]</code><span>#D97706</span><code>[c8]柔灰[/c8]</code><span>#64748B</span><code>[c9]雪白[/c9]</code><span>#F8FAFC</span><code>[c10]茶褐[/c10]</code><span>#92400E</span><code>[c11]墨黑[/c11]</code><span>#111827</span><code>[c12]松綠[/c12]</code><span>#166534</span></span></span></li>
+
+
+<li>為了對所有平台用戶友善請盡量上傳mp4影片</li>	
+<li><a href='https://discord.gg/5yDyfG8Eht' target='_blank'>有管理問題或建議歡迎來到管理群組</a></li>
+<li>Beta中</li>
+</ul>
+</div>
+</td></tr>
+</table>
+</div>
+<center>
+
+<hr />
+</div>
+</form>
+
+
+<div id="contents">
+
+<form action="pixmicat.php" method="post">
+<div id="threads" class="autopagerize_page_element">
+<div class="thread" data-no="960">
+<div class="post threadpost" data-no="960" id="r960">
+
+
+<div class="post-head"><input type="checkbox" name="960" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/23 星期六 20:48:01.882 ID:AoSbHEfc 🇹🇼</span><span class="qlink" data-no="960">No.960</span><span class="rlink">[<a href="pixmicat.php?res=960">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=6W9CF8PeJRk" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=6W9CF8PeJRk</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="958">
+<div class="post threadpost" data-no="958" id="r958">
+
+
+<div class="post-head"><input type="checkbox" name="958" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/23 星期六 12:00:43.537 ID:AoSbHEfc 🇹🇼</span><span class="qlink" data-no="958">No.958</span><span class="rlink">[<a href="pixmicat.php?res=958">回應</a>]</span></div>
+<div class="quote">Hey! I've been playing this game - POST APO TYCOON - finally something with no clans, no stress, and no ads. They just added a way to get extra bonuses if I bring a friend along. Want to join me? You'll also get a starter reward if you use my link! Important: You must click this link on your mobile device (PC isn't supported) so we get correctly linked: <a href="https://pat.sng.link/Eti1x/pfk8?_dl=https%3A%2F%2Fpat.sng.link&amp;_smtype=3&amp;_p=Y2vfGQfxiTx8Xa2hFwWA" target="_blank" rel="nofollow noreferrer">https://pat.sng.link/Eti1x/pfk8?_dl=https%3A%2F%2Fpat.sng.link&amp;_smtype=3&amp;_p=Y2vfGQfxiTx8Xa2hFwWA</a></div>
+
+</div>
+
+<div class="post reply" data-no="959" id="r959">
+<div class="post-head"><input type="checkbox" name="959" value="delete" /><span class="name">無名</span><span class="now">26/05/23 星期六 20:39:51.491 ID:.Ols6l8o 🇹🇼</span><span class="qlink" data-no="959">No.959</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r958">&gt;&gt;958</a></span><br />不要亂版！<br />請網管快速刪除！</div>
+
+</div>
+
+<div class="post reply" data-no="961" id="r961">
+<div class="post-head"><input type="checkbox" name="961" value="delete" /><span class="name">無名</span><span class="now">26/05/23 星期六 20:48:51.768 ID:AoSbHEfc 🇹🇼</span><span class="qlink" data-no="961">No.961</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r959">&gt;&gt;959</a></span><br />這樣叫亂板喔！<br />你就是亂板仔不是嗎？</div>
+
+</div>
+
+<div class="post reply" data-no="962" id="r962">
+<div class="post-head"><input type="checkbox" name="962" value="delete" /><span class="name">無名</span><span class="now">26/05/23 星期六 20:59:48.026 ID:AoSbHEfc 🇹🇼</span><span class="qlink" data-no="962">No.962</span></div>
+
+
+<div class="quote"><a href="https://www.youtube.com/watch?v=xMnRLoyviD0" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=xMnRLoyviD0</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="957">
+<div class="post threadpost" data-no="957" id="r957">
+
+
+<div class="post-head"><input type="checkbox" name="957" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/22 星期五 08:52:07.723 ID:opyqKh2c 🇹🇼</span><span class="qlink" data-no="957">No.957</span><span class="rlink">[<a href="pixmicat.php?res=957">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=CY8q3Eoss1k" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=CY8q3Eoss1k</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="955">
+<div class="post threadpost" data-no="955" id="r955">
+
+
+<div class="post-head"><input type="checkbox" name="955" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/22 星期五 07:15:45.849 ID:opyqKh2c 🇹🇼</span><span class="qlink" data-no="955">No.955</span><span class="rlink">[<a href="pixmicat.php?res=955">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=cXhHVpkD9A8" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=cXhHVpkD9A8</a></div>
+
+</div>
+
+<div class="post reply" data-no="956" id="r956">
+<div class="post-head"><input type="checkbox" name="956" value="delete" /><span class="name">無名</span><span class="now">26/05/22 星期五 08:51:11.614 ID:opyqKh2c 🇹🇼</span><span class="qlink" data-no="956">No.956</span></div>
+
+
+<div class="quote"><a href="https://www.youtube.com/watch?v=ztqeoMHeiAo" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=ztqeoMHeiAo</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="954">
+<div class="post threadpost" data-no="954" id="r954">
+
+
+<div class="post-head"><input type="checkbox" name="954" value="delete" /><span class="title">【異環】的輪椅</span><span class="name">無名</span><span class="now">26/05/22 星期五 07:13:38.251 ID:opyqKh2c 🇹🇼</span><span class="qlink" data-no="954">No.954</span><span class="rlink">[<a href="pixmicat.php?res=954">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/shorts/RR6yBnFWCOc" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/shorts/RR6yBnFWCOc</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="953">
+<div class="post threadpost" data-no="953" id="r953">
+
+
+<div class="post-head"><input type="checkbox" name="953" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/21 星期四 09:45:53.752 ID:NGzCB7lI 🇹🇼</span><span class="qlink" data-no="953">No.953</span><span class="rlink">[<a href="pixmicat.php?res=953">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=oe7iTEFw9YU" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=oe7iTEFw9YU</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="952">
+<div class="post threadpost" data-no="952" id="r952">
+
+
+<div class="post-head"><input type="checkbox" name="952" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/21 星期四 09:44:30.912 ID:NGzCB7lI 🇹🇼</span><span class="qlink" data-no="952">No.952</span><span class="rlink">[<a href="pixmicat.php?res=952">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=sG7qT2JGG2c" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=sG7qT2JGG2c</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="947">
+<div class="post threadpost" data-no="947" id="r947">
+
+
+<div class="post-head"><input type="checkbox" name="947" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/20 星期三 19:39:43.041 ID:PG8H3C4c 🇹🇼</span><span class="qlink" data-no="947">No.947</span><span class="rlink">[<a href="pixmicat.php?res=947">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=nIbC4QSq0n0" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=nIbC4QSq0n0</a></div>
+
+</div>
+
+<div class="post reply" data-no="951" id="r951">
+<div class="post-head"><input type="checkbox" name="951" value="delete" /><span class="name">無名</span><span class="now">26/05/21 星期四 09:43:46.995 ID:NGzCB7lI 🇹🇼</span><span class="qlink" data-no="951">No.951</span></div>
+
+
+<div class="quote"><a href="https://www.youtube.com/watch?v=nLx5sQoJodk" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=nLx5sQoJodk</a><br /><a href="https://www.youtube.com/watch?v=jLGmdOizekM" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=jLGmdOizekM</a><br /><a href="https://www.youtube.com/watch?v=pFFhltg2fe8" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=pFFhltg2fe8</a></div>
+
+</div>
+
+<div class="post reply" data-no="979" id="r979">
+<div class="post-head"><input type="checkbox" name="979" value="delete" /><span class="name">無名</span><span class="now">26/06/02 星期二 17:40:09.488 ID:jwY2FxK6 🇹🇼</span><span class="qlink" data-no="979">No.979</span></div>
+
+
+<div class="quote"><a href="https://www.youtube.com/watch?v=eNZTvuIWcps" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=eNZTvuIWcps</a><br />2&quot;32</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="950">
+<div class="post threadpost" data-no="950" id="r950">
+
+
+<div class="post-head"><input type="checkbox" name="950" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/21 星期四 09:41:56.466 ID:NGzCB7lI 🇹🇼</span><span class="qlink" data-no="950">No.950</span><span class="rlink">[<a href="pixmicat.php?res=950">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=9VxOI4Ybhj0" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=9VxOI4Ybhj0</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="945">
+<div class="post threadpost" data-no="945" id="r945">
+
+
+<div class="post-head"><input type="checkbox" name="945" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/19 星期二 04:15:13.730 ID:LB7RQhnM 🇹🇼</span><span class="qlink" data-no="945">No.945</span><span class="rlink">[<a href="pixmicat.php?res=945">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=h5N2LBdXn_w" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=h5N2LBdXn_w</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="944">
+<div class="post threadpost" data-no="944" id="r944">
+
+
+<div class="post-head"><input type="checkbox" name="944" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/17 星期日 11:36:29.861 ID:.EZHwtTo 🇹🇼</span><span class="qlink" data-no="944">No.944</span><span class="rlink">[<a href="pixmicat.php?res=944">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=8iJ_XMrBIMw" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=8iJ_XMrBIMw</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="942">
+<div class="post threadpost" data-no="942" id="r942">
+
+
+<div class="post-head"><input type="checkbox" name="942" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/17 星期日 11:34:45.655 ID:.EZHwtTo 🇹🇼</span><span class="qlink" data-no="942">No.942</span><span class="rlink">[<a href="pixmicat.php?res=942">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=hT06dqOP_Z8" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=hT06dqOP_Z8</a></div>
+
+</div>
+
+<div class="post reply" data-no="943" id="r943">
+<div class="post-head"><input type="checkbox" name="943" value="delete" /><span class="name">無名</span><span class="now">26/05/17 星期日 11:35:32.523 ID:.EZHwtTo 🇹🇼</span><span class="qlink" data-no="943">No.943</span></div>
+
+
+<div class="quote"><a href="https://www.youtube.com/watch?v=zp9JCpWqA9o" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=zp9JCpWqA9o</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="935">
+<div class="post threadpost" data-no="935" id="r935">
+
+
+<div class="post-head"><input type="checkbox" name="935" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/14 星期四 22:02:01.275 ID:FIfW./5I 🇹🇼</span><span class="qlink" data-no="935">No.935</span><span class="rlink">[<a href="pixmicat.php?res=935">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=vF7TYF-YCjc" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=vF7TYF-YCjc</a></div>
+
+</div>
+
+<div class="post reply" data-no="941" id="r941">
+<div class="post-head"><input type="checkbox" name="941" value="delete" /><span class="name">無名</span><span class="now">26/05/16 星期六 19:04:42.752 ID:El4IM0Bo 🇹🇼</span><span class="qlink" data-no="941">No.941</span></div>
+
+
+<div class="quote">希望鬥神傳三部曲可以重製。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="934">
+<div class="post threadpost" data-no="934" id="r934">
+
+
+<div class="post-head"><input type="checkbox" name="934" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/14 星期四 10:06:17.981 ID:FIfW./5I 🇹🇼</span><span class="qlink" data-no="934">No.934</span><span class="rlink">[<a href="pixmicat.php?res=934">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=tUxOwccy87A" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=tUxOwccy87A</a><br /><a href="https://www.youtube.com/watch?v=f4dtJFR1g0w" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=f4dtJFR1g0w</a></div>
+
+</div>
+
+<div class="post reply" data-no="940" id="r940">
+<div class="post-head"><input type="checkbox" name="940" value="delete" /><span class="name">無名</span><span class="now">26/05/15 星期五 20:40:52.280 ID:.Cz55zms 🇹🇼</span><span class="qlink" data-no="940">No.940</span></div>
+
+
+<div class="quote"><a href="https://www.youtube.com/watch?v=twFGb0tG__I" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=twFGb0tG__I</a></div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="936">
+<div class="post threadpost" data-no="936" id="r936">
+
+
+<div class="post-head"><input type="checkbox" name="936" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/05/14 星期四 23:01:14.898 ID:FIfW./5I 🇹🇼</span><span class="qlink" data-no="936">No.936</span><span class="rlink">[<a href="pixmicat.php?res=936">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=1mN2XFzHxe0" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=1mN2XFzHxe0</a><br /><a href="https://www.youtube.com/watch?v=ILImYlIqMtE" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=ILImYlIqMtE</a></div>
+
+</div>
+
+<div class="post reply" data-no="939" id="r939">
+<div class="post-head"><input type="checkbox" name="939" value="delete" /><span class="name">無名</span><span class="now">26/05/15 星期五 10:38:12.817 ID:.Cz55zms 🇹🇼</span><span class="qlink" data-no="939">No.939</span></div>
+
+
+<div class="quote"><a href="https://www.youtube.com/watch?v=BmWm0dNmPes" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=BmWm0dNmPes</a></div>
+
+</div>
+
+<hr />
+</div>
+</div>
+
+
+
+</div>
+<div id="del">
+<table style="float: right;">
+<tr><td style="text-align:center;white-space: nowrap;">
+<input type="hidden" name="mode" value="usrdel" />【刪除文章】[<input type="checkbox" name="onlyimgdel" id="onlyimgdel" value="on" /><label for="onlyimgdel">僅刪除附加圖檔</label>]<br />
+刪除用密碼: <input type="text" name="pwd" size="8" value="" /><input type="submit" value=" 執行 " />
+</td></tr>
+</table>
+</div>
+
+</form>
+<div id="page_switch"><table style="border: 1px solid gray" ><tr><td><form action="2.htm" method="get"><div><input type="submit" value="上一頁" /></div></form></td><td>[<a href="index.htm?">0</a>] [<a href="1.htm?">1</a>] [<a href="2.htm?">2</a>] [<b>3</b>] [<a href="4.htm?" rel="next">4</a>] [<a href="5.htm?">5</a>] [<a href="6.htm?">6</a>] [<a href="7.htm?">7</a>] [<a href="8.htm?">8</a>] [<a onclick="var page=prompt('Jump to page: (0-23)', 0);if(page != null) document.location='pixmicat.php?page_num='+Math.min(23, Math.max(0, page))+''">...</a>][<a href="pixmicat.php?page_num=23">23</a>] </td><td><form action="4.htm" method="get"><div><input type="submit" value="下一頁" /></div></form></td></tr></table>
+<br style="clear: left;" />
+</div>
+</div>
+
+<div id="footer">
+    <!-- GazouBBS v3.0 --><!-- ふたば改0.8 --><!-- Pixmicat! --><small>- <a rel="nofollow noreferrer license" href="http://php.s3.to" target="_blank">GazouBBS</a> + <a rel="nofollow noreferrer license" href="http://www.2chan.net/" target="_blank">futaba</a> + <a rel="nofollow noreferrer license" href="https://github.com/pixmicat/pixmicat" target="_blank">Pixmicat!</a> -</small>
+    <center>
+        <div id="web-ad" style="float; padding-top:5px; padding-bottom:5px;">
+            All trademarks and copyrights on this page are owned by their respective owners.<br>
+            Images uploaded are the responsibility of the Poster. Comments are owned by the Poster.
+        </div>
+    </center>
+</div>
+<script type="text/javascript" src="js/flags.js?t=1123"></script>
+
+</body>
+</html>

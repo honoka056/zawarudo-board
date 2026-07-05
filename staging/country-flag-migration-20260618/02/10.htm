@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>綜合遊戲</title>
+<link id="first-style" rel="stylesheet" type="text/css" href="/common/css/mainstyle.css?t=51" />
+<link class="second-style" rel="stylesheet" href="/custom_css" />
+<link rel="stylesheet" href="css/thumbnail-hide-mode.css?t=thumbnail-toolbar-three-20260618" />
+<link rel="stylesheet" href="/flags/flags.css?t=country-flag-20260618" />
+<style type="text/css">
+@media only screen and (max-device-width: 480px) {
+	#web-ad { display: none;}
+}
+@media only screen and (min-device-width: 480px) {
+	#mobile-ad { display: none;}
+}
+</style>
+<link rel="stylesheet" type="text/css" href="module/ascii_art/ascii_art.css" />
+<link rel="stylesheet" href="module/css/markdown-simplified.css?v=1.6.0-palette">
+<script src='https://www.google.com/recaptcha/api.js?render=6LfnGaAqAAAAAMahaYRrENTrh53sMCv6rlLDvl0n&hl=zh-TW'></script>
+<script type="text/javascript">
+// <![CDATA[
+var msgs=['在沒有附加圖檔的情況下，請寫入內文','附加圖檔為系統不支援的格式','偵測到您有輸入櫻花日文假名的可能性，將自動為您轉換'];
+var ext="GIF|JPG|JPEG|PNG|WEBP|MP4|WEBM".toUpperCase().split("|");
+// ]]>
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="js/script.js?t=id-colors-20260617124839"></script>
+<script type="text/javascript" src="js/thumbnail-hide-mode.js?t=thumbnail-toolbar-three-20260618"></script>
+
+<script type="text/javascript">
+jQuery(function($){
+        $('div.thread, div.post').find('span[id^=neta] > a').bind('click', function(){
+                $(this).parent().parent().find('*[id^=neta]')
+                        .filter('span').hide().end()
+                        .filter('div').slideDown(0);
+                return false;
+        });
+});
+</script>
+
+</head>
+<body>
+
+<div id="header" style="text-align: center;">
+    
+<div id="toplink">
+    [<a href="https://2cha.org" target="_top">回首頁</a>] [<a href="pixmicat.php?mode=search">搜尋</a>] [<a href="pixmicat.php?mode=module&amp;load=mod_threadlist">檔案區</a>]
+[<a href="pixmicat.php?mode=module&amp;load=mod_catalog">相簿模式</a>]
+  [<a href="pixmicat.php?mode=admin">管理區</a>] [<a href="index.htm?">重新整理</a>]
+    <select id="theme-selector">
+        <option value="">預設</option>
+        <option value="dark.css">夜間</option>
+        <option value="2cat.css">淺藍</option>
+    </select>
+
+<!-- 新增的選單 -->
+<select id="board-selector" onchange="window.location.href=this.value;" style="
+    padding: 2px 5px; /* 減小內邊距 */
+    border: 1px solid #999; /* 較淺的邊框顏色 */
+    border-radius: 2px; /* 較小的圓角邊框 */
+    background-color: #f0f0f0; /* 背景顏色與4chan一致 */
+    color: #000; /* 文字顏色黑色 */
+    font-size: 12px; /* 減小字體大小 */
+    cursor: pointer; /* 鼠標懸停時的樣式 */
+    display: inline-block; /* 使按鈕與其他連結顯示在一行 */
+    outline: none; /* 去掉按鈕焦點邊框 */
+    vertical-align: middle; /* 垂直對齊 */
+    margin-right: 10px; /* 與其他元素保持間距 */
+    float: left; /* 將選單浮動到左邊 */
+">
+    <option value="//2cha.org/00/">/00/ - 綜合</option>
+    <option value="//2cha.org/02/">/02/ - 遊戲</option>
+    <option value="//2cha.org/64/">/64/ - 掛圖</option>
+</select>
+
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    var selector = document.getElementById('board-selector');
+    
+    // 去掉 currentPath 中的文件名部分，僅保留目錄路徑
+    var currentPath = window.location.pathname.replace(/\/[^\/]*$/, "/");
+
+    for (var i = 0; i < selector.options.length; i++) {
+        var optionValue = new URL(selector.options[i].value, window.location.origin).pathname;
+
+        if (optionValue === currentPath) {
+            selector.selectedIndex = i;
+            break;
+        }
+    }
+});
+</script>
+
+</div>
+
+    <br />
+    <h1>綜合遊戲</h1>
+
+
+
+    <hr class="top" />
+</div>
+
+<form action="pixmicat.php" method="post" enctype="multipart/form-data" id="postform_main">
+<div id="postform">
+
+
+<input type="hidden" name="mode" value="regist" />
+<input type="hidden" name="MAX_FILE_SIZE" value="5242880" />
+<input type="hidden" name="upfile_path" value="" />
+
+<div style="text-align: center;">
+<table id="postform_tbl" style="padding: 10px;border-spacing; 10px; margin: 0px auto; text-align: left;">
+<tr><td class="Form_bg"><b>名 稱</b></td><td><input class="hide" value="DO NOT FIX THIS" type="text" name="sub" /><input class="hide" type="text" name="name" value="spammer" /><input maxlength="100" type="text" name="bvUFbdrIC" id="fname" size="28" value="" /> <input type="submit" name="sendbtn" value="送 出" /></td></tr>
+<tr><td class="Form_bg"><b>標 題</b></td><td><input maxlength="100"  type="text" name="SJBgiFbhj" id="fsub" size="28" value="" /></td></tr>
+<tr><td class="Form_bg"><b>內 文</b></td><td><textarea maxlength="2000" name="pOBvrtyJK" id="fcom" cols="48" rows="4" style="width: 400px; height: 80px;"></textarea><textarea name="com" class="hide" cols="48" rows="4">EID OG SMAPS</textarea></td></tr>
+<tr><td class="Form_bg"><b>附加圖檔</b></td><td><input type="file" name="upfile" id="fupfile"/><input class="hide" type="checkbox" name="reply" value="yes" />[<input type="checkbox" name="noimg" id="noimg" value="on" /><label for="noimg">無貼圖</label>]
+
+ [<input type="checkbox" name="ObHGyhdTR" id="femail" value="sage" /><input type="text" class="hide" name="email" value="foo@foo.bar" /><label for="femail">SAGE</label>]
+</td></tr>
+
+
+<tr><th class="Form_bg">驗證</th>
+<td>
+    <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response" data-sitekey="6LfnGaAqAAAAAMahaYRrENTrh53sMCv6rlLDvl0n" data-action="submit">
+    <script>
+        (function() {
+            var form = document.getElementById("postform_main") || document.querySelector("form#postform_main");
+            var tokenField = document.getElementById("g-recaptcha-response");
+            if (!form || !tokenField || typeof grecaptcha === "undefined") return;
+
+            form.addEventListener("submit", function(event) {
+                if (form.getAttribute("data-recaptcha-submitting") === "1") return;
+
+                event.preventDefault();
+                grecaptcha.ready(function() {
+                    grecaptcha.execute("6LfnGaAqAAAAAMahaYRrENTrh53sMCv6rlLDvl0n", {action: "submit"}).then(function(token) {
+                        tokenField.value = token;
+                        form.setAttribute("data-recaptcha-submitting", "1");
+                        form.submit();
+                    }).catch(function() {
+                        form.removeAttribute("data-recaptcha-submitting");
+                        alert("reCAPTCHA 驗證初始化失敗，請重新整理後再試。");
+                    });
+                });
+            });
+        })();
+    </script>
+</td></tr>
+<tr><td colspan="2">
+<div id="postinfo">
+<ul><li>可附加圖檔類型：GIF, JPG, JPEG, PNG, WEBP, MP4, WEBM，瀏覽器才能正常附加圖檔</li><li>附加圖檔最大上傳資料量為 5120 KB。</li><li>當檔案超過寬 250 像素、高 250 像素時會自動縮小尺寸顯示</li>
+<li>目前附加圖檔使用量大小： 97.22 MB  / 976.56 MB </li>
+<li>AA可使用 [aa][/aa] 防止變形</li>
+<li>簡易 Markdown：<code>~~刪除~~</code> <code>==反白==</code> <code>**粗體**</code> <code>_斜體_</code> <code>[small]</code>/<code>[large]</code> <span class="markdown-help-tip" tabindex="0">色碼<span class="markdown-help-popup"><span class="markdown-help-title">柔和色碼，適合現代介面文字</span><code>[c1]寶藍[/c1]</code><span>#1E3A8A</span><code>[c2]湖翠[/c2]</code><span>#0D9488</span><code>[c3]暖橘[/c3]</code><span>#F97316</span><code>[c4]藤紫[/c4]</code><span>#8B5CF6</span><code>[c5]玫紅[/c5]</code><span>#E11D48</span><code>[c6]靛青[/c6]</code><span>#4F46E5</span><code>[c7]琥珀[/c7]</code><span>#D97706</span><code>[c8]柔灰[/c8]</code><span>#64748B</span><code>[c9]雪白[/c9]</code><span>#F8FAFC</span><code>[c10]茶褐[/c10]</code><span>#92400E</span><code>[c11]墨黑[/c11]</code><span>#111827</span><code>[c12]松綠[/c12]</code><span>#166534</span></span></span></li>
+
+
+<li>為了對所有平台用戶友善請盡量上傳mp4影片</li>	
+<li><a href='https://discord.gg/5yDyfG8Eht' target='_blank'>有管理問題或建議歡迎來到管理群組</a></li>
+<li>Beta中</li>
+</ul>
+</div>
+</td></tr>
+</table>
+</div>
+<center>
+
+<hr />
+</div>
+</form>
+
+
+<div id="contents">
+
+<form action="pixmicat.php" method="post">
+<div id="threads" class="autopagerize_page_element">
+<div class="thread" data-no="636">
+<div class="post threadpost" data-no="636" id="r636">
+
+
+<div class="post-head"><input type="checkbox" name="636" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/12 星期四 05:56:01.944 ID:fqhJpiG. 🇹🇼</span> <span class="qlink" data-no="636">No.636</span><span class="rlink">[<a href="pixmicat.php?res=636">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=hTHzj7MCv9Y" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=hTHzj7MCv9Y</a></div>
+
+</div>
+
+<div class="post reply" data-no="639" id="r639">
+<div class="post-head"><input type="checkbox" name="639" value="delete" /><span class="name">無名</span><span class="now">26/03/12 星期四 23:47:53.076 ID:TfOeHNCs 🇹🇼</span> <span class="qlink" data-no="639">No.639</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r636">&gt;&gt;636</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="583">
+<div class="post threadpost" data-no="583" id="r583">
+<div class="file-text">檔名：<a href="//2cha.org/02/src/1772703270357.jpg" target="_blank" rel="nofollow">1772703270357.jpg</a>-(1545 KB, 1920x1080)</div>
+<a class="file-thumb" href="//2cha.org/02/src/1772703270357.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/02/thumb/1772703270357s.jpg" style="width: 251px; height: 141px;" class="img" alt="1545 KB" title="1545 KB" /></a>
+<div class="post-head"><input type="checkbox" name="583" value="delete" /><span class="title">對魔忍特遣隊</span><span class="name">無名</span><span class="now">26/03/05 星期四 17:34:30.360 ID:Of14Bkko 🇹🇼</span> <span class="qlink" data-no="583">No.583</span><span class="rlink">[<a href="pixmicat.php?res=583">回應</a>]</span></div>
+<div class="quote">對魔忍系列最新力作《對魔忍特遣隊》正式上線 百位系列作角色全數登場<br /><a href="https://gnn.gamer.com.tw/detail.php?sn=301249" target="_blank" rel="nofollow noreferrer">https://gnn.gamer.com.tw/detail.php?sn=301249</a></div>
+
+</div>
+
+<div class="post reply" data-no="586" id="r586">
+<div class="post-head"><input type="checkbox" name="586" value="delete" /><span class="name">無名</span><span class="now">26/03/06 星期五 12:12:20.081 ID:Gwft/drE 🇹🇼</span> <span class="qlink" data-no="586">No.586</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r583">&gt;&gt;583</a></span><br />拿掉色情內容的粉絲向遊戲作品</div>
+
+</div>
+
+<div class="post reply" data-no="600" id="r600">
+<div class="post-head"><input type="checkbox" name="600" value="delete" /><span class="name">無名</span><span class="now">26/03/07 星期六 11:39:27.762 ID:tsl3oK9. 🇹🇼</span> <span class="qlink" data-no="600">No.600</span></div>
+
+
+<div class="quote">無法色色<br />還算是對魔忍嗎</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="633">
+<div class="post threadpost" data-no="633" id="r633">
+
+
+<div class="post-head"><input type="checkbox" name="633" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/11 星期三 06:55:09.900 ID:hJiUYcKo 🇹🇼</span> <span class="qlink" data-no="633">No.633</span><span class="rlink">[<a href="pixmicat.php?res=633">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=zpMmOTkGG4Q" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=zpMmOTkGG4Q</a><br /><br />戰爭雷霆</div>
+
+</div>
+
+<div class="post reply" data-no="635" id="r635">
+<div class="post-head"><input type="checkbox" name="635" value="delete" /><span class="name">無名</span><span class="now">26/03/11 星期三 12:34:08.150 ID:ueGvVZcg 🇹🇼</span> <span class="qlink" data-no="635">No.635</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r633">&gt;&gt;633</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="632">
+<div class="post threadpost" data-no="632" id="r632">
+
+
+<div class="post-head"><input type="checkbox" name="632" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/11 星期三 00:32:20.343 ID:O3RxRYDA 🇹🇼</span> <span class="qlink" data-no="632">No.632</span><span class="rlink">[<a href="pixmicat.php?res=632">回應</a>]</span></div>
+<div class="quote"><a href="https://youtu.be/P38Ej1nYj3E?si=yKreBrRW9Bsvo37h" target="_blank" rel="nofollow noreferrer">https://youtu.be/P38Ej1nYj3E?si=yKreBrRW9Bsvo37h</a></div>
+
+</div>
+
+<div class="post reply" data-no="634" id="r634">
+<div class="post-head"><input type="checkbox" name="634" value="delete" /><span class="name">無名</span><span class="now">26/03/11 星期三 12:33:55.422 ID:ueGvVZcg 🇹🇼</span> <span class="qlink" data-no="634">No.634</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r632">&gt;&gt;632</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="561">
+<div class="post threadpost" data-no="561" id="r561">
+<div class="file-text">檔名：<a href="//2cha.org/02/src/1772557440954.jpg" target="_blank" rel="nofollow">1772557440954.jpg</a>-(27 KB, 490x371)</div>
+<a class="file-thumb" href="//2cha.org/02/src/1772557440954.jpg" target="_blank" rel="nofollow"><img src="//2cha.org/02/thumb/1772557440954s.jpg" style="width: 250px; height: 190px;" class="img" alt="27 KB" title="27 KB" /></a>
+<div class="post-head"><input type="checkbox" name="561" value="delete" /><span class="title">PlayStation 2發售26週年了</span><span class="name">影武者</span><span class="now">26/03/04 星期三 01:04:00.954 ID:27tY6ReQ 🇹🇼</span> <span class="qlink" data-no="561">No.561</span><span class="rlink">[<a href="pixmicat.php?res=561">回應</a>]</span></div>
+<div class="quote">2000年3月4日是PlayStation 2在日本發售的日子，<br /><br />到今天已經有26週年了，<br /><br />在此慶生！<br /><br />以下是本人曾經擁有的遊戲機：<br /><br />Family Computer（紅白機）<br /><br />Game Boy（初版）<br /><br />Super Famicom<br /><br />Sega Saturn<br /><br />Dreamcast<br /><br />Game Boy Advance（初版）<br /><br />Game Boy Advance SP<br /><br />Nintendo DS Lite<br /><br />Wii<br /><br />Nintendo 3DS XL（台灣機）<br /><br />Nintendo 3DS LL（日本機）<br /><br />PlayStation Vita（網購買了沒拆開玩，也沒買昂貴的記憶卡，結果轉賣給小賣店）<br /><br />Nintendo Switch Lite<br /><br />就是這些。<br /><br />如今本人已經用電競筆電來玩Steam平台的遊戲，<br /><br />應該不會再買遊戲機了。</div>
+
+</div>
+
+<div class="post reply" data-no="563" id="r563">
+<div class="post-head"><input type="checkbox" name="563" value="delete" /><span class="name">無名</span><span class="now">26/03/04 星期三 11:08:50.281 ID:xVyX6yNE 🇹🇼</span> <span class="qlink" data-no="563">No.563</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r561">&gt;&gt;561</a></span><br /><span class="resquote">&gt;&gt;PlayStation Vita（網購買了沒拆開玩，也沒買昂貴的記憶卡，結果轉賣給小賣店）</span><br />買了結果還是等於沒買<br />又浪費了一手價格</div>
+
+</div>
+
+<div class="post reply" data-no="575" id="r575">
+<div class="post-head"><input type="checkbox" name="575" value="delete" /><span class="name">無名</span><span class="now">26/03/04 星期三 13:33:15.032 ID:pGxE/DY6 🇹🇼</span> <span class="qlink" data-no="575">No.575</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r561">&gt;&gt;561</a></span><br /><span class="resquote">&gt;&gt;Nintendo 3DS XL（台灣機）</span><br /><span class="resquote">&gt;&gt;Nintendo 3DS LL（日本機）</span><br />當初任天堂在台灣、香港、南韓搞鎖區，<br />還真的很智障！</div>
+
+</div>
+
+<div class="post reply" data-no="599" id="r599">
+<div class="post-head"><input type="checkbox" name="599" value="delete" /><span class="name">無名</span><span class="now">26/03/07 星期六 11:38:17.997 ID:tsl3oK9. 🇹🇼</span> <span class="qlink" data-no="599">No.599</span></div>
+
+
+<div class="quote">Sony已經宣布PlayStation系列的遊戲停止移植PC平台<br />本家大作還是獨佔PlayStation系列平台<br />還有微軟發表Xbox系列的第五代機種<br />能玩Xbox跟PC的遊戲</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="629">
+<div class="post threadpost" data-no="629" id="r629">
+
+
+<div class="post-head"><input type="checkbox" name="629" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/10 星期二 12:28:43.468 ID:candeE9k 🇹🇼</span> <span class="qlink" data-no="629">No.629</span><span class="rlink">[<a href="pixmicat.php?res=629">回應</a>]</span></div>
+<div class="quote"><a href="https://youtu.be/70XicnB2lWA?si=3RAtSmVmUsjQZ9g7" target="_blank" rel="nofollow noreferrer">https://youtu.be/70XicnB2lWA?si=3RAtSmVmUsjQZ9g7</a></div>
+
+</div>
+
+<div class="post reply" data-no="631" id="r631">
+<div class="post-head"><input type="checkbox" name="631" value="delete" /><span class="name">無名</span><span class="now">26/03/10 星期二 14:36:05.613 ID:zF63Ux/. 🇹🇼</span> <span class="qlink" data-no="631">No.631</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r629">&gt;&gt;629</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="627">
+<div class="post threadpost" data-no="627" id="r627">
+
+
+<div class="post-head"><input type="checkbox" name="627" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/10 星期二 07:17:26.634 ID:candeE9k 🇹🇼</span> <span class="qlink" data-no="627">No.627</span><span class="rlink">[<a href="pixmicat.php?res=627">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=AnfLWmiASLk" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=AnfLWmiASLk</a></div>
+
+</div>
+
+<div class="post reply" data-no="630" id="r630">
+<div class="post-head"><input type="checkbox" name="630" value="delete" /><span class="name">無名</span><span class="now">26/03/10 星期二 14:35:52.191 ID:zF63Ux/. 🇹🇼</span> <span class="qlink" data-no="630">No.630</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r627">&gt;&gt;627</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="624">
+<div class="post threadpost" data-no="624" id="r624">
+
+
+<div class="post-head"><input type="checkbox" name="624" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/09 星期一 17:30:46.327 ID:CFjnDjjA 🇹🇼</span> <span class="qlink" data-no="624">No.624</span><span class="rlink">[<a href="pixmicat.php?res=624">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=1Aufjeq-1N0" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=1Aufjeq-1N0</a><br /><br />殭屍（喪屍）突擊</div>
+
+</div>
+
+<div class="post reply" data-no="625" id="r625">
+<div class="post-head"><input type="checkbox" name="625" value="delete" /><span class="name">無名</span><span class="now">26/03/09 星期一 18:09:01.835 ID:Nq2JOLQc 🇹🇼</span> <span class="qlink" data-no="625">No.625</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r624">&gt;&gt;624</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<div class="post reply" data-no="628" id="r628">
+<div class="post-head"><input type="checkbox" name="628" value="delete" /><span class="name">無名</span><span class="now">26/03/10 星期二 07:19:07.996 ID:candeE9k 🇹🇼</span> <span class="qlink" data-no="628">No.628</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r625">&gt;&gt;625</a></span><br />這裡沒有政治板就是因為你這種假正義魔人兼支那豬啦！</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="615">
+<div class="post threadpost" data-no="615" id="r615">
+
+
+<div class="post-head"><input type="checkbox" name="615" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/09 星期一 07:11:01.842 ID:OzxX3dPo 🇹🇼</span> <span class="qlink" data-no="615">No.615</span><span class="rlink">[<a href="pixmicat.php?res=615">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=u34qv6oelRw" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=u34qv6oelRw</a></div>
+
+</div>
+
+<div class="post reply" data-no="618" id="r618">
+<div class="post-head"><input type="checkbox" name="618" value="delete" /><span class="name">無名</span><span class="now">26/03/09 星期一 14:36:52.163 ID:9szIIECA 🇹🇼</span> <span class="qlink" data-no="618">No.618</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r615">&gt;&gt;615</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="612">
+<div class="post threadpost" data-no="612" id="r612">
+
+
+<div class="post-head"><input type="checkbox" name="612" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/08 星期日 22:34:47.925 ID:tHVH6IzY 🇹🇼</span> <span class="qlink" data-no="612">No.612</span><span class="rlink">[<a href="pixmicat.php?res=612">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=pt6jrMR1RQQ" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=pt6jrMR1RQQ</a></div>
+
+</div>
+
+<div class="post reply" data-no="614" id="r614">
+<div class="post-head"><input type="checkbox" name="614" value="delete" /><span class="name">無名</span><span class="now">26/03/09 星期一 04:12:41.378 ID:9szIIECA 🇹🇼</span> <span class="qlink" data-no="614">No.614</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r612">&gt;&gt;612</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="605">
+<div class="post threadpost" data-no="605" id="r605">
+
+
+<div class="post-head"><input type="checkbox" name="605" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/08 星期日 07:17:40.050 ID:tHVH6IzY 🇹🇼</span> <span class="qlink" data-no="605">No.605</span><span class="rlink">[<a href="pixmicat.php?res=605">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=fMWmJOl7l68" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=fMWmJOl7l68</a><br /><br />中世紀版【櫻花大戰】？</div>
+
+</div>
+
+<div class="post reply" data-no="606" id="r606">
+<div class="post-head"><input type="checkbox" name="606" value="delete" /><span class="name">無名</span><span class="now">26/03/08 星期日 13:02:10.394 ID:rRVpHqVY 🇹🇼</span> <span class="qlink" data-no="606">No.606</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r605">&gt;&gt;605</a></span><br />一點也不像！<br />沒有女角可攻略。</div>
+
+</div>
+
+<div class="post reply" data-no="607" id="r607">
+<div class="post-head"><input type="checkbox" name="607" value="delete" /><span class="name">無名</span><span class="now">26/03/08 星期日 13:49:24.787 ID:rRVpHqVY 🇹🇼</span> <span class="qlink" data-no="607">No.607</span></div>
+
+
+<div class="quote">Mecha Legends：<br /><a href="https://store.steampowered.com/app/3175790/" target="_blank" rel="nofollow noreferrer">https://store.steampowered.com/app/3175790/</a><br />這個遊戲沒有正體中文化……。</div>
+
+</div>
+
+<div class="post reply" data-no="609" id="r609">
+<div class="post-head"><input type="checkbox" name="609" value="delete" /><span class="name">無名</span><span class="now">26/03/08 星期日 17:02:02.587 ID:tHVH6IzY 🇹🇼</span> <span class="qlink" data-no="609">No.609</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r607">&gt;&gt;607</a></span><br />有必要去注意有沒有中文化嗎？如果沒有那你不會自己寫啊！支那臺灣豬！</div>
+
+</div>
+
+<div class="post reply" data-no="611" id="r611">
+<div class="post-head"><input type="checkbox" name="611" value="delete" /><span class="name">無名</span><span class="now">26/03/08 星期日 19:34:40.069 ID:G0zdsDLM 🇹🇼</span> <span class="qlink" data-no="611">No.611</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r605">&gt;&gt;605</a></span><br />肏你媽的屄！<br />原來你就是到此亂洗版的支那畜生！</div>
+
+</div>
+
+<div class="post reply" data-no="613" id="r613">
+<div class="post-head"><input type="checkbox" name="613" value="delete" /><span class="name">無名</span><span class="now">26/03/08 星期日 22:35:31.978 ID:tHVH6IzY 🇹🇼</span> <span class="qlink" data-no="613">No.613</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r611">&gt;&gt;611</a></span><br />支那臺灣豬只懂在這裡叫宵嗎</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="608">
+<div class="post threadpost" data-no="608" id="r608">
+
+
+<div class="post-head"><input type="checkbox" name="608" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/08 星期日 17:01:08.365 ID:tHVH6IzY 🇹🇼</span> <span class="qlink" data-no="608">No.608</span><span class="rlink">[<a href="pixmicat.php?res=608">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=PyFya2Lbt4w" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=PyFya2Lbt4w</a></div>
+
+</div>
+
+<div class="post reply" data-no="610" id="r610">
+<div class="post-head"><input type="checkbox" name="610" value="delete" /><span class="name">無名</span><span class="now">26/03/08 星期日 19:31:25.786 ID:G0zdsDLM 🇹🇼</span> <span class="qlink" data-no="610">No.610</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r608">&gt;&gt;608</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="595">
+<div class="post threadpost" data-no="595" id="r595">
+
+
+<div class="post-head"><input type="checkbox" name="595" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/07 星期六 10:51:27.154 ID:NhGmTGIs 🇹🇼</span> <span class="qlink" data-no="595">No.595</span><span class="rlink">[<a href="pixmicat.php?res=595">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=CN9ccUQdUOc" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=CN9ccUQdUOc</a><br /><br />看看當年【終極動員令：將軍】，再看看現在的中東局勢，遊戲預言了嗎？也許是巧合。</div>
+
+</div>
+
+<div class="post reply" data-no="597" id="r597">
+<div class="post-head"><input type="checkbox" name="597" value="delete" /><span class="name">無名</span><span class="now">26/03/07 星期六 11:21:39.649 ID:tsl3oK9. 🇹🇼</span> <span class="qlink" data-no="597">No.597</span></div>
+
+
+<div class="quote">跟辛普森家庭的動畫一樣是神預言<br />雖然也有不準確的時候</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="603">
+<div class="post threadpost" data-no="603" id="r603">
+
+
+<div class="post-head"><input type="checkbox" name="603" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/07 星期六 22:46:55.800 ID:NhGmTGIs 🇹🇼</span> <span class="qlink" data-no="603">No.603</span><span class="rlink">[<a href="pixmicat.php?res=603">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=ehtEcZ81Zy0" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=ehtEcZ81Zy0</a></div>
+
+</div>
+
+<div class="post reply" data-no="604" id="r604">
+<div class="post-head"><input type="checkbox" name="604" value="delete" /><span class="name">無名</span><span class="now">26/03/08 星期日 01:05:31.841 ID:m4mAKs9U 🇹🇼</span> <span class="qlink" data-no="604">No.604</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r603">&gt;&gt;603</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div><div class="thread" data-no="601">
+<div class="post threadpost" data-no="601" id="r601">
+
+
+<div class="post-head"><input type="checkbox" name="601" value="delete" /><span class="title">無題</span><span class="name">無名</span><span class="now">26/03/07 星期六 16:38:33.511 ID:NhGmTGIs 🇹🇼</span> <span class="qlink" data-no="601">No.601</span><span class="rlink">[<a href="pixmicat.php?res=601">回應</a>]</span></div>
+<div class="quote"><a href="https://www.youtube.com/watch?v=Sj4noxTpzMw" target="_blank" rel="nofollow noreferrer">https://www.youtube.com/watch?v=Sj4noxTpzMw</a></div>
+
+</div>
+
+<div class="post reply" data-no="602" id="r602">
+<div class="post-head"><input type="checkbox" name="602" value="delete" /><span class="name">無名</span><span class="now">26/03/07 星期六 16:59:02.367 ID:QcnovxqU 🇹🇼</span> <span class="qlink" data-no="602">No.602</span></div>
+
+
+<div class="quote"><span class="resquote"><a class="qlink" href="#r601">&gt;&gt;601</a></span><br />肏你媽的屄！<br />你是來洗版的！<br />難怪Komica也不肯恢復遊戲版面，<br />就是有你這種垃圾。</div>
+
+</div>
+
+<hr />
+</div>
+</div>
+
+
+
+</div>
+<div id="del">
+<table style="float: right;">
+<tr><td style="text-align:center;white-space: nowrap;">
+<input type="hidden" name="mode" value="usrdel" />【刪除文章】[<input type="checkbox" name="onlyimgdel" id="onlyimgdel" value="on" /><label for="onlyimgdel">僅刪除附加圖檔</label>]<br />
+刪除用密碼: <input type="text" name="pwd" size="8" value="" /><input type="submit" value=" 執行 " />
+</td></tr>
+</table>
+</div>
+
+</form>
+<div id="page_switch"><table style="border: 1px solid gray" ><tr><td><form action="9.htm" method="get"><div><input type="submit" value="上一頁" /></div></form></td><td>[<a href="index.htm?">0</a>] [<a onclick="var page=prompt('Jump to page: (0-23)', 0);if(page != null) document.location='pixmicat.php?page_num='+Math.min(23, Math.max(0, page))+''">...</a>][<a href="pixmicat.php?page_num=7">7</a>] [<a href="pixmicat.php?page_num=8">8</a>] [<a href="pixmicat.php?page_num=9">9</a>] [<b>10</b>] [<a href="pixmicat.php?page_num=11" rel="next">11</a>] [<a href="pixmicat.php?page_num=12">12</a>] [<a href="pixmicat.php?page_num=13">13</a>] [<a onclick="var page=prompt('Jump to page: (0-23)', 0);if(page != null) document.location='pixmicat.php?page_num='+Math.min(23, Math.max(0, page))+''">...</a>][<a href="pixmicat.php?page_num=23">23</a>] </td><td><form action="pixmicat.php?page_num=11" method="post"><div><input type="submit" value="下一頁" /></div></form></td></tr></table>
+<br style="clear: left;" />
+</div>
+</div>
+
+<div id="footer">
+    <!-- GazouBBS v3.0 --><!-- ふたば改0.8 --><!-- Pixmicat! --><small>- <a rel="nofollow noreferrer license" href="http://php.s3.to" target="_blank">GazouBBS</a> + <a rel="nofollow noreferrer license" href="http://www.2chan.net/" target="_blank">futaba</a> + <a rel="nofollow noreferrer license" href="https://github.com/pixmicat/pixmicat" target="_blank">Pixmicat!</a> -</small>
+    <center>
+        <div id="web-ad" style="float; padding-top:5px; padding-bottom:5px;">
+            All trademarks and copyrights on this page are owned by their respective owners.<br>
+            Images uploaded are the responsibility of the Poster. Comments are owned by the Poster.
+        </div>
+    </center>
+</div>
+<script type="text/javascript" src="js/flags.js?t=country-flag-compat-20260618"></script>
+
+</body>
+</html>

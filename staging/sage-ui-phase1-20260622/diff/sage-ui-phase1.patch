@@ -1,0 +1,201 @@
+--- /var/www/konomi/00/lib/lib_common.php	2026-05-29 19:10:44.018768292 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/00/lib/lib_common.php	2026-06-22 16:11:58.683955198 +0000
+@@ -57,8 +57,7 @@
+         '{$FORM_NAME_TEXT}' => _T('form_name'),
+         '{$FORM_NAME_FIELD}' => '<input class="hide" value="DO NOT FIX THIS" type="text" name="sub" /><input class="hide" type="text" name="name" value="spammer" /><input maxlength="'.INPUT_MAX.'" type="text" name="'.FT_NAME.'" id="fname" size="28" value="'.$name.'" />',
+         '{$FORM_EMAIL_TEXT}' => _T('form_email'),
+-//		'{$FORM_EMAIL_FIELD}' => '<input maxlength="'.INPUT_MAX.'" type="text" name="'.FT_EMAIL.'" id="femail" size="28" value="'.$mail.'" /><input type="text" class="hide" name="email" value="foo@foo.bar" />',
+-        '{$FORM_EMAIL_FIELD}' => '<input type="checkbox" name="'.FT_EMAIL.'" id="femail" value="sage" /><input type="text" class="hide" name="email" value="foo@foo.bar" />',
++        '{$FORM_EMAIL_FIELD}' => '<input type="text" class="hide" name="email" value="foo@foo.bar" />',
+         '{$FORM_TOPIC_TEXT}' => _T('form_topic'),
+         '{$FORM_TOPIC_FIELD}' => '<input maxlength="'.INPUT_MAX.'"  type="text" name="'.FT_SUBJECT.'" id="fsub" size="28" value="'.$sub.'" />',
+         '{$FORM_SUBMIT}' => '<input type="submit" name="sendbtn" value="'._T('form_submit_btn').'" />',
+--- /var/www/konomi/00/inc_pixmicat.tpl	2026-06-18 20:09:36.067823918 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/00/inc_pixmicat.tpl	2026-06-22 16:11:59.959984122 +0000
+@@ -128,7 +128,7 @@
+ <tr><td class="Form_bg"><b>{$FORM_COMMENT_TEXT}</b></td><td>{$FORM_COMMENT_FIELD}</td></tr>
+ <!--&IF($FORM_ATTECHMENT_FIELD,'<tr><td class="Form_bg"><b>{$FORM_ATTECHMENT_TEXT}</b></td><td>{$FORM_ATTECHMENT_FIELD}[{$FORM_NOATTECHMENT_FIELD}<label for="noimg">{$FORM_NOATTECHMENT_TEXT}</label>]','')-->
+ <!--&IF($FORM_CONTPOST_FIELD,'[{$FORM_CONTPOST_FIELD}<label for="up_series">{$FORM_CONTPOST_TEXT}</label>]','')-->
+- [{$FORM_EMAIL_FIELD}<label for="femail">SAGE</label>]
++ {$FORM_EMAIL_FIELD}
+ <!--&IF($FORM_ATTECHMENT_FIELD,'</td></tr>','')-->
+ <!--&IF($FORM_CATEGORY_FIELD,'<tr><td class="Form_bg"><b>{$FORM_CATEGORY_TEXT}</b></td><td>{$FORM_CATEGORY_FIELD}<small>{$FORM_CATEGORY_NOTICE}</small></td></tr>','')-->
+ <!--&IF($NONE,'<tr><td class="Form_bg"><b>{$FORM_DELETE_PASSWORD_TEXT}</b></td><td>{$FORM_DELETE_PASSWORD_FIELD}<small>{$FORM_DELETE_PASSWORD_NOTICE}</small></td></tr>','')-->
+--- /var/www/konomi/00/lib/lang/zh_CN.php	2024-08-19 18:45:39.868296897 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/00/lib/lang/zh_CN.php	2026-06-22 16:12:01.080009511 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(请以 , 逗号分隔多个标签)';
+ $language['form_delete_password']		= '删除用密码';
+ $language['form_delete_password_notice']= '(删除文章用。8位以内的字母或数字)';
+-$language['form_notice']				= '<li>允许的图片格式：%1$s，只有这些格式浏览器才能正常上传</li><li>允许的最大图片大小为 %2$s KB。当回复时在E-mail填入sage则不自动提前</li><li>当图片宽超过 %3$s 像素、高超过 %4$s 像素時会自动缩小图片显示</li>';
++$language['form_notice']				= '<li>允许的图片格式：%1$s，只有这些格式浏览器才能正常上传</li><li>允许的最大图片大小为 %2$s KB。</li><li>当图片宽超过 %3$s 像素、高超过 %4$s 像素時会自动缩小图片显示</li>';
+ $language['form_notice_storage_limit']	= '<li>目前图片使用大小： %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '＊您的浏览器已关闭JavaScript，但这对您浏览或回复并无巨大影响。';
+ $language['error_back']					= '返回上页';
+--- /var/www/konomi/00/lib/lang/en_US.php	2024-08-19 18:45:39.868296897 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/00/lib/lang/en_US.php	2026-06-22 16:12:02.276036621 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(Use , to separate)';
+ $language['form_delete_password']		= 'Password';
+ $language['form_delete_password_notice']= '(for deletion, 8 chars max)';
+-$language['form_notice']				= '<li>Supported file types are: %1$s</li><li>Maximum file size allowed is %2$s KB. Fill E-mail with sage for not bumping post.</li><li>mages greater than %3$s * %4$s pixels will be thumbnailed.</li>';
++$language['form_notice']				= '<li>Supported file types are: %1$s</li><li>Maximum file size allowed is %2$s KB.</li><li>mages greater than %3$s * %4$s pixels will be thumbnailed.</li>';
+ $language['form_notice_storage_limit']	= '<li>Current storage usage: %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '*** You disabled JavaScript, but this won\'t affect you when browsing and posting.';
+ $language['error_back']					= 'Back';
+--- /var/www/konomi/00/lib/lang/ja_JP.php	2024-08-19 18:45:39.868296897 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/00/lib/lang/ja_JP.php	2026-06-22 16:12:03.436062916 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(複数のカテゴリの間に「,」を入れて入力します)';
+ $language['form_delete_password']		= '投稿キー';
+ $language['form_delete_password_notice']= '(記事の削除用。英数字で8文字以内)';
+-$language['form_notice']				= '<li>添付可能ファイル：%1$s ブラウザによっては正常に添付できないことがあります。</li><li>最大投稿データ量は %2$s KBまで。sage機能付き。</li><li>画像は横 %3$s ピクセル、縦 %4$s ピクセルを超えると縮小表示されます。</li>';
++$language['form_notice']				= '<li>添付可能ファイル：%1$s ブラウザによっては正常に添付できないことがあります。</li><li>最大投稿データ量は %2$s KBまで。</li><li>画像は横 %3$s ピクセル、縦 %4$s ピクセルを超えると縮小表示されます。</li>';
+ $language['form_notice_storage_limit']	= '<li>現在の添付ファイル使用量： %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '＊JavaScriptは無効にでもブラウジングと返信に影響しない。';
+ $language['error_back']					= '戻る';
+--- /var/www/konomi/02/lib/lib_common.php	2026-05-29 19:10:44.018768292 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/02/lib/lib_common.php	2026-06-22 16:11:59.103964718 +0000
+@@ -57,8 +57,7 @@
+         '{$FORM_NAME_TEXT}' => _T('form_name'),
+         '{$FORM_NAME_FIELD}' => '<input class="hide" value="DO NOT FIX THIS" type="text" name="sub" /><input class="hide" type="text" name="name" value="spammer" /><input maxlength="'.INPUT_MAX.'" type="text" name="'.FT_NAME.'" id="fname" size="28" value="'.$name.'" />',
+         '{$FORM_EMAIL_TEXT}' => _T('form_email'),
+-//		'{$FORM_EMAIL_FIELD}' => '<input maxlength="'.INPUT_MAX.'" type="text" name="'.FT_EMAIL.'" id="femail" size="28" value="'.$mail.'" /><input type="text" class="hide" name="email" value="foo@foo.bar" />',
+-        '{$FORM_EMAIL_FIELD}' => '<input type="checkbox" name="'.FT_EMAIL.'" id="femail" value="sage" /><input type="text" class="hide" name="email" value="foo@foo.bar" />',
++        '{$FORM_EMAIL_FIELD}' => '<input type="text" class="hide" name="email" value="foo@foo.bar" />',
+         '{$FORM_TOPIC_TEXT}' => _T('form_topic'),
+         '{$FORM_TOPIC_FIELD}' => '<input maxlength="'.INPUT_MAX.'"  type="text" name="'.FT_SUBJECT.'" id="fsub" size="28" value="'.$sub.'" />',
+         '{$FORM_SUBMIT}' => '<input type="submit" name="sendbtn" value="'._T('form_submit_btn').'" />',
+--- /var/www/konomi/02/inc_pixmicat.tpl	2026-06-18 20:09:36.067823918 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/02/inc_pixmicat.tpl	2026-06-22 16:12:00.339992737 +0000
+@@ -127,7 +127,7 @@
+ <tr><td class="Form_bg"><b>{$FORM_COMMENT_TEXT}</b></td><td>{$FORM_COMMENT_FIELD}</td></tr>
+ <!--&IF($FORM_ATTECHMENT_FIELD,'<tr><td class="Form_bg"><b>{$FORM_ATTECHMENT_TEXT}</b></td><td>{$FORM_ATTECHMENT_FIELD}[{$FORM_NOATTECHMENT_FIELD}<label for="noimg">{$FORM_NOATTECHMENT_TEXT}</label>]','')-->
+ <!--&IF($FORM_CONTPOST_FIELD,'[{$FORM_CONTPOST_FIELD}<label for="up_series">{$FORM_CONTPOST_TEXT}</label>]','')-->
+- [{$FORM_EMAIL_FIELD}<label for="femail">SAGE</label>]
++ {$FORM_EMAIL_FIELD}
+ <!--&IF($FORM_ATTECHMENT_FIELD,'</td></tr>','')-->
+ <!--&IF($FORM_CATEGORY_FIELD,'<tr><td class="Form_bg"><b>{$FORM_CATEGORY_TEXT}</b></td><td>{$FORM_CATEGORY_FIELD}<small>{$FORM_CATEGORY_NOTICE}</small></td></tr>','')-->
+ <!--&IF($NONE,'<tr><td class="Form_bg"><b>{$FORM_DELETE_PASSWORD_TEXT}</b></td><td>{$FORM_DELETE_PASSWORD_FIELD}<small>{$FORM_DELETE_PASSWORD_NOTICE}</small></td></tr>','')-->
+--- /var/www/konomi/02/lib/lang/zh_CN.php	2024-08-19 18:45:39.000000000 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/02/lib/lang/zh_CN.php	2026-06-22 16:12:01.460018124 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(请以 , 逗号分隔多个标签)';
+ $language['form_delete_password']		= '删除用密码';
+ $language['form_delete_password_notice']= '(删除文章用。8位以内的字母或数字)';
+-$language['form_notice']				= '<li>允许的图片格式：%1$s，只有这些格式浏览器才能正常上传</li><li>允许的最大图片大小为 %2$s KB。当回复时在E-mail填入sage则不自动提前</li><li>当图片宽超过 %3$s 像素、高超过 %4$s 像素時会自动缩小图片显示</li>';
++$language['form_notice']				= '<li>允许的图片格式：%1$s，只有这些格式浏览器才能正常上传</li><li>允许的最大图片大小为 %2$s KB。</li><li>当图片宽超过 %3$s 像素、高超过 %4$s 像素時会自动缩小图片显示</li>';
+ $language['form_notice_storage_limit']	= '<li>目前图片使用大小： %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '＊您的浏览器已关闭JavaScript，但这对您浏览或回复并无巨大影响。';
+ $language['error_back']					= '返回上页';
+--- /var/www/konomi/02/lib/lang/en_US.php	2024-08-19 18:45:39.000000000 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/02/lib/lang/en_US.php	2026-06-22 16:12:02.676045688 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(Use , to separate)';
+ $language['form_delete_password']		= 'Password';
+ $language['form_delete_password_notice']= '(for deletion, 8 chars max)';
+-$language['form_notice']				= '<li>Supported file types are: %1$s</li><li>Maximum file size allowed is %2$s KB. Fill E-mail with sage for not bumping post.</li><li>mages greater than %3$s * %4$s pixels will be thumbnailed.</li>';
++$language['form_notice']				= '<li>Supported file types are: %1$s</li><li>Maximum file size allowed is %2$s KB.</li><li>mages greater than %3$s * %4$s pixels will be thumbnailed.</li>';
+ $language['form_notice_storage_limit']	= '<li>Current storage usage: %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '*** You disabled JavaScript, but this won\'t affect you when browsing and posting.';
+ $language['error_back']					= 'Back';
+--- /var/www/konomi/02/lib/lang/ja_JP.php	2024-08-19 18:45:39.000000000 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/02/lib/lang/ja_JP.php	2026-06-22 16:12:03.836071984 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(複数のカテゴリの間に「,」を入れて入力します)';
+ $language['form_delete_password']		= '投稿キー';
+ $language['form_delete_password_notice']= '(記事の削除用。英数字で8文字以内)';
+-$language['form_notice']				= '<li>添付可能ファイル：%1$s ブラウザによっては正常に添付できないことがあります。</li><li>最大投稿データ量は %2$s KBまで。sage機能付き。</li><li>画像は横 %3$s ピクセル、縦 %4$s ピクセルを超えると縮小表示されます。</li>';
++$language['form_notice']				= '<li>添付可能ファイル：%1$s ブラウザによっては正常に添付できないことがあります。</li><li>最大投稿データ量は %2$s KBまで。</li><li>画像は横 %3$s ピクセル、縦 %4$s ピクセルを超えると縮小表示されます。</li>';
+ $language['form_notice_storage_limit']	= '<li>現在の添付ファイル使用量： %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '＊JavaScriptは無効にでもブラウジングと返信に影響しない。';
+ $language['error_back']					= '戻る';
+--- /var/www/konomi/64/lib/lib_common.php	2026-05-29 19:10:44.018768292 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/64/lib/lib_common.php	2026-06-22 16:11:59.527974329 +0000
+@@ -57,8 +57,7 @@
+         '{$FORM_NAME_TEXT}' => _T('form_name'),
+         '{$FORM_NAME_FIELD}' => '<input class="hide" value="DO NOT FIX THIS" type="text" name="sub" /><input class="hide" type="text" name="name" value="spammer" /><input maxlength="'.INPUT_MAX.'" type="text" name="'.FT_NAME.'" id="fname" size="28" value="'.$name.'" />',
+         '{$FORM_EMAIL_TEXT}' => _T('form_email'),
+-//		'{$FORM_EMAIL_FIELD}' => '<input maxlength="'.INPUT_MAX.'" type="text" name="'.FT_EMAIL.'" id="femail" size="28" value="'.$mail.'" /><input type="text" class="hide" name="email" value="foo@foo.bar" />',
+-        '{$FORM_EMAIL_FIELD}' => '<input type="checkbox" name="'.FT_EMAIL.'" id="femail" value="sage" /><input type="text" class="hide" name="email" value="foo@foo.bar" />',
++        '{$FORM_EMAIL_FIELD}' => '<input type="text" class="hide" name="email" value="foo@foo.bar" />',
+         '{$FORM_TOPIC_TEXT}' => _T('form_topic'),
+         '{$FORM_TOPIC_FIELD}' => '<input maxlength="'.INPUT_MAX.'"  type="text" name="'.FT_SUBJECT.'" id="fsub" size="28" value="'.$sub.'" />',
+         '{$FORM_SUBMIT}' => '<input type="submit" name="sendbtn" value="'._T('form_submit_btn').'" />',
+--- /var/www/konomi/64/inc_pixmicat.tpl	2026-06-18 20:09:36.067823918 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/64/inc_pixmicat.tpl	2026-06-22 16:12:00.720001350 +0000
+@@ -127,7 +127,7 @@
+ <tr><td class="Form_bg"><b>{$FORM_COMMENT_TEXT}</b></td><td>{$FORM_COMMENT_FIELD}</td></tr>
+ <!--&IF($FORM_ATTECHMENT_FIELD,'<tr><td class="Form_bg"><b>{$FORM_ATTECHMENT_TEXT}</b></td><td>{$FORM_ATTECHMENT_FIELD}[{$FORM_NOATTECHMENT_FIELD}<label for="noimg">{$FORM_NOATTECHMENT_TEXT}</label>]','')-->
+ <!--&IF($FORM_CONTPOST_FIELD,'[{$FORM_CONTPOST_FIELD}<label for="up_series">{$FORM_CONTPOST_TEXT}</label>]','')-->
+- [{$FORM_EMAIL_FIELD}<label for="femail">SAGE</label>]
++ {$FORM_EMAIL_FIELD}
+ <!--&IF($FORM_ATTECHMENT_FIELD,'</td></tr>','')-->
+ <!--&IF($FORM_CATEGORY_FIELD,'<tr><td class="Form_bg"><b>{$FORM_CATEGORY_TEXT}</b></td><td>{$FORM_CATEGORY_FIELD}<small>{$FORM_CATEGORY_NOTICE}</small></td></tr>','')-->
+ <!--&IF($NONE,'<tr><td class="Form_bg"><b>{$FORM_DELETE_PASSWORD_TEXT}</b></td><td>{$FORM_DELETE_PASSWORD_FIELD}<small>{$FORM_DELETE_PASSWORD_NOTICE}</small></td></tr>','')-->
+--- /var/www/konomi/64/lib/lang/zh_CN.php	2024-08-19 18:45:39.000000000 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/64/lib/lang/zh_CN.php	2026-06-22 16:12:01.900028098 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(请以 , 逗号分隔多个标签)';
+ $language['form_delete_password']		= '删除用密码';
+ $language['form_delete_password_notice']= '(删除文章用。8位以内的字母或数字)';
+-$language['form_notice']				= '<li>允许的图片格式：%1$s，只有这些格式浏览器才能正常上传</li><li>允许的最大图片大小为 %2$s KB。当回复时在E-mail填入sage则不自动提前</li><li>当图片宽超过 %3$s 像素、高超过 %4$s 像素時会自动缩小图片显示</li>';
++$language['form_notice']				= '<li>允许的图片格式：%1$s，只有这些格式浏览器才能正常上传</li><li>允许的最大图片大小为 %2$s KB。</li><li>当图片宽超过 %3$s 像素、高超过 %4$s 像素時会自动缩小图片显示</li>';
+ $language['form_notice_storage_limit']	= '<li>目前图片使用大小： %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '＊您的浏览器已关闭JavaScript，但这对您浏览或回复并无巨大影响。';
+ $language['error_back']					= '返回上页';
+--- /var/www/konomi/64/lib/lang/en_US.php	2024-08-19 18:45:39.000000000 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/64/lib/lang/en_US.php	2026-06-22 16:12:03.072054665 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(Use , to separate)';
+ $language['form_delete_password']		= 'Password';
+ $language['form_delete_password_notice']= '(for deletion, 8 chars max)';
+-$language['form_notice']				= '<li>Supported file types are: %1$s</li><li>Maximum file size allowed is %2$s KB. Fill E-mail with sage for not bumping post.</li><li>mages greater than %3$s * %4$s pixels will be thumbnailed.</li>';
++$language['form_notice']				= '<li>Supported file types are: %1$s</li><li>Maximum file size allowed is %2$s KB.</li><li>mages greater than %3$s * %4$s pixels will be thumbnailed.</li>';
+ $language['form_notice_storage_limit']	= '<li>Current storage usage: %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '*** You disabled JavaScript, but this won\'t affect you when browsing and posting.';
+ $language['error_back']					= 'Back';
+--- /var/www/konomi/64/lib/lang/ja_JP.php	2024-08-19 18:45:39.000000000 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/64/lib/lang/ja_JP.php	2026-06-22 16:12:04.240081141 +0000
+@@ -189,7 +189,7 @@
+ $language['form_category_notice']		= '(複数のカテゴリの間に「,」を入れて入力します)';
+ $language['form_delete_password']		= '投稿キー';
+ $language['form_delete_password_notice']= '(記事の削除用。英数字で8文字以内)';
+-$language['form_notice']				= '<li>添付可能ファイル：%1$s ブラウザによっては正常に添付できないことがあります。</li><li>最大投稿データ量は %2$s KBまで。sage機能付き。</li><li>画像は横 %3$s ピクセル、縦 %4$s ピクセルを超えると縮小表示されます。</li>';
++$language['form_notice']				= '<li>添付可能ファイル：%1$s ブラウザによっては正常に添付できないことがあります。</li><li>最大投稿データ量は %2$s KBまで。</li><li>画像は横 %3$s ピクセル、縦 %4$s ピクセルを超えると縮小表示されます。</li>';
+ $language['form_notice_storage_limit']	= '<li>現在の添付ファイル使用量： %1$s KB / %2$s KB</li>';
+ $language['form_notice_noscript']		= '＊JavaScriptは無効にでもブラウジングと返信に影響しない。';
+ $language['error_back']					= '戻る';
+--- /var/www/konomi/00/js/script_optimized_with_zh_comments.js	2026-06-18 18:55:53.304842797 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/00/js/script_optimized_with_zh_comments.js	2026-06-22 16:12:04.620089755 +0000
+@@ -751,8 +751,6 @@
+           $add.find('input[type="text"]').attr('placeholder', des);
+           $add.find('textarea').attr('placeholder', des).removeAttr('cols').css('width', '98%');
+           $add.find('#fname,#fsub,#fcom,#fupfile').attr('id', '');
+-          $add.find('#femail').attr('id', 'quickreply-femail');
+-          $add.find('label[for="femail"]').attr('for', 'quickreply-femail');
+           $add.find('#noimg').attr('id', 'quickreply-noimg');
+           $add.find('label[for="noimg"]').attr('for', 'quickreply-noimg');
+           $form.append($add);
+--- /var/www/konomi/02/js/script.js	2026-06-18 18:56:15.041331463 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/02/js/script.js	2026-06-22 16:14:14.923043419 +0000
+@@ -734,8 +734,6 @@
+           $add.find('input[type="text"]').attr('placeholder', des);
+           $add.find('textarea').attr('placeholder', des).removeAttr('cols').css('width', '98%');
+           $add.find('#fname,#fsub,#fcom,#fupfile').attr('id', '');
+-          $add.find('#femail').attr('id', 'quickreply-femail');
+-          $add.find('label[for="femail"]').attr('for', 'quickreply-femail');
+           $add.find('#noimg').attr('id', 'quickreply-noimg');
+           $add.find('label[for="noimg"]').attr('for', 'quickreply-noimg');
+           $form.append($add);
+--- /var/www/konomi/64/js/script_optimized_with_zh_comments.js	2026-06-18 18:56:35.737796628 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/sage-ui-phase1-20260622/64/js/script_optimized_with_zh_comments.js	2026-06-22 16:12:04.992098187 +0000
+@@ -751,8 +751,6 @@
+           $add.find('input[type="text"]').attr('placeholder', des);
+           $add.find('textarea').attr('placeholder', des).removeAttr('cols').css('width', '98%');
+           $add.find('#fname,#fsub,#fcom,#fupfile').attr('id', '');
+-          $add.find('#femail').attr('id', 'quickreply-femail');
+-          $add.find('label[for="femail"]').attr('for', 'quickreply-femail');
+           $add.find('#noimg').attr('id', 'quickreply-noimg');
+           $add.find('label[for="noimg"]').attr('for', 'quickreply-noimg');
+           $form.append($add);

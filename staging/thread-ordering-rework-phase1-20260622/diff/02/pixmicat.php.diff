@@ -1,0 +1,11 @@
+--- /home/linne056/codex-test/projects/zawarudo-board/staging/thread-ordering-rework-phase1-20260622/original/02/pixmicat.php	2026-06-22 01:24:17.756281676 +0000
++++ /home/linne056/codex-test/projects/zawarudo-board/staging/thread-ordering-rework-phase1-20260622/patched/02/pixmicat.php	2026-06-22 01:53:58.420420414 +0000
+@@ -992,7 +992,7 @@
+     $age = false;
+     $status = '';
+     if ($resto) {
+-        if (!stristr($email, 'sage') && ($PIO->postCount($resto) <= MAX_RES || MAX_RES==0)) {
++        if ($PIO->postCount($resto) <= MAX_RES || MAX_RES==0) { // [bump-rework] sage 已移除，回覆一律 bump
+             if (!MAX_AGE_TIME || (($time - $chktime) < (MAX_AGE_TIME * 60 * 60))) {
+                 $age = true;
+             } // 討論串並無過期，推文
