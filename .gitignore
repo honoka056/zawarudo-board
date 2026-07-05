@@ -1,0 +1,70 @@
+# Secrets and credentials
+.env
+.env.*
+secrets/
+credentials/
+private/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+known_hosts
+
+# Runtime logs and raw host evidence
+*.log
+logs/
+log/
+journal/
+*.out
+*.err
+
+# Cache and temporary files
+cache/
+.cache/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# Media and generated archive payloads
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+archive/src/
+archive/thumb/
+archive/res/
+
+# Databases and dumps
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+
+# Backup files
+*.bak
+*.backup
+*.orig
+*.old
+
+# Build/package artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
