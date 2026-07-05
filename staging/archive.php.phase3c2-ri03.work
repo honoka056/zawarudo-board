@@ -1,0 +1,913 @@
+<?php
+
+
+// Phase 3C-2 Backend Interface + LocalFilesystemBackend.
+// C2-RI-01 extracted the local filesystem operations below the existing
+// ArchivePublisher boundary. C2-RI-02 adds local-only backend selection
+// wiring: the default and only active backend is LocalFilesystemBackend.
+// ArchivePublisher's public methods and return semantics remain unchanged.
+// No external backend, dual-write, manifest schema change, URL change, or
+// archiveThread() control-flow change is introduced here.
+interface ArchiveStorageBackend {
+
+    public function copy($sourceLocalPath, $targetPath);
+    public function write($targetPath, $content);
+    public function exists($targetPath);
+    public function describe($targetPath);
+    public function publicUrl($targetPath);
+
+}
+
+
+class LocalFilesystemBackend implements ArchiveStorageBackend {
+
+    // Publish a media/thumbnail file to an archive destination.
+    // Strict per spec 5.1: source must exist and be readable, copy must
+    // succeed, destination must exist with size and sha256 equal to source.
+    public function copy($sourceLocalPath, $targetPath) {
+        $source = $sourceLocalPath;
+        $destination = $targetPath;
+        if (!@is_file($source) || !@is_readable($source))
+            return false;
+        if (!@copy($source, $destination))
+            return false;
+        if (!@is_file($destination))
+            return false;
+        $source_size = @filesize($source);
+        $destination_size = @filesize($destination);
+        if ($source_size === false || $destination_size === false || $source_size !== $destination_size)
+            return false;
+        $source_hash = @hash_file('sha256', $source);
+        $destination_hash = @hash_file('sha256', $destination);
+        if ($source_hash === false || $destination_hash === false || $source_hash !== $destination_hash)
+            return false;
+        return true;
+    }
+
+    // Publish generated content to an archive destination.
+    // Strict write semantics per spec 5.2: written_bytes === strlen(content).
+    // LOCK_EX preserved from legacy behavior.
+    public function write($targetPath, $content) {
+        $written = @file_put_contents($targetPath, $content, LOCK_EX);
+        return $written === strlen($content);
+    }
+
+    // Read-side boundary helpers (spec 7.2 stable publish interface:
+    // exists/stat/sha256). Added in RI-03 for manifest recording.
+    public function exists($targetPath) {
+        return @is_file($targetPath);
+    }
+
+    // Describe a final artifact for manifest recording: size and sha256
+    // (spec 4.5 artifact fields, spec 5.3 sha256).
+    public function describe($targetPath) {
+        $size = @filesize($targetPath);
+        $hash = @hash_file('sha256', $targetPath);
+        if ($size === false || $hash === false)
+            return false;
+        return array('size_bytes' => $size, 'sha256' => $hash);
+    }
+
+    // Reserved Phase 3C-2 interface surface. First-round local behavior does
+    // not change public archive URLs, so the local target path is returned as
+    // an internal descriptor only.
+    public function publicUrl($targetPath) {
+        return $targetPath;
+    }
+
+}
+
+
+// Phase 3C-1B Publisher Boundary (RI-01) with strict verification (RI-02),
+// now delegating to the Phase 3C-2 local backend. Callers must treat false as
+// archive failure so the C1a caller invariant preserves the live thread.
+// featureThread() publish writes remain outside this boundary: featured
+// archive is a separate failure domain outside the C1b base contract, and its
+// legacy behavior must be preserved.
+class ArchivePublisher {
+
+    const BACKEND_LOCAL = 'local';
+
+    static private $backend = null;
+
+    static private function selectedBackendName() {
+        global $config;
+
+        if (isset($config['archive']['storage_backend'])) {
+            $configured = $config['archive']['storage_backend'];
+            if ($configured === self::BACKEND_LOCAL || $configured === 'local-filesystem')
+                return self::BACKEND_LOCAL;
+        }
+
+        return self::BACKEND_LOCAL;
+    }
+
+    static private function createBackend($backend_name) {
+        switch ($backend_name) {
+            case self::BACKEND_LOCAL:
+            default:
+                return new LocalFilesystemBackend();
+        }
+    }
+
+    static private function backend() {
+        if (self::$backend === null)
+            self::$backend = self::createBackend(self::selectedBackendName());
+        return self::$backend;
+    }
+
+    static public function copy($source, $destination) {
+        return self::backend()->copy($source, $destination);
+    }
+
+    static public function write($destination, $content) {
+        return self::backend()->write($destination, $content);
+    }
+
+    static public function exists($path) {
+        return self::backend()->exists($path);
+    }
+
+    static public function describe($path) {
+        return self::backend()->describe($path);
+    }
+
+    static public function publicUrl($path) {
+        return self::backend()->publicUrl($path);
+    }
+
+}
+
+
+// Phase 3C-1B-RI-03 Attempt Identity and Manifest (spec sections 4.3-4.5),
+// extended by C2-RI-03 with local-only per-leg manifest records.
+// Each archiveThread() run gets a unique attempt identity, a staging root
+// under <board>/archive/.stage/<attempt_id>/, and a strict JSON manifest
+// describing every published artifact. This is the foundation RI-04 needs
+// for failure evidence and safe cleanup: cleanup may only ever target the
+// current attempt's staging root, and pre_existing_final records which
+// final artifacts existed before this attempt (spec 3.3).
+// RI-03 does not stage artifact writes and performs no cleanup; staging
+// directory retention is future policy (spec 6.6).
+class ArchiveAttempt {
+
+    const SCHEMA_VERSION = 'p3c2-storage-backend-manifest-v1';
+
+    public $attempt_id;
+    private $manifest;
+    private $manifest_path;
+    private $staging_root;
+    private $archive_dir;
+
+    // Create attempt identity, staging root, and initial manifest.
+    // Returns an ArchiveAttempt, or false on any creation/write failure
+    // (spec 3.1: manifest write failure).
+    static public function begin($board_uri, $thread_id, $archive_dir) {
+        $attempt = new ArchiveAttempt();
+
+        // Spec 4.3: <board>-<thread_id>-<YYYYMMDDTHHMMSSZ>-<pid>-<short-random>
+        $attempt->attempt_id = sprintf('%s-%d-%s-%d-%s',
+            $board_uri, $thread_id, gmdate('Ymd\THis\Z'), (int) getmypid(),
+            bin2hex(random_bytes(3)));
+
+        $staging_root = $archive_dir . '.stage/' . $attempt->attempt_id;
+        if (!@mkdir($staging_root, 0775, true))
+            return false;
+
+        $now = gmdate('Y-m-d\TH:i:s\Z');
+        $attempt->staging_root = $staging_root;
+        $attempt->archive_dir = $archive_dir;
+        $attempt->manifest_path = $staging_root . '/manifest.json';
+        $attempt->manifest = array(
+            'schema_version' => self::SCHEMA_VERSION,
+            'attempt' => array(
+                'attempt_id' => $attempt->attempt_id,
+                'phase' => 'Phase 3C-2',
+                'board' => $board_uri,
+                'thread_id' => (int) $thread_id,
+                'created_utc' => $now,
+                'updated_utc' => $now,
+                'staging_root' => $staging_root,
+                'status' => 'staging'
+            ),
+            'artifacts' => array(),
+            'db' => array(
+                'archive_table' => 'archive_' . $board_uri,
+                'row_required' => true,
+                'inserted' => false,
+                'verified' => false
+            ),
+            'index' => array(
+                'archive_index_required' => true,
+                'path' => null,
+                'rebuilt' => false,
+                'verified' => false
+            ),
+            'failure' => null
+        );
+
+        if (!$attempt->write())
+            return false;
+
+        return $attempt;
+    }
+
+    // Record a verified published artifact (C1b spec 4.5 artifact fields
+    // plus C2-RI-03 local primary leg fields).
+    // staging_* verification is null: RI-03 publishes directly to final
+    // paths; staged writes are a later stage. $sha256_verified is true only
+    // when the publisher compared destination sha256 against the source
+    // (copy path); strict writes verify byte count per spec 5.2.
+    // Returns false when the final artifact cannot be described
+    // (spec 3.1: final verification failure).
+    public function addArtifact($artifact_type, $artifact_id, $required, $source_path, $final_path, $pre_existing_final, $sha256_verified) {
+        $described = ArchivePublisher::describe($final_path);
+        if ($described === false)
+            return false;
+
+        $verified_utc = gmdate('Y-m-d\TH:i:s\Z');
+        $local_leg = array(
+            'artifact_type' => $artifact_type,
+            'logical_target_path' => $artifact_id,
+            'leg_name' => 'local',
+            'backend_type' => 'local-filesystem',
+            'backend_role' => 'primary',
+            'required' => $required,
+            'attempted' => true,
+            'success' => true,
+            'path_or_remote_path' => $final_path,
+            'public_url' => ArchivePublisher::publicUrl($final_path),
+            'size_bytes' => $described['size_bytes'],
+            'sha256' => $described['sha256'],
+            'verification_method' => $sha256_verified ? 'size+sha256' : 'byte-count+describe',
+            'verification_success' => true,
+            'failure_stage' => null,
+            'failure_reason' => null,
+            'duration_ms' => null,
+            'verified_utc' => $verified_utc
+        );
+
+        $this->manifest['artifacts'][] = array(
+            'artifact_id' => $artifact_id,
+            'artifact_type' => $artifact_type,
+            'required' => $required,
+            'source_path' => $source_path,
+            'staging_path' => null,
+            'final_path' => $final_path,
+            'size_bytes' => $described['size_bytes'],
+            'sha256' => $described['sha256'],
+            'created_by_attempt' => true,
+            'pre_existing_final' => $pre_existing_final,
+            'verification' => array(
+                'staging_exists' => null,
+                'staging_size_match' => null,
+                'staging_sha256_match' => null,
+                'final_exists' => true,
+                'final_size_match' => true,
+                'final_sha256_match' => $sha256_verified ? true : null,
+                'verified_utc' => $verified_utc,
+                'failure_reason' => null
+            ),
+            'legs' => array($local_leg)
+        );
+        return true;
+    }
+
+    // Spec 7.3-compatible attempt status value.
+    public function setStatus($status) {
+        $this->manifest['attempt']['status'] = $status;
+    }
+
+    // Record commit results (spec 6.5). db.verified / index.verified stay
+    // false: DB row verification and index verification are later RI work.
+    public function setCommitted($index_path) {
+        $this->manifest['db']['inserted'] = true;
+        $this->manifest['index']['path'] = $index_path;
+        $this->manifest['index']['rebuilt'] = true;
+    }
+
+    // RI-04: record failure evidence, perform safe cleanup, and return
+    // false for the caller (spec 3.1, 3.3, 3.4).
+    // $cleanup = false is used after commit (spec 6.7: post-commit failure
+    // handling must preserve state for manual consistency review).
+    public function fail($stage, $reason, $context = array(), $cleanup = true) {
+        // Safe cleanup boundary (spec 3.3/6.8): only this attempt's staging
+        // root may be removed. The staging root contains only manifest.json
+        // written by this attempt, and rmdir() only removes an empty
+        // directory, so final artifacts, DB rows, evidence, and unrelated
+        // files are structurally out of reach of this code path.
+        $cleanup_attempted = false;
+        if ($cleanup) {
+            $cleanup_attempted = true;
+            @unlink($this->manifest_path);
+            if (!@rmdir($this->staging_root))
+                error_log(sprintf('Archive attempt %s: staging root cleanup failed (%s)', $this->attempt_id, $this->staging_root));
+        }
+
+        // Final artifacts are never auto-deleted (spec 3.3/6.7); record them
+        // as cleanup-skipped with ownership from the manifest so an operator
+        // can distinguish attempt-created from pre-existing files.
+        $cleanup_skipped = array();
+        foreach ($this->manifest['artifacts'] as $artifact) {
+            $cleanup_skipped[] = array(
+                'final_path' => $artifact['final_path'],
+                'pre_existing_final' => $artifact['pre_existing_final']
+            );
+        }
+
+        $evidence = array(
+            'attempt_id' => $this->attempt_id,
+            'thread_id' => $this->manifest['attempt']['thread_id'],
+            'board' => $this->manifest['attempt']['board'],
+            'stage' => $stage,
+            'reason' => $reason,
+            'artifact_type' => isset($context['artifact_type']) ? $context['artifact_type'] : null,
+            'source_path' => isset($context['source_path']) ? $context['source_path'] : null,
+            'staging_path' => null,
+            'final_path' => isset($context['final_path']) ? $context['final_path'] : null,
+            'expected_size' => isset($context['expected_size']) ? $context['expected_size'] : null,
+            'expected_sha256' => isset($context['expected_sha256']) ? $context['expected_sha256'] : null,
+            'actual_size' => isset($context['actual_size']) ? $context['actual_size'] : null,
+            'actual_sha256' => isset($context['actual_sha256']) ? $context['actual_sha256'] : null,
+            'cleanup_attempted' => $cleanup_attempted,
+            'cleanup_skipped' => $cleanup_skipped,
+            'caller_action_expectation' => 'live_thread_preserved',
+            'timestamp_utc' => gmdate('Y-m-d\TH:i:s\Z')
+        );
+
+        // Spec 3.4: expected/actual size and hash "if available" - fill from
+        // the filesystem when the caller gave paths but no values.
+        if ($evidence['expected_size'] === null && $evidence['source_path'] !== null) {
+            $described = ArchivePublisher::describe($evidence['source_path']);
+            if ($described !== false) {
+                $evidence['expected_size'] = $described['size_bytes'];
+                $evidence['expected_sha256'] = $described['sha256'];
+            }
+        }
+        if ($evidence['actual_size'] === null && $evidence['final_path'] !== null) {
+            $described = ArchivePublisher::describe($evidence['final_path']);
+            if ($described !== false) {
+                $evidence['actual_size'] = $described['size_bytes'];
+                $evidence['actual_sha256'] = $described['sha256'];
+            }
+        }
+
+        // Evidence lives outside every attempt staging root so it survives
+        // attempt cleanup (spec 1.1 archive-local evidence path; frozen open
+        // question 3 answered within RI scope).
+        $evidence_dir = $this->archive_dir . '.evidence';
+        if (!@is_dir($evidence_dir))
+            @mkdir($evidence_dir, 0775, true);
+        $encoded = json_encode($evidence, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+
+        // Spec 3.1: failure evidence write failure -> error_log() required,
+        // failure path continues, caller still receives false.
+        if ($encoded === false || !ArchivePublisher::write($evidence_dir . '/' . $this->attempt_id . '.json', $encoded))
+            error_log(sprintf('Archive attempt %s: failure evidence write failed (stage %s, reason %s, thread #%d, board %s); live thread preserved', $this->attempt_id, $stage, $reason, $this->manifest['attempt']['thread_id'], $this->manifest['attempt']['board']));
+
+        return false;
+    }
+
+    // Strict manifest write plus read-back parse and schema check
+    // (spec 5.2 strict write; spec 1.1/2.1: manifest must be generated and
+    // parsed successfully before commit).
+    public function write() {
+        $this->manifest['attempt']['updated_utc'] = gmdate('Y-m-d\TH:i:s\Z');
+        $encoded = json_encode($this->manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        if ($encoded === false)
+            return false;
+        if (!ArchivePublisher::write($this->manifest_path, $encoded))
+            return false;
+        $readback = @file_get_contents($this->manifest_path);
+        if ($readback === false)
+            return false;
+        $parsed = json_decode($readback, true);
+        if (!is_array($parsed) || !isset($parsed['schema_version']) || $parsed['schema_version'] !== self::SCHEMA_VERSION)
+            return false;
+        return true;
+    }
+
+}
+
+
+
+class Archive {
+
+
+    // Archive thread and replies
+    static public function archiveThread($thread_id) {
+        global $config, $board;
+
+        // If archiving is turned off return
+        if(!$config['archive']['threads'])
+            return;
+
+        // Check if it is a thread
+        $thread_query = prepare(sprintf("SELECT `thread`, `subject`, `body_nomarkup`, `trip` FROM ``posts_%s`` WHERE `id` = :id", $board['uri']));
+        $thread_query->bindValue(':id', $thread_id, PDO::PARAM_INT);
+        $thread_query->execute() or error(db_error($thread_query));
+        $thread_data = $thread_query->fetch(PDO::FETCH_ASSOC);
+
+        if($thread_data['thread'] !== NULL)
+            error($config['error']['invalidpost']);
+
+        // Create Snippet of thread text
+        $thread_data['snippet_body'] = strtok($thread_data['body_nomarkup'], "\r\n");
+        $thread_data['snippet_body'] = substr($thread_data['snippet_body'], 0, $config['archive']['snippet_len'] - strlen($thread_data['subject']));
+        archive_list_markup($thread_data['snippet_body']);
+        $thread_data['snippet'] = '<b>' . $thread_data['subject'] . '</b> ';
+        $thread_data['snippet'] .= $thread_data['snippet_body'];
+
+        // RI-03: create attempt identity, staging root, and initial manifest
+        // (spec 4.3/4.4)
+        $attempt = ArchiveAttempt::begin($board['uri'], $thread_id, $board['dir'] . $config['dir']['archive']);
+
+        // Spec 3.1: manifest write failure -> log via PHP error path, abort,
+        // return false
+        if ($attempt === false) {
+            error_log(sprintf('Archive attempt creation failed for thread #%d on board %s; live thread preserved', $thread_id, $board['uri']));
+            return false;
+        }
+
+        // JSON artifact is written once per thread but the legacy loop
+        // repeats the write per post row; record it in the manifest once.
+        $json_artifact_recorded = false;
+
+        // Select thread and replies in one query
+        $query = prepare(sprintf("SELECT `id`,`thread`,`files`,`slug` FROM ``posts_%s`` WHERE `id` = :id OR `thread` = :id", $board['uri']));
+        $query->bindValue(':id', $thread_id, PDO::PARAM_INT);
+        $query->execute() or error(db_error($query));
+
+        // List of files associated with thread
+        $file_list = array();
+
+        while ($post = $query->fetch(PDO::FETCH_ASSOC)) {
+            // Copy Static HTML page for Thread
+            if (!$post['thread']) {
+                // Read Content of HTML
+                $html_source_path = $board['dir'] . $config['dir']['res'] . link_for($post);
+                $thread_file_content = @file_get_contents($html_source_path);
+
+                // Spec 3.1: HTML source read failure -> abort, return false
+                if ($thread_file_content === false)
+                    return $attempt->fail('stage', 'html_source_read_failed', array('artifact_type' => 'html', 'source_path' => $html_source_path));
+
+                // Replace links and posting mode to Archived
+                $thread_file_content = str_replace(sprintf('src="/' . $config['board_path'], $board['uri']), sprintf('src="/' . $config['board_path'] . $config['dir']['archive'], $board['uri']), $thread_file_content);
+                $thread_file_content = str_replace(sprintf('href="/' . $config['board_path'], $board['uri']), sprintf('href="/' . $config['board_path'] . $config['dir']['archive'], $board['uri']), $thread_file_content);
+                $thread_file_content = str_replace(sprintf('player.php?v=/' . $config['board_path'] . $config['dir']['img'], $board['uri']), sprintf('player.php?v=/' . $config['board_path'] . $config['dir']['archive'] . $config['dir']['img'], $board['uri']), $thread_file_content);
+                $thread_file_content = str_replace('Posting mode: Reply', 'Archived thread', $thread_file_content);
+                // Remove Post Form from HTML (First Form)
+                $thread_file_content = preg_replace("/<form name=\"post\"(.*?)<\/form>/i", "", $thread_file_content);
+
+                // Refix archive link that will be wrong
+                $thread_file_content = str_replace(sprintf('href="/' . $config['board_path'] . $config['dir']['archive'] . $config['dir']['archive'], $board['uri']), sprintf('href="/' . $config['board_path'] . $config['dir']['archive'], $board['uri']), $thread_file_content);
+
+                // Remove Form from HTML
+                $thread_file_content = preg_replace("/<form(.*?)>/i", "", $thread_file_content);
+                $thread_file_content = preg_replace("/<\/form>/i", "", $thread_file_content);
+                $thread_file_content = preg_replace("/<input (.*?)>/i", "", $thread_file_content);
+
+                // Remove Redundant code from HTML
+                $thread_file_content = preg_replace("/<div id=\"report\-fields\"(.*?)<\/div>/i", "", $thread_file_content);
+                $thread_file_content = preg_replace("/<div id=\"thread\-interactions\"(.*?)<\/div>/i", "", $thread_file_content);
+
+                // Spec 3.1: HTML generation/transform failure (preg_replace
+                // returns null on PCRE error) -> abort, return false
+                if (!is_string($thread_file_content))
+                    return $attempt->fail('stage', 'html_transform_failed', array('artifact_type' => 'html', 'source_path' => $html_source_path));
+
+                // Write altered thread HTML to archive location
+                $html_final_path = $board['dir'] . $config['dir']['archive'] . $config['dir']['res'] . sprintf($config['file_page'], $thread_id);
+
+                // RI-03: record pre-existing final before overwrite (spec 3.3)
+                $html_pre_existing = ArchivePublisher::exists($html_final_path);
+
+                // Spec 3.1: HTML write byte-count mismatch -> abort, return false
+                if (!ArchivePublisher::write($html_final_path, $thread_file_content))
+                    return $attempt->fail('publish', 'html_write_byte_count_mismatch', array('artifact_type' => 'html', 'source_path' => $html_source_path, 'final_path' => $html_final_path, 'expected_size' => strlen($thread_file_content)));
+
+                // Spec 3.1: final verification failure -> abort, return false
+                if (!$attempt->addArtifact('html', 'html:' . $config['dir']['res'] . sprintf($config['file_page'], $thread_id), true, $html_source_path, $html_final_path, $html_pre_existing, false))
+                    return $attempt->fail('verify', 'final_artifact_describe_failed', array('artifact_type' => 'html', 'source_path' => $html_source_path, 'final_path' => $html_final_path));
+            }
+
+
+            // Copy json file to Archive
+            // Read Content of Json file
+            $json_source_path = $board['dir'] . $config['dir']['res'] . json_scrambler($thread_id, true);
+            $json_file_content = @file_get_contents($json_source_path);
+
+            // Spec 3.1: JSON source read failure -> abort, return false
+            if ($json_file_content === false)
+                return $attempt->fail('stage', 'json_source_read_failed', array('artifact_type' => 'json', 'source_path' => $json_source_path));
+
+            // Replace links and posting mode to Archived
+            $json_file_content = str_replace(substr($board['dir'], 0, -1) . '\/' . substr($config['dir']['res'], 0, -1), substr($board['dir'], 0, -1) . '\/' . substr($config['dir']['archive'], 0, -1) . '\/' . substr($config['dir']['res'], 0, -1), $json_file_content);
+            // Write altered thread json to archive location
+            $json_final_path = $board['dir'] . $config['dir']['archive'] . $config['dir']['res'] .  json_scrambler($thread_id, true);
+
+            // RI-03: record pre-existing final before overwrite (spec 3.3)
+            $json_pre_existing = ArchivePublisher::exists($json_final_path);
+
+            // Spec 3.1: JSON write byte-count mismatch -> abort, return false
+            if (!ArchivePublisher::write($json_final_path, $json_file_content))
+                return $attempt->fail('publish', 'json_write_byte_count_mismatch', array('artifact_type' => 'json', 'source_path' => $json_source_path, 'final_path' => $json_final_path, 'expected_size' => strlen($json_file_content)));
+
+            if (!$json_artifact_recorded) {
+                // Spec 3.1: final verification failure -> abort, return false
+                if (!$attempt->addArtifact('json', 'json:' . $config['dir']['res'] . json_scrambler($thread_id, true), true, $json_source_path, $json_final_path, $json_pre_existing, false))
+                    return $attempt->fail('verify', 'final_artifact_describe_failed', array('artifact_type' => 'json', 'source_path' => $json_source_path, 'final_path' => $json_final_path));
+                $json_artifact_recorded = true;
+            }
+            
+
+            // Copy Images and Files Associated with Thread
+            if ($post['files']) {
+                foreach (json_decode($post['files']) as $i => $f) {
+                    if ($f->file !== 'deleted') {
+                        $file_source_path = $board['dir'] . $config['dir']['img'] . $f->file;
+                        $file_final_path = $board['dir'] . $config['dir']['archive'] . $config['dir']['img'] . $f->file;
+
+                        // RI-03: record pre-existing final before overwrite (spec 3.3)
+                        $file_pre_existing = ArchivePublisher::exists($file_final_path);
+
+                        // Spec 3.1: source image missing/unreadable or copy
+                        // failure -> abort, return false
+                        if (!ArchivePublisher::copy($file_source_path, $file_final_path))
+                            return $attempt->fail('publish', 'file_copy_or_verify_failed', array('artifact_type' => 'file', 'source_path' => $file_source_path, 'final_path' => $file_final_path));
+
+                        // Spec 3.1: final verification failure -> abort, return false
+                        if (!$attempt->addArtifact('file', 'file:' . $config['dir']['img'] . $f->file, true, $file_source_path, $file_final_path, $file_pre_existing, true))
+                            return $attempt->fail('verify', 'final_artifact_describe_failed', array('artifact_type' => 'file', 'source_path' => $file_source_path, 'final_path' => $file_final_path));
+
+                        // Spec 1.1: thumbnails are required only for file
+                        // records with a valid thumbnail name. 'spoiler' and
+                        // 'file' are static-asset sentinels, not files under
+                        // dir.thumb (legacy @copy silently did nothing for
+                        // them); thumb may also be absent on legacy rows.
+                        if (isset($f->thumb) && $f->thumb && $f->thumb !== 'spoiler' && $f->thumb !== 'file') {
+                            $thumb_source_path = $board['dir'] . $config['dir']['thumb'] . $f->thumb;
+                            $thumb_final_path = $board['dir'] . $config['dir']['archive'] . $config['dir']['thumb'] . $f->thumb;
+
+                            // RI-03: record pre-existing final before overwrite (spec 3.3)
+                            $thumb_pre_existing = ArchivePublisher::exists($thumb_final_path);
+
+                            // Spec 3.1: thumbnail missing/unreadable or copy
+                            // failure -> abort, return false
+                            if (!ArchivePublisher::copy($thumb_source_path, $thumb_final_path))
+                                return $attempt->fail('publish', 'thumb_copy_or_verify_failed', array('artifact_type' => 'thumb', 'source_path' => $thumb_source_path, 'final_path' => $thumb_final_path));
+
+                            // Spec 3.1: final verification failure -> abort, return false
+                            if (!$attempt->addArtifact('thumb', 'thumb:' . $config['dir']['thumb'] . $f->thumb, true, $thumb_source_path, $thumb_final_path, $thumb_pre_existing, true))
+                                return $attempt->fail('verify', 'final_artifact_describe_failed', array('artifact_type' => 'thumb', 'source_path' => $thumb_source_path, 'final_path' => $thumb_final_path));
+                        }
+
+                        $file_list[] = $f;
+
+                        // $file_list[$i]['file'] = $f->file;
+                        // $file_list[$i]['thumb'] = $f->thumb;
+                    }
+                }
+            }
+        }
+
+        // RI-03: pre-commit manifest checkpoint. Spec 2.1 condition 8: the
+        // manifest must be generated and parsed successfully before commit.
+        $attempt->setStatus('verified');
+
+        // Spec 3.1: manifest write failure -> abort before DB insert,
+        // return false
+        if (!$attempt->write())
+            return $attempt->fail('verify', 'manifest_precommit_write_failed');
+
+        // Insert Archive Data in Database
+        $query = prepare(sprintf("INSERT INTO ``archive_%s`` VALUES (:thread_id, :snippet, :lifetime, :files, 0, 0, 0)", $board['uri']));
+        $query->bindValue(':thread_id', $thread_id, PDO::PARAM_INT);
+        $query->bindValue(':snippet', $thread_data['snippet'], PDO::PARAM_STR);
+        $query->bindValue(':lifetime', 	time(), PDO::PARAM_INT);
+        $query->bindValue(':files', json_encode($file_list));
+
+        // Spec 3.1: archive DB insert failure -> record evidence, then keep
+        // the existing DB hard error (allowed caller return for this row)
+        if (!$query->execute()) {
+            $attempt->fail('commit', 'db_insert_failed');
+            error(db_error($query));
+        }
+
+
+        // Check if Thread should be Auto Featured based on OP Trip
+        if(in_array($thread_data['trip'], $config['archive']['auto_feature_trips']))
+            self::featureThread($thread_id);
+        
+
+        // Purge Threads that have timed out
+        if(!$config['archive']['cron_job']['purge'])
+            self::purgeArchive();
+
+        // Rebuild Archive Index
+        self::buildArchiveIndex();
+
+        // RI-03: finalize attempt manifest (spec 6.6). db.verified and
+        // index.verified remain false: those verifications are later RI work.
+        $attempt->setCommitted($config['dir']['home'] . $board['dir'] . $config['dir']['archive'] . $config['file_index']);
+        $attempt->setStatus('completed');
+
+        // Spec 3.1: manifest write failure -> return false. The DB commit
+        // above is already durable; the caller still receives false and
+        // preserves the live thread (safe direction). cleanup=false per
+        // spec 6.7: post-commit state is preserved for manual review.
+        if (!$attempt->write())
+            return $attempt->fail('finalize', 'manifest_finalize_write_failed', array(), false);
+
+        return true;
+    }
+
+
+
+
+
+    // Removes Archived Threads that has outlived their lifetime
+    static public function purgeArchive() {
+        global $config, $board;
+
+        // If archive is set to live forever return
+        if(!$config['archive']['lifetime'])
+            return;
+
+        // Delete all static pages and files for archived threads that has timed out
+        $query = prepare(sprintf("SELECT `id`, `files` FROM ``archive_%s`` WHERE `lifetime` < :lifetime AND `featured` = 0 AND `mod_archived` = 0", $board['uri']));
+        $query->bindValue(':lifetime', strtotime("-" . $config['archive']['lifetime']), PDO::PARAM_INT);
+        $query->execute() or error(db_error($query));
+        while($thread = $query->fetch(PDO::FETCH_ASSOC)) {
+            // Delete Files
+            foreach (json_decode($thread['files']) as $f) {
+                @unlink($board['dir'] . $config['dir']['archive'] . $config['dir']['img'] . $f->file);
+                @unlink($board['dir'] . $config['dir']['archive'] . $config['dir']['img'] . $f->thumb);
+            }
+
+            // Delete Thread
+            @unlink($board['dir'] . $config['dir']['archive'] . $config['dir']['res'] . sprintf($config['file_page'], $thread['id']));
+
+            // Delete Vote Data
+            $del_query = prepare("DELETE FROM ``votes_archive`` WHERE `board` = :board AND `thread_id` = :thread_id");
+            $del_query->bindValue(':board', $board['uri']);
+            $del_query->bindValue(':thread_id', $thread['id'], PDO::PARAM_INT);
+            $del_query->execute() or error(db_error($del_query));
+        }
+
+        // Delete Archive Entries
+        if($query->rowCount() != 0) {
+    		$query = prepare(sprintf("DELETE FROM  ``archive_%s`` WHERE `lifetime` < :lifetime AND `featured` = 0 AND `mod_archived` = 0", $board['uri'])) or error(db_error());
+            $query->bindValue(':lifetime', strtotime("-" . $config['archive']['lifetime']), PDO::PARAM_INT);
+            $query->execute() or error(db_error($query));
+
+            modLog(sprintf("Purged %d archived threads due to expiration date", $query->rowCount()));
+        }
+
+        return $query->rowCount();
+    }
+
+
+
+
+
+
+    // Feature thread and replies
+    static public function featureThread($thread_id, $mod_archive = false) {
+        global $config, $board, $mod;
+
+        // If featuring of threads is turned off return
+        if(!$mod_archive && !$config['feature']['threads'])
+            return;
+        // If mod archive of threads is turned off return
+        if($mod_archive && !$config['mod_archive']['threads'])
+            return;
+        
+        $query = query(sprintf("SELECT `files` FROM ``archive_%s`` WHERE `id` = %d AND " . ($mod_archive?"`mod_archived`":"`featured`") . " = 0", $board['uri'], (int)$thread_id)) or error(db_error());
+        if(!$thread = $query->fetch(PDO::FETCH_ASSOC))
+            error($config['error']['invalidpost']);
+        
+        // Read Content of HTML
+        $thread_file_content = @file_get_contents($board['dir'] . $config['dir']['archive'] . $config['dir']['res'] . sprintf($config['file_page'], $thread_id));
+        
+        // Replace links and posting mode to Archived
+        $thread_file_content = str_replace(sprintf('src="/' . $config['board_path'] . $config['dir']['archive'], $board['uri']), sprintf('src="/' . $config['board_path'] . ($mod_archive?$config['dir']['mod_archive']:$config['dir']['featured']), $board['uri']), $thread_file_content);
+        $thread_file_content = str_replace(sprintf('href="/' . $config['board_path'] . $config['dir']['archive'], $board['uri']), sprintf('href="/' . $config['board_path'] . ($mod_archive?$config['dir']['mod_archive']:$config['dir']['featured']), $board['uri']), $thread_file_content);
+        $thread_file_content = str_replace('Archived thread', 'Featured thread', $thread_file_content);
+
+        // Write altered thread HTML to archive location
+        @file_put_contents($board['dir'] . ($mod_archive?$config['dir']['mod_archive']:$config['dir']['featured']) . $config['dir']['res'] . sprintf($config['file_page'], $thread_id), $thread_file_content, LOCK_EX);
+
+        foreach (json_decode($thread['files']) as $f) {
+            @copy($board['dir'] . $config['dir']['archive'] . $config['dir']['img'] . $f->file, $board['dir'] . ($mod_archive?$config['dir']['mod_archive']:$config['dir']['featured']) . $config['dir']['img'] . $f->file);
+            @copy($board['dir'] . $config['dir']['archive'] . $config['dir']['thumb'] . $f->thumb, $board['dir'] . ($mod_archive?$config['dir']['mod_archive']:$config['dir']['featured']) . $config['dir']['thumb'] . $f->thumb);
+        }
+
+        // Update DB entry
+        query(sprintf("UPDATE ``archive_%s`` SET " . ($mod_archive?"`mod_archived`":"`featured`") . " = 1 WHERE `id` = %d", $board['uri'], (int)$thread_id)) or error(db_error());
+
+        // Add mod log entry
+        modLog(sprintf("Added thread #%d to " . ($mod_archive?"mod archive":"featured threads"), $thread_id));
+
+
+        // Rebuild Featured Index
+        self::buildFeaturedIndex();
+        // Rebuild Archive Index
+        self::buildArchiveIndex();
+
+        return true;
+    }
+
+
+
+
+
+
+
+    static public function deleteFeatured($thread_id, $mod_archive = false) {
+        global $config, $board, $mod;
+
+        $query = query(sprintf("SELECT `id`, `files`, `lifetime` FROM ``archive_%s`` WHERE `featured` = 1 OR `mod_archived` = 1", $board['uri'])) or error(db_error());
+        if(!$thread = $query->fetch(PDO::FETCH_ASSOC))
+            error($config['error']['invalidpost']);
+        
+        
+        // Delete Files
+        foreach (json_decode($thread['files']) as $f) {
+            @unlink($board['dir'] . ($mod_archive?$config['dir']['mod_archive']:$config['dir']['featured']) . $config['dir']['img'] . $f->file);
+            @unlink($board['dir'] . ($mod_archive?$config['dir']['mod_archive']:$config['dir']['featured']) . $config['dir']['img'] . $f->thumb);
+        }
+
+        // Delete Thread
+        @unlink($board['dir'] . ($mod_archive?$config['dir']['mod_archive']:$config['dir']['featured']) . $config['dir']['res'] . sprintf($config['file_page'], $thread_id));
+
+        // Delete Entry in DB if it has timed out
+        if($thread['lifetime'] != 0 && $thread['lifetime'] < strtotime("-" . $config['archive']['lifetime']))
+            query(sprintf("DELETE FROM ``archive_%s`` WHERE `id` = %d AND " . ($mod_archive?"`featured`":"`mod_archived`") . " = 0", $board['uri'], (int)$thread_id)) or error(db_error());
+        else
+            query(sprintf("UPDATE ``archive_%s`` SET " . ($mod_archive?"`mod_archived`":"`featured`") . " = 0 WHERE `id` = %d", $board['uri'], (int)$thread_id)) or error(db_error());
+        
+        // Add mod log entry
+        modLog(sprintf("Deleted thread #%d from " . ($mod_archive?"mod archive":"featured threads"), $thread_id));
+
+        // Rebuild Featured Index
+        self::buildFeaturedIndex();
+        // Rebuild Archive Index
+        self::buildArchiveIndex();
+    }
+
+
+
+    static public function RebuildArchiveIndexes() {
+        global $config;
+
+        // If archiving is turned off return
+        if(!$config['archive']['threads'])
+            return;
+
+        // Purge Archive
+        if(!$config['archive']['cron_job']['purge'])
+            self::purgeArchive();
+
+        // Rebuild Archive Index
+        self::buildArchiveIndex();
+
+        // Rebuild Featured Index
+        self::buildFeaturedIndex();
+
+    }
+
+
+    static public function buildArchiveIndex() {
+        global $config, $board;
+
+        // If archiving is turned off return
+        if(!$config['archive']['threads'])
+            return;
+        
+        // Get archive List
+        $archive = self::getArchiveList();
+
+        foreach($archive as &$thread)
+            $thread['archived_url'] = $config['dir']['res'] . sprintf($config['file_page'], $thread['id']);
+
+        $title = sprintf(_('Archived') . ' %s: ' . $config['board_abbreviation'], _('threads'), $board['uri']);
+        $archive_page = Element('page.html', array(
+            'config' => $config,
+            'mod' => false,
+            'hide_dashboard_link' => true,
+            'boardlist' => createBoardList(false),
+            'title' => $title,
+            'subtitle' => "",
+            'body' => Element("mod/archive_list.html", array(
+                'config' => $config,
+        		'thread_count' => count($archive),
+                'board' => $board,
+                'archive' => $archive
+            ))
+        ));
+
+        file_write($config['dir']['home'] . $board['dir'] . $config['dir']['archive'] . $config['file_index'], $archive_page);
+    }
+
+
+
+    static public function getArchiveList($featured = false, $mod_archive = false, $order_by_lifetime = false) {
+        global $config, $board;
+
+        $archive = false;
+        if($featured) {
+            $query = query(sprintf("SELECT `id`, `snippet`, `featured`, `mod_archived` FROM ``archive_%s`` WHERE `featured` = 1", $board['uri']) . ($order_by_lifetime?" ORDER BY `lifetime` DESC":" ORDER BY `id` DESC")) or error(db_error());
+            $archive = $query->fetchAll(PDO::FETCH_ASSOC);
+        } else if($mod_archive) {
+            $query = query(sprintf("SELECT `id`, `snippet`, `featured`, `mod_archived` FROM ``archive_%s`` WHERE `mod_archived` = 1", $board['uri']) . ($order_by_lifetime?" ORDER BY `lifetime` DESC":" ORDER BY `id` DESC")) or error(db_error());
+            $archive = $query->fetchAll(PDO::FETCH_ASSOC);
+        } else {
+            $query = prepare(sprintf("SELECT `id`, `snippet`, `featured`, `mod_archived`, `votes`  FROM ``archive_%s`` WHERE `lifetime` > :lifetime", $board['uri']) . ($order_by_lifetime?" ORDER BY `lifetime` DESC":" ORDER BY `id` DESC"));
+            $query->bindValue(':lifetime', strtotime("-" . $config['archive']['lifetime']), PDO::PARAM_INT);
+            $query->execute() or error(db_error());
+            $archive = $query->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        return $archive;
+    }
+
+
+
+    static public function buildFeaturedIndex() {
+        global $config, $board;
+
+        // If featuring of threads is turned off return
+        if(!$config['feature']['threads'])
+            return;
+
+        // Get featured archived threads
+        $archive = self::getArchiveList(true);
+
+        foreach($archive as &$thread)
+            $thread['featured_url'] = $config['dir']['res'] . sprintf($config['file_page'], $thread['id']);
+
+        $title = sprintf(_('Featured') . ' %s: ' . $config['board_abbreviation'], _('threads'), $board['uri']);
+        $archive_page = Element('page.html', array(
+            'config' => $config,
+            'mod' => false,
+            'hide_dashboard_link' => true,
+            'boardlist' => createBoardList(false),
+            'title' => $title,
+            'subtitle' => "",
+            'body' => Element("mod/archive_featured_list.html", array(
+                'config' => $config,
+                'board' => $board,
+                'archive' => $archive
+            ))
+        ));
+
+        file_write($config['dir']['home'] . $board['dir'] . $config['dir']['featured'] . $config['file_index'], $archive_page);
+    }
+
+
+
+
+
+
+    static public function addVote($board, $thread_id) {
+        global $config;
+
+        // Check if thread exist in archive
+        $query = prepare(sprintf("SELECT COUNT(*) FROM ``archive_%s`` WHERE `id` = %d", $board, $thread_id));
+        $query->execute() or error(db_error($query));
+	    if ($query->fetchColumn(0) == 0)
+            error($config['error']['nonexistant']);
+
+        // Check if ip has voted
+        $query = prepare("SELECT COUNT(*) FROM ``votes_archive`` WHERE `board` = :board AND `thread_id` = :thread_id AND `ip` = :ip");
+	    $query->bindValue(':board', $board, PDO::PARAM_STR);
+	    $query->bindValue(':thread_id', $thread_id, PDO::PARAM_INT);
+		$query->bindValue(':ip', get_ip_hash($_SERVER['REMOTE_ADDR']), PDO::PARAM_STR);
+    	
+        // Error if already voted
+        $query->execute() or error(db_error($query));
+	    if ($query->fetchColumn(0) != 0)
+            error($config['error']['already_voted']);
+        
+        // Increase vote count for thread
+        query(sprintf("UPDATE ``archive_%s`` SET `votes` = `votes`+1 WHERE `id` = %d", $board, (int)$thread_id)) or error(db_error());
+
+        // Add ip to voted db
+        $query = prepare("INSERT INTO ``votes_archive`` VALUES (NULL, :board, :thread_id, :ip)");
+	    $query->bindValue(':board', $board, PDO::PARAM_STR);
+	    $query->bindValue(':thread_id', $thread_id, PDO::PARAM_INT);
+		$query->bindValue(':ip', get_ip_hash($_SERVER['REMOTE_ADDR']), PDO::PARAM_STR);
+        $query->execute() or error(db_error($query));
+
+        // Rebuild Archive Index
+        self::buildArchiveIndex();
+    }
+
+
+
+
+}
+
+?>

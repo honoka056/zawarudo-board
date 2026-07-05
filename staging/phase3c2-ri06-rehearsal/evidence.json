@@ -1,0 +1,21 @@
+{
+    "patch": "C2-RI-06 Optional External Dual-Write Rehearsal",
+    "timestamp_utc": "2026-07-03T19:39:08Z",
+    "production_archive_php_sha256": "5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314",
+    "non_production_local_root": "/tmp/phase3c2-ri06-rehearsal/local/",
+    "non_production_external_root": "/tmp/phase3c2-ri06-rehearsal/external/",
+    "success_manifest_path": "/tmp/phase3c2-ri06-rehearsal/local/archive/.stage/ri06-606-20260703T193908Z-2-4606f6/manifest.json",
+    "failure_evidence_path": "/tmp/phase3c2-ri06-rehearsal/local/archive/.evidence/ri06-607-20260703T193908Z-2-298ceb.json",
+    "rollback_manifest_path": "/tmp/phase3c2-ri06-rehearsal/local/archive/.stage/ri06-608-20260703T193908Z-2-75c5e1/manifest.json",
+    "checks": {
+        "local_pass": true,
+        "external_pass": true,
+        "manifest_records_both_legs": true,
+        "evidence_written_for_forced_failure": true,
+        "failure_staging_cleanup_verified": true,
+        "rollback_disables_external_leg": true,
+        "production_code_changed": false,
+        "nas_write": false,
+        "public_url_change": false
+    }
+}

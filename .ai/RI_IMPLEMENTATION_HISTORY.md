@@ -488,3 +488,496 @@ Final phase declaration (reviewer, 2026-07-03):
   Next Engineering Phase: C2 - Storage Backend Externalization
   (new engineering work, not a continuation of Phase 3C-1B)
 ```
+
+---
+
+# Phase 3C-2 Reference Implementation History
+
+Governance:
+
+```text
+Specification: .ai/PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_SPECIFICATION_DRAFT_20260703.md
+Specification ID: P3C2-STORAGE-BACKEND-SPEC-20260703-001
+Specification Status: APPROVED / FROZEN
+Rule: one patch at a time; each patch requires its own START gate,
+      implementation, review, PASS, and return to Current Active Patch: None.
+```
+
+## C2-RI-01 Backend Interface + LocalFilesystemBackend
+
+```text
+Status: PASS (reviewer gate decision, 2026-07-03)
+
+Boundary:
+  Add ArchiveStorageBackend interface below the existing ArchivePublisher
+  boundary.
+  Add LocalFilesystemBackend implementing copy/write/exists/describe/publicUrl.
+  ArchivePublisher keeps the same public static methods and delegates to the
+  local backend.
+  Scope: /srv/majeur/inc/archive.php header publisher/backend boundary only.
+  archiveThread() and class Archive body unchanged byte-for-byte.
+
+Specification Version:
+  P3C2-STORAGE-BACKEND-SPEC-20260703
+
+Declared Functional Change:
+  Zero. Local filesystem behavior, strict verification, return values,
+  LOCK_EX write behavior, error suppression, manifest/evidence callers,
+  archiveThread() control flow, public URLs, DB schema, nginx, Docker, NAS,
+  featureThread(), purgeArchive(), deleteFeatured(), and buildArchiveIndex()
+  are unchanged.
+
+Implementation Evidence:
+  None. The frozen C2 specification was implementable as written for RI-01.
+
+Compatibility:
+  Preserved. ArchivePublisher::copy/write/exists/describe still return the
+  same values for the same local filesystem conditions. publicUrl() exists as
+  reserved C2 surface and returns the local target path as an internal
+  descriptor; it is not used to change URLs.
+
+Rollback:
+  projects/zawarudo-board/backups/archive.php.bak-phase3c2-ri01-20260703
+  (pre-edit SHA-256 fdc1eb5386d6ef594148d2185204c0836618030549f7bfaef43825b4e2d7ad55;
+  post-patch SHA-256 724539692f7165b2c09099d72a5d374e051d1a64fcb73dda03b534344db65cdc)
+
+Changed file:
+  /srv/majeur/inc/archive.php
+
+Verification:
+  php -l clean on /srv/majeur/inc/archive.php.
+  Boundary behavior test PASS on production file:
+    ArchivePublisher::copy()
+    ArchivePublisher::write()
+    ArchivePublisher::exists()
+    ArchivePublisher::describe()
+    ArchivePublisher::publicUrl()
+  class Archive section unchanged byte-for-byte from backup.
+  Production file hash matches verified work file.
+  Production owner/group/mode preserved as nobody:nogroup 775.
+
+Gate Decision (reviewer, 2026-07-03):
+  PASS
+  Reviewer confirmation: PASS approved by user/reviewer on 2026-07-03.
+  Specification: APPROVED / FROZEN
+  Implementation Evidence: None
+  Architecture Expansion: None
+  Current Active Patch: None
+  Next possible patch: C2-RI-02 Local Backend Selection Wiring, only after a
+  separate START gate.
+```
+
+## C2-RI-02 Local Backend Selection Wiring
+
+```text
+Status: PASS (implementation verification, 2026-07-03)
+
+Authorization:
+  User/reviewer authorized C2-RI-02 START on 2026-07-03.
+  Scope locked to local backend selection wiring only.
+
+Boundary:
+  ArchivePublisher gained local-only selection helpers:
+    BACKEND_LOCAL
+    selectedBackendName()
+    createBackend($backend_name)
+  Default backend remains LocalFilesystemBackend.
+  Accepted configured values: local, local-filesystem.
+  Any other configured backend value falls back to local.
+  No external backend class exists.
+  archiveThread() and class Archive body unchanged byte-for-byte.
+
+Specification Version:
+  P3C2-STORAGE-BACKEND-SPEC-20260703
+
+Declared Functional Change:
+  Zero. Local filesystem behavior, strict verification, return values,
+  LOCK_EX write behavior, manifest/evidence callers, archiveThread()
+  control flow, public URLs, DB schema, nginx, Docker, NAS, featureThread(),
+  purgeArchive(), deleteFeatured(), and buildArchiveIndex() are unchanged.
+
+Implementation Evidence:
+  None. The frozen C2 specification was implementable as written for RI-02.
+
+Compatibility:
+  Preserved. Default config, explicit local config, and an unauthorized
+  ssh-sftp config all use LocalFilesystemBackend and preserve the same
+  ArchivePublisher behavior.
+
+Rollback:
+  projects/zawarudo-board/backups/archive.php.bak-phase3c2-ri02-20260703
+  (pre-edit SHA-256 724539692f7165b2c09099d72a5d374e051d1a64fcb73dda03b534344db65cdc;
+  post-patch SHA-256 cd6cf600edfb9bffee05f46509fa5ec2086525e5f26c15c23c0635867e107719)
+
+Changed file:
+  /srv/majeur/inc/archive.php
+
+Verification:
+  php -l clean on staging work file and production file.
+  Selection/behavior tests PASS:
+    default config -> local backend behavior
+    storage_backend=local -> local backend behavior
+    storage_backend=ssh-sftp -> fallback local backend behavior
+  class Archive section unchanged byte-for-byte from backup.
+  Production file hash matches verified work file.
+  Production owner/group/mode preserved as nobody:nogroup 775.
+
+Gate Decision:
+  PASS
+  Reviewer confirmation: PASS approved by user/reviewer on 2026-07-03.
+  Verified by reviewer: backend selection abstraction established; default
+  backend remains LocalFilesystemBackend; invalid backend safely falls back
+  to local; archiveThread() unchanged; no behavior change; no
+  Implementation Evidence.
+  Specification: APPROVED / FROZEN
+  Implementation Evidence: None
+  Architecture Expansion: None
+  Current Active Patch: None
+  Next authorized patch: C2-RI-03 Manifest Schema vNext For Legs.
+```
+
+## C2-RI-03 Manifest Schema vNext For Legs
+
+```text
+Status: PASS (reviewer gate decision, 2026-07-03)
+  (2026-07-03)
+
+Authorization:
+  User/reviewer authorized C2-RI-03 as the next patch on 2026-07-03 after
+  confirming C2-RI-02 PASS.
+
+Boundary:
+  Manifest schema version changed to p3c2-storage-backend-manifest-v1.
+  Attempt phase changed to Phase 3C-2.
+  ArchiveAttempt::addArtifact() now records a local primary leg for each
+  artifact under artifacts[].legs[0].
+  Existing artifact top-level fields are preserved for RI-04 cleanup and
+  evidence compatibility.
+  Scope: manifest shape only.
+  archiveThread() and class Archive body unchanged byte-for-byte.
+
+Specification Version:
+  P3C2-STORAGE-BACKEND-SPEC-20260703
+
+Declared Functional Change:
+  Manifest shape only. Archive artifacts, local filesystem behavior,
+  ArchivePublisher behavior, public URLs, DB schema, nginx, Docker, NAS,
+  featureThread(), purgeArchive(), deleteFeatured(), buildArchiveIndex(),
+  timeout/retry behavior, and archiveThread() control flow are unchanged.
+
+Implementation Evidence:
+  None. The frozen C2 specification was implementable as written for RI-03.
+
+Compatibility:
+  Preserved. Existing top-level artifact fields final_path and
+  pre_existing_final remain available to failure cleanup/evidence. New local
+  leg fields record the required primary local leg without adding any
+  external backend or dual-write behavior.
+
+Rollback:
+  projects/zawarudo-board/backups/archive.php.bak-phase3c2-ri03-20260703
+  (pre-edit SHA-256 cd6cf600edfb9bffee05f46509fa5ec2086525e5f26c15c23c0635867e107719;
+  post-patch SHA-256 85cdcf9cab7397ed314a2cd3d3f2e2e8ea3ae70c41de70b6d6e5bbaef7369f13)
+
+Changed file:
+  /srv/majeur/inc/archive.php
+
+Verification:
+  php -l clean on staging work file and production file.
+  Manifest lifecycle test PASS on staging and production:
+    schema_version p3c2-storage-backend-manifest-v1
+    attempt.phase Phase 3C-2
+    artifacts[].legs[0].leg_name local
+    backend_type local-filesystem
+    backend_role primary
+    required true
+    attempted true
+    success true
+    path_or_remote_path final local path
+    public_url local path descriptor
+    size_bytes and sha256 match final artifact
+    verification_success true
+    failure_stage/failure_reason null
+  class Archive section unchanged byte-for-byte from backup.
+  Production file hash matches verified work file.
+  Production owner/group/mode preserved as nobody:nogroup 775.
+
+Gate Decision:
+  PASS
+  Reviewer confirmation: PASS approved by user/reviewer on 2026-07-03.
+  Verified by reviewer: manifest schema evolved to leg model; local primary
+  leg established; legacy compatibility preserved; archiveThread()
+  unchanged; no behavior change; no Implementation Evidence.
+  Specification: APPROVED / FROZEN
+  Implementation Evidence: None
+  Architecture Expansion: None
+  Current Active Patch: None
+  Next authorized patch: C2-RI-04 SSH/SFTP Backend Harness, Disabled By
+  Default.
+```
+
+## C2-RI-04 SSH/SFTP Backend Harness, Disabled By Default
+
+```text
+Status: PASS (reviewer gate decision, 2026-07-03)
+  (2026-07-03)
+
+Authorization:
+  User/reviewer authorized C2-RI-04 as the next patch on 2026-07-03 after
+  confirming C2-RI-03 PASS.
+
+Boundary:
+  Add SshSftpBackendHarness implementing ArchiveStorageBackend.
+  Harness is disabled by default and fails closed.
+  ArchivePublisher selection cannot activate SshSftpBackendHarness.
+  No ssh-sftp createBackend() case was added.
+  No transport command is executed.
+  No NAS path is written.
+  No dual-write path is added.
+  archiveThread() and class Archive body unchanged byte-for-byte.
+
+Specification Version:
+  P3C2-STORAGE-BACKEND-SPEC-20260703
+
+Declared Functional Change:
+  Zero in production/default path. Local ArchivePublisher behavior remains
+  local-only. The new harness is direct-testable but unreachable from
+  ArchivePublisher selection.
+
+Implementation Evidence:
+  None. The frozen C2 specification was implementable as written for RI-04
+  as a disabled harness.
+
+Compatibility:
+  Preserved. storage_backend=ssh-sftp still falls back to local because
+  selection wiring remains local-only. The harness redacts secrets and
+  exposes timeout/remote-description verification helpers without performing
+  network or filesystem writes.
+
+Rollback:
+  projects/zawarudo-board/backups/archive.php.bak-phase3c2-ri04-20260703
+  (pre-edit SHA-256 85cdcf9cab7397ed314a2cd3d3f2e2e8ea3ae70c41de70b6d6e5bbaef7369f13;
+  post-patch SHA-256 30214c591e5362eb7223c03c1c1e4843f148b886927c288bf730884be20b86e6)
+
+Changed file:
+  /srv/majeur/inc/archive.php
+
+Verification:
+  php -l clean on staging work file and production file.
+  Production selection remains local PASS with storage_backend=ssh-sftp.
+  Disabled harness fail-closed PASS:
+    copy/write/exists/describe return false
+    publicUrl returns null
+    write does not create target file
+  Timeout helper PASS:
+    connect, transfer, remote sha256, and overall artifact timeouts are
+    configurable and default to spec values when omitted.
+  Remote sha256 description helper PASS:
+    size+sha256 match returns true
+    size mismatch returns false
+  Secret redaction PASS:
+    password/private_key/passphrase/token are not emitted by
+    redactedDescription().
+  class Archive section unchanged byte-for-byte from backup.
+  Production file hash matches verified work file.
+  Production owner/group/mode preserved as nobody:nogroup 775.
+
+Gate Decision:
+  PASS
+  Reviewer confirmation: PASS approved by user/reviewer on 2026-07-03.
+  Verified by reviewer: SSH/SFTP backend abstraction established; harness
+  implemented; fail-closed by default; no backend activation; no NAS writes;
+  no dual-write; archiveThread() unchanged; no Implementation Evidence.
+  Specification: APPROVED / FROZEN
+  Implementation Evidence: None
+  Architecture Expansion: None
+  Current Active Patch: None
+  Next authorized patch: C2-RI-05 Optional External Dual-Write, Disabled By
+  Default.
+```
+
+## C2-RI-05 Optional External Dual-Write, Disabled By Default
+
+```text
+Status: PASS (reviewer gate decision, 2026-07-03)
+  (2026-07-03)
+
+Authorization:
+  User/reviewer authorized C2-RI-05 as the next patch on 2026-07-03 after
+  confirming C2-RI-04 PASS.
+  Reviewer gate changed from Zero Functional Change to:
+    Declared Functional Change == Frozen C2 Specification
+
+Boundary:
+  Add optional external dual-write policy after local publish success.
+  Default policy disabled: external_dual_write.enabled=false in manifest and
+  no fabricated external per-artifact success.
+  When enabled, local leg remains primary/authoritative/required.
+  External leg is replica/non-authoritative/optional.
+  External failure does not convert local publish success into archive
+  failure.
+  External pass/fail is recorded as an additional artifact leg.
+  Manifest and evidence/local cleanup compatibility preserved.
+  archiveThread() and class Archive body unchanged byte-for-byte.
+
+Specification Version:
+  P3C2-STORAGE-BACKEND-SPEC-20260703
+
+Declared Functional Change:
+  Optional external dual-write behavior is now present when explicitly
+  configured by external_dual_write_enabled=true. Default production behavior
+  remains local-only. This functional change exactly matches the frozen C2
+  specification: local primary, external optional, archive success may
+  continue on optional external failure, and manifest records each leg.
+
+Implementation Evidence:
+  None. The frozen C2 specification was implementable as written for RI-05.
+
+Compatibility:
+  Preserved for default production configuration. Existing local artifact
+  creation, ArchivePublisher local behavior, public URLs, DB schema, nginx,
+  Docker, featureThread(), purgeArchive(), deleteFeatured(),
+  buildArchiveIndex(), and archiveThread() control flow are unchanged.
+
+Rollback:
+  projects/zawarudo-board/backups/archive.php.bak-phase3c2-ri05-20260703
+  (pre-edit SHA-256 30214c591e5362eb7223c03c1c1e4843f148b886927c288bf730884be20b86e6;
+  post-patch SHA-256 5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314)
+
+Changed file:
+  /srv/majeur/inc/archive.php
+
+Verification:
+  php -l clean on staging work file and production file.
+  Disabled default policy PASS:
+    external_dual_write.enabled=false
+    manifest records only the local leg
+    no fabricated external success
+  Required reviewer scenario PASS:
+    Local PASS -> External FAIL -> Archive SUCCESS ->
+    Manifest records external failure
+  Required reviewer scenario PASS:
+    Local PASS -> External PASS ->
+    Manifest records both legs PASS
+  class Archive section unchanged byte-for-byte from backup.
+  Production file hash matches verified work file.
+  Production owner/group/mode preserved as nobody:nogroup 775.
+
+Gate Status:
+  Implementation verification: PASS
+  Reviewer confirmation: PASS
+  Specification: APPROVED / FROZEN
+  Implementation Evidence: None
+  Architecture Expansion: None
+  Current Active Patch: None
+  Next authorized patch: C2-RI-06 Optional External Dual-Write Rehearsal.
+```
+
+## C2-RI-06 Optional External Dual-Write Rehearsal
+
+```text
+Status: PASS (reviewer gate decision, 2026-07-03)
+  (2026-07-03)
+
+Authorization:
+  User/reviewer confirmed C2-RI-05 PASS and authorized C2-RI-06 Optional
+  External Dual-Write Rehearsal as the next patch on 2026-07-03.
+
+Boundary:
+  Rehearsal only.
+  No new production functionality.
+  No new backend architecture.
+  No production code edit.
+  Exercise the existing C2-RI-05 optional external dual-write pipeline against
+  a non-production local root and non-production external root under /tmp.
+
+Specification Version:
+  P3C2-STORAGE-BACKEND-SPEC-20260703
+
+Declared Functional Change:
+  None. C2-RI-06 validates the C2-RI-05 behavior but does not modify
+  /srv/majeur/inc/archive.php or enable any production external backend.
+
+Implementation Evidence:
+  None requiring specification change. The frozen C2 specification was
+  sufficient for the rehearsal.
+
+Artifacts:
+  Rehearsal script:
+    staging/phase3c2-ri06-rehearsal.php
+  Rehearsal summary:
+    staging/phase3c2-ri06-rehearsal/evidence.json
+  Non-production local root:
+    /tmp/phase3c2-ri06-rehearsal/local/
+  Non-production external root:
+    /tmp/phase3c2-ri06-rehearsal/external/
+
+Verification:
+  php -l staging/phase3c2-ri06-rehearsal.php:
+    No syntax errors detected
+  Rehearsal execution:
+    PASS
+  Local PASS -> External PASS:
+    manifest completed and records both local primary and external optional
+    replica legs.
+  Evidence:
+    forced failure wrote evidence under non-production
+    /tmp/phase3c2-ri06-rehearsal/local/archive/.evidence/.
+  Rollback:
+    external_dual_write_enabled=false created a local-only manifest with one
+    local leg.
+  Production code hash after rehearsal:
+    5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314
+
+Not performed:
+  Production archive.php modification.
+  NAS write.
+  SSH/SFTP production activation.
+  nginx/Docker/DB/public URL change.
+  transaction persistence / resume / queue / async retry.
+  C3 or object storage work.
+
+Gate Status:
+  Implementation verification: PASS
+  Reviewer confirmation: PASS
+  Specification: APPROVED / FROZEN
+  Implementation Evidence: None
+  Architecture Expansion: None
+  Current Active Patch: None
+  Next patch: None authorized.
+```
+
+## Phase 3C-2 Reference Implementation Closure
+
+```text
+Decision: PASS
+Status: CLOSED
+Implementation Status: IMPLEMENTATION VERIFIED
+Reviewer Decision Date: 2026-07-03
+
+Patch decisions:
+  C2-RI-01 Backend Interface: PASS
+  C2-RI-02 Backend Selection: PASS
+  C2-RI-03 Manifest vNext: PASS
+  C2-RI-04 SSH/SFTP Harness: PASS
+  C2-RI-05 Optional Dual-write: PASS
+  C2-RI-06 Rehearsal: PASS
+
+Closure findings:
+  Reference Implementation completed without requiring Specification
+  modification.
+  No Implementation Evidence requiring Architecture Review was discovered.
+  C2-RI-06 was rehearsal only and did not modify production archive.php.
+  Production archive.php hash remained:
+    5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314
+  No unauthorized production infrastructure change.
+  No NAS write.
+  No nginx/Docker/DB/public URL change.
+  No C3/object storage work.
+
+Next phase:
+  Phase 3D Production Rollout Planning.
+  This is Deployment Engineering, not Reference Implementation.
+  Required topics: pilot deployment, feature flag activation, observation,
+  rollback, and production evidence.
+```

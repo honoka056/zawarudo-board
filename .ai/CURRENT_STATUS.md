@@ -12,6 +12,31 @@ The handoff package now includes a mandatory Project Governance Policy in `PROJE
 
 The governance policy now includes a Change Control Policy: architectural decisions require `DECISIONS.md`, implementation completion requires `SESSION_LOG.md`, and future work items require `NEXT_ACTIONS.md`.
 
+## Archive NAS Backfill
+
+NAS-M01 Archive Media Backfill To NAS completed on 2026-07-04.
+
+Current result:
+
+- `/srv/majeur/virtuelles/archive/src/` was observed as a regular directory on
+  the VPS root filesystem, not a symlink.
+- 218 files / 124,526,215 bytes were backfilled to
+  `linne056@100.64.141.13:/srv/ssd-public/zawarudo/virtuelles/archive/src/`.
+- The sync used `--ignore-existing`, omitted `--delete`, and retained all VPS
+  source files.
+- Post-sync dry-run showed 0 remaining candidates.
+- SHA256 verification matched all 218 local files against the NAS copies.
+- No nginx, PHP, config, symlink, Docker, DB, public URL, or Linode volume
+  removal change was performed.
+
+Next cost-removal work requires a separate serving cutover / volume dependency
+removal gate.
+
+NAS-S01 Archive Serving Cutover was authorized and prepared on 2026-07-04, but
+not installed by Codex because root sudo requires an interactive password/TTY.
+Prepared scripts are under `staging/nas-s01-20260704/`. Current state is
+`NAS-S01 manual install pending`; Linode volume removal remains not granted.
+
 ## Country Flag Migration
 
 First-stage migration away from the old `emoji-replace` architecture has been deployed to production on the active Pixmicat boards.

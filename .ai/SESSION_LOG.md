@@ -1,5 +1,196 @@
 # Session Log
 
+## 2026-07-04 NAS-S01 Archive Serving Cutover Preparation
+
+Authorization:
+
+```text
+START NAS-S01 Archive Serving Cutover
+```
+
+Read/audited:
+
+```text
+/etc/nginx/sites-available/majeur.zawarudo.org
+projects/zawarudo-board/staging/archive-origin-phase2c-20260629/
+/etc/nginx/snippets/cloudflare-only.conf
+/srv/majeur/virtuelles/archive/src
+/mnt/debian3/virtuelles/archive/src
+NAS HTTP origin at http://100.64.141.13:8080
+```
+
+Observed current serving config:
+
+```text
+location ^~ /virtuelles/archive/src/ {
+    try_files $uri @archive_nas;
+}
+
+location @archive_nas {
+    proxy_pass http://100.64.141.13:8080;
+    proxy_set_header Range $http_range;
+    proxy_set_header If-Range $http_if_range;
+    add_header X-Archive-Origin nas always;
+}
+```
+
+Pre-install checks:
+
+```text
+NAS image origin direct: 200 OK
+NAS MP4 Range direct: 206 Partial Content
+NAS missing direct: 404 Not Found
+/srv/majeur/virtuelles/archive/src: ordinary directory, 218 files
+/mnt/debian3/virtuelles/archive/src: ordinary directory, 58393 files
+```
+
+Prepared one-line nginx change:
+
+```diff
+-        try_files $uri @archive_nas;
++        try_files /__nas_s01_force_archive_nas_origin_20260704__ @archive_nas;
+```
+
+Prepared artifacts:
+
+```text
+staging/nas-s01-20260704/majeur.zawarudo.org.before
+staging/nas-s01-20260704/majeur.zawarudo.org.after
+staging/nas-s01-20260704/install-nas-s01-cutover.sh
+staging/nas-s01-20260704/rollback-nas-s01-cutover.sh
+staging/nas-s01-20260704/verify-nas-s01-cutover.sh
+.ai/NAS_S01_ARCHIVE_SERVING_CUTOVER_20260704.md
+```
+
+Manual install command:
+
+```bash
+sudo bash /home/linne056/codex-test/projects/zawarudo-board/staging/nas-s01-20260704/install-nas-s01-cutover.sh
+```
+
+Manual verification command:
+
+```bash
+bash /home/linne056/codex-test/projects/zawarudo-board/staging/nas-s01-20260704/verify-nas-s01-cutover.sh
+```
+
+Manual rollback command:
+
+```bash
+sudo bash /home/linne056/codex-test/projects/zawarudo-board/staging/nas-s01-20260704/rollback-nas-s01-cutover.sh
+```
+
+Root blocker:
+
+```text
+sudo -n /usr/sbin/nginx -t: sudo: a password is required
+sudo /usr/sbin/nginx -t: sudo requires a terminal/password
+```
+
+Status:
+
+```text
+NAS-S01 prepared but not installed by Codex.
+Current Active Patch: NAS-S01 manual install pending.
+Linode volume removal remains NOT GRANTED.
+```
+
+## 2026-07-04 NAS-M01 Archive Media Backfill To NAS
+
+Authorization:
+
+```text
+START NAS-M01 Archive Media Backfill To NAS
+```
+
+Read first:
+
+```text
+.ai/DECISIONS.md
+.ai/NEXT_ACTIONS.md
+.ai/PHASE3D_T01_SECRET_PATH_CONFIG_CONTRACT_20260703.md
+.ai/ARCHIVE_RSYNC_MIRROR_PLAN.md
+.ai/ARCHIVE_NAS_MIGRATION_ASSESSMENT.md
+.ai/NAS_INFRASTRUCTURE_ASSESSMENT.md
+.ai/phase3c1a-sync-20260702/dry-run-evidence.md
+```
+
+Audit summary:
+
+```text
+Active target: Bazukachan
+Production code/config change authorization: not granted
+/srv/majeur/virtuelles/archive/src: ordinary directory, not symlink
+/srv/majeur/virtuelles/archive/src file count: 218
+/srv/majeur/virtuelles/archive/src apparent du: 120M
+/mnt/debian3/virtuelles/archive/src apparent du: 40G
+NAS destination pre-sync file count: 58593
+NAS destination free space: 106G
+```
+
+Action performed:
+
+```text
+rsync from /srv/majeur/virtuelles/archive/src/ to
+linne056@100.64.141.13:/srv/ssd-public/zawarudo/virtuelles/archive/src/
+```
+
+Safety controls:
+
+```text
+--ignore-existing used
+--delete absent
+--omit-dir-times used
+source and destination trailing slashes verified
+dry-run before real sync
+post-sync dry-run after real sync
+SHA256 comparison for all 218 source files
+```
+
+Result:
+
+```text
+dry-run before sync: 218 new-file candidates, all <f+++++++++
+real rsync exit code: 0
+real rsync transferred: 218 files / 124,526,215 bytes
+post-sync dry-run: empty
+NAS destination file count: 58811
+source file count retained: 218
+SHA256 diff exit: 0 for 218 local vs 218 remote hashes
+```
+
+Not performed:
+
+```text
+VPS source deletion
+NAS deletion
+NAS overwrite
+Linode volume removal
+symlink change
+nginx change
+PHP/archive.php change
+production config write
+secret creation
+Docker/DB/public URL change
+3D-T02 implementation
+external dual-write activation
+```
+
+Artifact:
+
+```text
+.ai/NAS_M01_ARCHIVE_MEDIA_BACKFILL_20260704.md
+```
+
+Current state:
+
+```text
+NAS-M01 COMPLETE
+Current Active Patch: None
+Serving cutover / Linode volume dependency removal still requires a separate
+START gate.
+```
+
 ## 2026-06-20 Local GitHub Tooling Readiness Check
 
 Read the relevant handoff files under `projects/zawarudo-board/.ai/` and `projects/nginx-cross-board-moderation/` before updating the Git migration plan.
@@ -4511,4 +4702,1169 @@ local filesystem replacement
 NAS writes
 implementation of any kind
 Phase 3C-2 specification drafting (awaits decision gate D1-D3)
+```
+
+## 2026-07-03 Phase 3C-2 Specification Draft
+
+Session started from the closed Phase 3C-1B state:
+
+```text
+Phase 3C-1B: CLOSED / IMPLEMENTATION VERIFIED
+Tag: phase3c1b-complete
+Current Active Patch: None
+C2 implementation: not started
+```
+
+Governance inputs read:
+
+```text
+.ai/DECISIONS.md
+.ai/NEXT_ACTIONS.md
+.ai/RI_IMPLEMENTATION_HISTORY.md
+.ai/PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_ARCHITECTURE_REVIEW_20260703.md
+```
+
+Reviewer decisions D1-D3 were treated as the session authorization:
+
+```text
+D1 accepted R1-R5 from the C2 Architecture Review.
+D2 excluded transaction persistence, resume, queue worker, async retry
+   engine, C2 transaction engine, URL routing change, object storage cutover,
+   and public archive URL redesign from the first C2 round.
+D3 authorized drafting the Phase 3C-2 Storage Backend Externalization
+   Specification.
+```
+
+New artifact:
+
+```text
+.ai/PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_SPECIFICATION_DRAFT_20260703.md
+```
+
+Specification draft contents:
+
+```text
+- Backend Interface: copy, write, exists, describe, publicUrl; publicUrl
+  reserved with no first-round URL change.
+- Dual-write Policy: local leg primary/authoritative; external leg optional
+  for the first C2 round; local failure fails archiveThread(); optional
+  external failure is recorded and may still allow archiveThread() success
+  when all local requirements pass.
+- Manifest Policy: per-artifact per-leg recording of backend role, required
+  state, attempted/success state, path, size, sha256, verification, and
+  failure fields, with no secrets.
+- Transport Decision: B2 mount rejected for first round; B3 SSH/SFTP push
+  selected for the specification; timeout, retry, and remote sha256
+  verification requirements drafted.
+- Local Consumer Preservation: purgeArchive(), featureThread(),
+  deleteFeatured(), buildArchiveIndex(), nginx public read path, and the
+  local archive tree remain first-round source of truth.
+- Rollback: disable external leg; local behavior must remain unaffected.
+- Security: SSH credentials/secrets not in docs repo or git; manifests may
+  record paths and hashes but not keys or secrets.
+- Patch Series Proposal: C2-RI-01 through C2-RI-06, all small, reviewable,
+  rollbackable, and independently verifiable; proposal only.
+```
+
+Updated artifacts:
+
+```text
+.ai/DECISIONS.md
+.ai/PROJECT_MAP.md
+.ai/SESSION_LOG.md
+.ai/NEXT_ACTIONS.md
+```
+
+Not performed:
+
+```text
+production modification
+archive.php modification
+NAS modification or NAS write
+Local Filesystem replacement
+nginx / Docker / DB schema change
+public URL change
+C2 implementation
+transaction persistence / resume / queue / async retry implementation
+C3 or object storage work
+```
+
+Next required action: reviewer decision on the specification draft. C2
+implementation remains blocked until the specification is frozen and a
+separate patch START gate is granted.
+
+## 2026-07-03 Phase 3C-2 Specification Review: APPROVED / FROZEN
+
+Reviewer reviewed:
+
+```text
+.ai/PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_SPECIFICATION_DRAFT_20260703.md
+```
+
+Review verdict:
+
+```text
+APPROVED
+Status: FROZEN
+Specification ID: P3C2-STORAGE-BACKEND-SPEC-20260703-001
+Next Stage: C2 Reference Implementation Patch Series
+Implementation Authorization: NOT GRANTED
+```
+
+Findings:
+
+```text
+No blocking contract contradiction found.
+No scope violation found.
+D1-D3 are incorporated.
+Local archive tree remains primary and authoritative.
+External leg is optional in the first C2 round.
+SSH/SFTP push is the first specified transport shape.
+Public URLs, DB schema, nginx, Docker, NAS state, and object storage remain
+outside first-round C2 implementation scope.
+```
+
+Reviewer resolutions before freeze:
+
+```text
+Q-C2-1 Timeout defaults accepted:
+  connect 5s, per-file transfer 30s, remote sha256 15s,
+  overall per-artifact 45s.
+Q-C2-2 Zero immediate retries in first C2 round.
+Q-C2-3 C2-RI-04 starts as a disabled SSH/SFTP backend harness against a
+  non-production target; real dependency choice is reviewed inside that gate.
+Q-C2-4 Manifest schema vNext remains C2-RI-03, after local backend selection
+  wiring and before external backend harness work.
+```
+
+Frozen C2 Reference Implementation Patch Series proposal:
+
+```text
+C2-RI-01 Backend Interface + LocalFilesystemBackend
+C2-RI-02 Local Backend Selection Wiring
+C2-RI-03 Manifest Schema vNext For Legs
+C2-RI-04 SSH/SFTP Backend Harness, Disabled By Default
+C2-RI-05 Optional External Dual-Write, Disabled By Default
+C2-RI-06 Optional External Dual-Write Rehearsal
+```
+
+Updated artifacts:
+
+```text
+.ai/PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_SPECIFICATION_DRAFT_20260703.md
+.ai/DECISIONS.md
+.ai/PROJECT_MAP.md
+.ai/SESSION_LOG.md
+.ai/NEXT_ACTIONS.md
+```
+
+Not performed:
+
+```text
+production modification
+archive.php modification
+NAS modification or NAS write
+Local Filesystem replacement
+nginx / Docker / DB schema change
+public URL change
+C2 implementation
+transaction persistence / resume / queue / async retry implementation
+C3 or object storage work
+```
+
+Next required action: request a separate START gate for C2-RI-01. Until that
+gate is granted, Current Active Patch remains None.
+
+## 2026-07-03 C2-RI-01 Backend Interface + LocalFilesystemBackend
+
+Authorization:
+
+```text
+User formally authorized C2-RI-01 Backend Interface + LocalFilesystemBackend.
+Discipline: one patch only; complete, review, PASS, then return to
+Current Active Patch: None before any C2-RI-02 authorization.
+```
+
+Scope:
+
+```text
+Production file changed:
+  /srv/majeur/inc/archive.php
+
+Patch boundary:
+  Add ArchiveStorageBackend interface.
+  Add LocalFilesystemBackend implementing copy/write/exists/describe/publicUrl.
+  Keep ArchivePublisher public static methods and delegate to local backend.
+  Do not change archiveThread(), manifest schema, backend selection, external
+  leg, NAS, public URLs, DB, nginx, Docker, featureThread(), purgeArchive(),
+  deleteFeatured(), or buildArchiveIndex().
+```
+
+Rollback artifact:
+
+```text
+backups/archive.php.bak-phase3c2-ri01-20260703
+pre-edit sha256: fdc1eb5386d6ef594148d2185204c0836618030549f7bfaef43825b4e2d7ad55
+```
+
+Work artifact:
+
+```text
+staging/archive.php.phase3c2-ri01.work
+sha256: 724539692f7165b2c09099d72a5d374e051d1a64fcb73dda03b534344db65cdc
+```
+
+Implementation notes:
+
+```text
+The work file was patched first and verified before installing.
+sudo cp was attempted but unavailable because sudo required a password.
+Direct cp to /srv/majeur/inc/archive.php succeeded under existing file and
+directory permissions.
+Production owner/group/mode after install: nobody:nogroup 775.
+```
+
+Verification:
+
+```text
+php -l staging/archive.php.phase3c2-ri01.work:
+  No syntax errors detected
+staging boundary behavior test:
+  C2-RI-01 boundary behavior PASS
+php -l /srv/majeur/inc/archive.php:
+  No syntax errors detected
+production boundary behavior test:
+  C2-RI-01 production boundary behavior PASS
+class Archive section unchanged byte-for-byte from backup:
+  PASS
+production sha256:
+  724539692f7165b2c09099d72a5d374e051d1a64fcb73dda03b534344db65cdc
+```
+
+Review verdict:
+
+```text
+C2-RI-01: PASS
+Reviewer Confirmation: PASS approved by user/reviewer on 2026-07-03
+Declared Functional Change: Zero
+Specification: APPROVED / FROZEN
+Implementation Evidence: None
+Architecture Expansion: None
+Current Active Patch: None
+Next Patch: C2-RI-02 Local Backend Selection Wiring
+Next Patch Authorization: NOT GRANTED
+```
+
+Not performed:
+
+```text
+C2-RI-02
+backend selection wiring
+manifest schema vNext
+external backend
+dual-write
+NAS write
+public URL change
+DB/nginx/Docker change
+transaction persistence / resume / queue / async retry
+C3 or object storage work
+```
+
+Reviewer follow-up confirmation:
+
+```text
+User/reviewer explicitly approved: C2-RI-01 PASS.
+No additional implementation authorized.
+C2-RI-02 remains NOT GRANTED.
+```
+
+## 2026-07-03 C2-RI-02 Local Backend Selection Wiring
+
+Authorization:
+
+```text
+Reviewer Decision: C2-RI-02 START
+Patch: Local Backend Selection Wiring
+Status: AUTHORIZED
+Scope: backend selection wiring only; default LocalFilesystemBackend;
+zero functional change; no archiveThread() change; no external backend.
+```
+
+Scope:
+
+```text
+Production file changed:
+  /srv/majeur/inc/archive.php
+
+Patch boundary:
+  Add ArchivePublisher::BACKEND_LOCAL.
+  Add ArchivePublisher::selectedBackendName().
+  Add ArchivePublisher::createBackend($backend_name).
+  Keep default and only active backend as LocalFilesystemBackend.
+  Accept local and local-filesystem as local backend names.
+  Fall back to local for unauthorized values such as ssh-sftp.
+```
+
+Forbidden scope preserved:
+
+```text
+No SSH/SFTP backend.
+No NAS write.
+No dual-write.
+No manifest vNext.
+No timeout/retry/remote sha256.
+No nginx/Docker/DB/public URL change.
+No C2-RI-03 or later work.
+```
+
+Rollback artifact:
+
+```text
+backups/archive.php.bak-phase3c2-ri02-20260703
+pre-edit sha256: 724539692f7165b2c09099d72a5d374e051d1a64fcb73dda03b534344db65cdc
+```
+
+Work artifact:
+
+```text
+staging/archive.php.phase3c2-ri02.work
+sha256: cd6cf600edfb9bffee05f46509fa5ec2086525e5f26c15c23c0635867e107719
+```
+
+Verification:
+
+```text
+php -l staging/archive.php.phase3c2-ri02.work:
+  No syntax errors detected
+staging selection behavior tests:
+  default local selection PASS
+  explicit local selection PASS
+  invalid backend fallback PASS
+php -l /srv/majeur/inc/archive.php:
+  No syntax errors detected
+production selection behavior tests:
+  production default local selection PASS
+  production explicit local selection PASS
+  production invalid backend fallback PASS
+class Archive section unchanged byte-for-byte from backup:
+  PASS
+production sha256:
+  cd6cf600edfb9bffee05f46509fa5ec2086525e5f26c15c23c0635867e107719
+production owner/group/mode after install:
+  nobody:nogroup 775
+```
+
+Review verdict:
+
+```text
+C2-RI-02: PASS
+Declared Functional Change: Zero
+Specification: APPROVED / FROZEN
+Implementation Evidence: None
+Architecture Expansion: None
+Current Active Patch: None
+Next Patch: C2-RI-03 Manifest Schema vNext For Legs
+Next Patch Authorization: NOT GRANTED
+```
+
+Not performed:
+
+```text
+C2-RI-03
+manifest schema vNext
+SSH/SFTP backend
+NAS write
+dual-write
+timeout/retry/remote sha256
+nginx/Docker/DB/public URL change
+C3 or object storage work
+```
+
+## 2026-07-03 C2-RI-02 Reviewer Confirmation And C2-RI-03 Authorization
+
+Reviewer decision:
+
+```text
+C2-RI-02: PASS
+Verified:
+  Backend selection abstraction established.
+  Default backend remains LocalFilesystemBackend.
+  Invalid backend safely falls back to local.
+  archiveThread() unchanged.
+  No behavior change.
+  No Implementation Evidence.
+Current Active Patch: None
+Next Authorized Patch: C2-RI-03 Manifest Schema vNext For Legs
+```
+
+## 2026-07-03 C2-RI-03 Manifest Schema vNext For Legs
+
+Authorization:
+
+```text
+Reviewer authorized C2-RI-03 Manifest Schema vNext For Legs as the next
+patch after C2-RI-02 PASS.
+```
+
+Scope:
+
+```text
+Production file changed:
+  /srv/majeur/inc/archive.php
+
+Patch boundary:
+  Advance manifest schema version to p3c2-storage-backend-manifest-v1.
+  Set attempt phase to Phase 3C-2.
+  Add artifacts[].legs[0] local primary leg records in addArtifact().
+  Preserve existing top-level artifact fields for cleanup/evidence.
+```
+
+Leg fields verified:
+
+```text
+artifact_type
+logical_target_path
+leg_name = local
+backend_type = local-filesystem
+backend_role = primary
+required
+attempted = true
+success = true
+path_or_remote_path
+public_url
+size_bytes
+sha256
+verification_method
+verification_success = true
+failure_stage = null
+failure_reason = null
+duration_ms = null
+verified_utc
+```
+
+Rollback artifact:
+
+```text
+backups/archive.php.bak-phase3c2-ri03-20260703
+pre-edit sha256: cd6cf600edfb9bffee05f46509fa5ec2086525e5f26c15c23c0635867e107719
+```
+
+Work artifact:
+
+```text
+staging/archive.php.phase3c2-ri03.work
+sha256: 85cdcf9cab7397ed314a2cd3d3f2e2e8ea3ae70c41de70b6d6e5bbaef7369f13
+```
+
+Verification:
+
+```text
+php -l staging/archive.php.phase3c2-ri03.work:
+  No syntax errors detected
+staging manifest lifecycle test:
+  C2-RI-03 manifest vNext local leg PASS
+php -l /srv/majeur/inc/archive.php:
+  No syntax errors detected
+production manifest lifecycle test:
+  production C2-RI-03 manifest vNext local leg PASS
+class Archive section unchanged byte-for-byte from backup:
+  PASS
+production sha256:
+  85cdcf9cab7397ed314a2cd3d3f2e2e8ea3ae70c41de70b6d6e5bbaef7369f13
+production owner/group/mode after install:
+  nobody:nogroup 775
+```
+
+Review package status:
+
+```text
+C2-RI-03: IMPLEMENTED - VERIFICATION PASS - AWAITING REVIEWER CONFIRMATION
+Declared Functional Change: Manifest shape only
+Specification: APPROVED / FROZEN
+Implementation Evidence: None
+Architecture Expansion: None
+Current Active Patch: None
+Next Patch: C2-RI-04 SSH/SFTP Backend Harness, Disabled By Default
+Next Patch Authorization: NOT GRANTED
+```
+
+Not performed:
+
+```text
+C2-RI-04
+SSH/SFTP backend
+NAS write
+dual-write
+timeout/retry/remote sha256
+nginx/Docker/DB/public URL change
+C3 or object storage work
+```
+
+## 2026-07-03 C2-RI-03 Reviewer Confirmation And C2-RI-04 Authorization
+
+Reviewer decision:
+
+```text
+C2-RI-03: PASS
+Verified:
+  Manifest schema successfully evolved to leg model.
+  Local primary leg established.
+  Legacy compatibility preserved.
+  archiveThread() unchanged.
+  No behavior change.
+  No Implementation Evidence.
+Current Active Patch: None
+Next Authorized Patch: C2-RI-04 SSH/SFTP Backend Harness, Disabled By Default
+```
+
+## 2026-07-03 C2-RI-04 SSH/SFTP Backend Harness, Disabled By Default
+
+Authorization:
+
+```text
+Reviewer authorized C2-RI-04 SSH/SFTP Backend Harness, Disabled By Default
+as the next patch after C2-RI-03 PASS.
+```
+
+Scope:
+
+```text
+Production file changed:
+  /srv/majeur/inc/archive.php
+
+Patch boundary:
+  Add SshSftpBackendHarness implementing ArchiveStorageBackend.
+  Keep harness disabled by default and fail-closed.
+  Do not add ssh-sftp to ArchivePublisher::createBackend().
+  Keep storage_backend=ssh-sftp falling back to local.
+  Do not execute SSH/SFTP commands.
+  Do not write NAS paths.
+  Do not add dual-write.
+```
+
+Rollback artifact:
+
+```text
+backups/archive.php.bak-phase3c2-ri04-20260703
+pre-edit sha256: 85cdcf9cab7397ed314a2cd3d3f2e2e8ea3ae70c41de70b6d6e5bbaef7369f13
+```
+
+Work artifact:
+
+```text
+staging/archive.php.phase3c2-ri04.work
+sha256: 30214c591e5362eb7223c03c1c1e4843f148b886927c288bf730884be20b86e6
+```
+
+Verification:
+
+```text
+php -l staging/archive.php.phase3c2-ri04.work:
+  No syntax errors detected
+staging tests:
+  selection remains local PASS
+  disabled harness fail-closed PASS
+  timeout and remote sha256 helper PASS
+  secret redaction PASS
+  class Archive section unchanged in work file
+php -l /srv/majeur/inc/archive.php:
+  No syntax errors detected
+production tests:
+  production selection remains local PASS
+  production disabled harness fail-closed PASS
+  production timeout and remote sha256 helper PASS
+  production secret redaction PASS
+  class Archive section unchanged
+production sha256:
+  30214c591e5362eb7223c03c1c1e4843f148b886927c288bf730884be20b86e6
+production owner/group/mode after install:
+  nobody:nogroup 775
+```
+
+Review package status:
+
+```text
+C2-RI-04: IMPLEMENTED - VERIFICATION PASS - AWAITING REVIEWER CONFIRMATION
+Declared Functional Change: Zero in production/default path
+Specification: APPROVED / FROZEN
+Implementation Evidence: None
+Architecture Expansion: None
+Current Active Patch: None
+Next Patch: C2-RI-05 Optional External Dual-Write, Disabled By Default
+Next Patch Authorization: NOT GRANTED
+```
+
+Not performed:
+
+```text
+C2-RI-05
+dual-write policy path
+external leg enablement
+NAS write
+nginx/Docker/DB/public URL change
+C3 or object storage work
+```
+
+## 2026-07-03 C2-RI-04 Reviewer Confirmation And C2-RI-05 Authorization
+
+Reviewer decision:
+
+```text
+C2-RI-04: PASS
+Verified:
+  SSH/SFTP backend abstraction established.
+  Harness implemented.
+  Fail-closed by default.
+  No backend activation.
+  No NAS writes.
+  No dual-write.
+  archiveThread() unchanged.
+  No Implementation Evidence.
+Current Active Patch: None
+Next Authorized Patch: C2-RI-05 Optional External Dual-Write, Disabled By Default
+```
+
+Reviewer warning recorded for C2-RI-05 gate:
+
+```text
+C2-RI-05 is the first C2 patch that can change production behavior when
+explicitly configured. Reviewer gate changes from Zero Functional Change to:
+Declared Functional Change == Frozen C2 Specification.
+Required verification:
+  Local PASS -> External FAIL -> Archive SUCCESS -> Manifest records external failure.
+  Local PASS -> External PASS -> Manifest records both legs PASS.
+```
+
+## 2026-07-03 C2-RI-05 Optional External Dual-Write, Disabled By Default
+
+Authorization:
+
+```text
+Reviewer authorized C2-RI-05 Optional External Dual-Write, Disabled By Default
+as the next patch after C2-RI-04 PASS.
+```
+
+Scope:
+
+```text
+Production file changed:
+  /srv/majeur/inc/archive.php
+
+Patch boundary:
+  Add external_dual_write_enabled policy, disabled by default.
+  Attempt manifest records external_dual_write policy.
+  After local publish success, optionally attempt external replica publish.
+  External leg is non-authoritative and required=false.
+  External failure does not make ArchivePublisher::copy/write return false
+  after local success.
+  addArtifact() appends external leg result only when it matches the current
+  final path.
+  Manifest/evidence writes under .stage/.evidence are not externalized.
+```
+
+Rollback artifact:
+
+```text
+backups/archive.php.bak-phase3c2-ri05-20260703
+pre-edit sha256: 30214c591e5362eb7223c03c1c1e4843f148b886927c288bf730884be20b86e6
+```
+
+Work artifact:
+
+```text
+staging/archive.php.phase3c2-ri05.work
+sha256: 5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314
+```
+
+Verification:
+
+```text
+php -l staging/archive.php.phase3c2-ri05.work:
+  No syntax errors detected
+staging tests:
+  disabled policy local-only manifest PASS
+  local PASS external FAIL archive SUCCESS manifest failure PASS
+  local PASS external PASS manifest both legs PASS
+  class Archive section unchanged in work file
+php -l /srv/majeur/inc/archive.php:
+  No syntax errors detected
+production tests:
+  production disabled policy local-only manifest PASS
+  production local PASS external FAIL archive SUCCESS manifest failure PASS
+  production local PASS external PASS manifest both legs PASS
+  class Archive section unchanged
+production sha256:
+  5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314
+production owner/group/mode after install:
+  nobody:nogroup 775
+```
+
+Review package status:
+
+```text
+C2-RI-05: IMPLEMENTED - VERIFICATION PASS - AWAITING REVIEWER CONFIRMATION
+Declared Functional Change: Optional external dual-write when explicitly configured
+Specification: APPROVED / FROZEN
+Implementation Evidence: None
+Architecture Expansion: None
+Current Active Patch: None
+Next Patch: C2-RI-06 Optional External Dual-Write Rehearsal
+Next Patch Authorization: NOT GRANTED
+```
+
+Not performed:
+
+```text
+C2-RI-06
+NAS write
+nginx/Docker/DB/public URL change
+C3 or object storage work
+```
+
+## 2026-07-03 C2-RI-05 Reviewer Confirmation And C2-RI-06 Authorization
+
+Reviewer decision:
+
+```text
+C2-RI-05: PASS
+Verified:
+  Declared Functional Change matches the Frozen Specification.
+  Local remains the primary leg.
+  Optional external leg behaves according to policy.
+  Manifest correctly records both success and failure per leg.
+  archiveThread() unchanged.
+  No unauthorized infrastructure change.
+  No Implementation Evidence.
+Current Active Patch: None
+Next Authorized Patch: C2-RI-06 Optional External Dual-Write Rehearsal
+```
+
+Reviewer positioning recorded for C2-RI-06:
+
+```text
+C2-RI-06 must not add any functionality.
+C2-RI-06 is rehearsal only.
+Pipeline to verify:
+  Local PASS
+  External PASS
+  Manifest
+  Evidence
+  Rollback
+  Verification
+```
+
+## 2026-07-03 C2-RI-06 Optional External Dual-Write Rehearsal
+
+Authorization:
+
+```text
+Reviewer authorized C2-RI-06 Optional External Dual-Write Rehearsal as the
+next patch after C2-RI-05 PASS.
+```
+
+Scope:
+
+```text
+Rehearsal only.
+No production code change.
+No new architecture.
+No NAS write.
+Use existing C2-RI-05 optional external dual-write implementation.
+Use non-production local and external roots under /tmp.
+```
+
+Artifacts:
+
+```text
+Rehearsal script:
+  staging/phase3c2-ri06-rehearsal.php
+Summary evidence:
+  staging/phase3c2-ri06-rehearsal/evidence.json
+Non-production local root:
+  /tmp/phase3c2-ri06-rehearsal/local/
+Non-production external root:
+  /tmp/phase3c2-ri06-rehearsal/external/
+```
+
+Verification:
+
+```text
+php -l staging/phase3c2-ri06-rehearsal.php:
+  No syntax errors detected
+Rehearsal execution:
+  PASS
+Production archive.php hash before/after rehearsal:
+  5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314
+Success manifest:
+  status=completed
+  legs=2
+  external_success=true
+Failure evidence:
+  reason=ri06_rehearsal_forced_failure
+  cleanup_attempted=true
+Rollback manifest:
+  external_dual_write.enabled=false
+  legs=1
+```
+
+Review package status:
+
+```text
+C2-RI-06: PASS
+Declared Functional Change: None; rehearsal only
+Specification: APPROVED / FROZEN
+Implementation Evidence: None
+Architecture Expansion: None
+Current Active Patch: None
+Next Patch: None authorized
+```
+
+Not performed:
+
+```text
+production archive.php modification
+NAS write
+SSH/SFTP production activation
+nginx/Docker/DB/public URL change
+transaction persistence / resume / queue / async retry
+C3 or object storage work
+```
+
+## 2026-07-03 Phase 3C-2 Reference Implementation Closure
+
+Reviewer final decision:
+
+```text
+Phase 3C-2 Reference Implementation: COMPLETE
+Decision: PASS
+Status: CLOSED
+Implementation Status: IMPLEMENTATION VERIFIED
+Current Active Patch: None
+```
+
+Reviewer verified:
+
+```text
+C2-RI-01 Backend Interface: PASS
+C2-RI-02 Backend Selection: PASS
+C2-RI-03 Manifest vNext: PASS
+C2-RI-04 SSH/SFTP Harness: PASS
+C2-RI-05 Optional Dual-write: PASS
+C2-RI-06 Rehearsal: PASS
+```
+
+Closure findings:
+
+```text
+Reference Implementation completed without requiring Specification
+modification.
+No Implementation Evidence requiring Architecture Review was discovered.
+C2-RI-06 verified the Local -> External -> Manifest -> Evidence -> Rollback
+pipeline without adding functionality.
+Rollback verification returned external_dual_write_enabled=false to local-only
+manifest behavior.
+/srv/majeur/inc/archive.php hash unchanged:
+  5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314
+```
+
+Next phase note:
+
+```text
+Remaining work is Deployment Engineering, not Reference Implementation.
+Proposed next phase:
+  Phase 3D Production Rollout
+Expected scope:
+  Cutover Planning
+  Pilot Deployment
+  Feature Flag Activation
+  Observation Window
+  Rollback Plan
+  Production Evidence
+```
+
+Not performed:
+
+```text
+production activation
+NAS write
+nginx/Docker/DB/public URL change
+C3 or object storage work
+```
+
+## 2026-07-03 Phase 3D Production Rollout Planning
+
+Authorization:
+
+```text
+User approved executing the next stage according to current governance:
+Phase 3D Production Rollout Planning.
+```
+
+Boundary:
+
+```text
+Planning only.
+Phase 3D is Deployment Engineering, not Reference Implementation.
+No production external backend activation.
+No NAS write.
+No SSH/SFTP production write.
+No archive.php implementation change.
+No nginx/Docker/DB/public URL change.
+No C3/object storage work.
+No rollout execution.
+```
+
+New artifact:
+
+```text
+.ai/PHASE3D_PRODUCTION_ROLLOUT_PLAN_20260703.md
+```
+
+Plan contents:
+
+```text
+3D-G0 Rollout Plan Review
+3D-G1 Readiness Audit
+3D-G2 Production Transport Patch Plan
+3D-G3 Non-Production Production-Like Pilot
+3D-G4 Limited Production Pilot
+3D-G5 Observation Window
+3D-G6 Rollout Expansion Decision
+```
+
+Readiness finding:
+
+```text
+C2-RI-04 implemented a disabled SSH/SFTP harness only.
+The current production code cannot produce a true external PASS through a
+production transport without a separately reviewed deployment patch/gate.
+If external_dual_write_enabled is enabled with only the current harness, local
+publish may still succeed but the manifest will record external failure.
+```
+
+Updated artifacts:
+
+```text
+.ai/DECISIONS.md
+.ai/NEXT_ACTIONS.md
+.ai/PROJECT_MAP.md
+.ai/SESSION_LOG.md
+```
+
+Next required action:
+
+```text
+Reviewer decision on PHASE3D_PRODUCTION_ROLLOUT_PLAN_20260703.md:
+  APPROVED / ADJUST / REJECT
+
+If APPROVED, 3D-G1 Readiness Audit still requires a separate START gate.
+```
+
+## 2026-07-03 Phase 3D-G1 Readiness Audit
+
+Authorization:
+
+```text
+Reviewer approved and authorized 3D-G1 Readiness Audit.
+```
+
+Boundary:
+
+```text
+Read-only audit only.
+No config write.
+No archive.php change.
+No NAS write.
+No SSH/SFTP production write.
+No external backend activation.
+No nginx/Docker/DB/public URL change.
+No rollout execution.
+```
+
+New artifact:
+
+```text
+.ai/PHASE3D_G1_READINESS_AUDIT_20260703.md
+```
+
+Verification:
+
+```text
+/srv/majeur/inc/archive.php sha256:
+  5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314
+php -l /srv/majeur/inc/archive.php:
+  No syntax errors detected
+Externalization config keys:
+  archive.storage_backend absent
+  archive.external_dual_write_enabled absent
+  archive.external_backend absent
+Archive directories:
+  observed board archive directories contain res/src/thumb
+  observed board archive directories currently lack .stage/.evidence
+```
+
+Readiness finding:
+
+```text
+3D-G1 Readiness Audit: COMPLETE
+Production external activation: NOT READY
+Reason:
+  production-capable SSH/SFTP transport is not implemented/activated
+  external backend config is absent
+  secret storage path and operator ownership are not approved
+  no production pilot target has been selected
+  first-pilot .stage/.evidence creation must be observed
+```
+
+Next required action:
+
+```text
+Reviewer decision on PHASE3D_G1_READINESS_AUDIT_20260703.md:
+  PASS / ADJUST / REJECT
+
+If PASS, 3D-G2 Production Transport Patch Plan still requires separate START
+authorization.
+```
+
+## 2026-07-03 Phase 3D-G1 PASS And 3D-G2 Production Transport Patch Plan
+
+Reviewer decision:
+
+```text
+Phase 3D-G1: PASS
+Readiness Audit: COMPLETE
+Production External Activation: NOT READY
+Blockers: Confirmed
+Current Active Patch: None
+Next Authorized Work: 3D-G2 Production Transport Patch Plan
+No rollout authorization granted.
+```
+
+New artifact:
+
+```text
+.ai/PHASE3D_G2_PRODUCTION_TRANSPORT_PATCH_PLAN_20260703.md
+```
+
+3D-G2 decision options:
+
+```text
+Option A: planning-only, no production external activation.
+Option B: implement production-capable SSH/SFTP backend as a separately
+          authorized deployment-engineering patch.
+Option C: reject SSH/SFTP for rollout and return to architecture review.
+```
+
+Recommendation:
+
+```text
+Option B, as a separately authorized patch series only.
+```
+
+Proposed patch series:
+
+```text
+3D-T01 Secret Path And Config Contract
+3D-T02 Production SSH/SFTP Backend Implementation
+3D-T03 Backend Selection For External Leg
+3D-T04 Non-Production Production-Like Transport Pilot
+3D-T05 Limited Production Pilot Preparation
+```
+
+Not performed:
+
+```text
+production rollout
+production external backend activation
+NAS write
+SSH/SFTP production write
+archive.php implementation change
+nginx/Docker/DB/public URL change
+C3/object storage work
+```
+
+## 2026-07-03 Phase 3D-G2 Reviewer Verdict
+
+Reviewer verdict:
+
+```text
+Phase 3D-G2 Production Transport Patch Plan: PASS
+Status: APPROVED
+Current Active Patch: None
+Production Rollout: NOT GRANTED
+Implementation: NOT GRANTED
+```
+
+Implication:
+
+```text
+3D-G2 is approved as a planning artifact.
+No 3D-T01 implementation is authorized.
+No rollout authorization is granted.
+Next possible work: 3D-T01 Secret Path And Config Contract.
+3D-T01 requires separate START authorization before any file/config/code
+change.
+```
+
+## 2026-07-03 Phase 3D-T01 Secret Path And Config Contract
+
+Authorization:
+
+```text
+3D-T01 Secret Path And Config Contract authorized.
+Production Rollout: NOT GRANTED
+External Activation: NOT GRANTED
+```
+
+Implemented artifacts:
+
+```text
+.ai/PHASE3D_T01_SECRET_PATH_CONFIG_CONTRACT_20260703.md
+staging/phase3d-t01/validate_archive_external_config.php
+```
+
+Contract summary:
+
+```text
+secret file: /etc/majeur/archive-external-backend.php
+secret file ownership/mode: root:nogroup 0640
+secret parent ownership/mode: root:nogroup 0750
+feature flag: archive.external_dual_write_enabled
+default/rollback: local-only, external_dual_write_enabled=false
+inline secret values in application config: forbidden
+```
+
+Verification:
+
+```text
+php -l staging/phase3d-t01/validate_archive_external_config.php: PASS
+validator self-tests: PASS
+rollback sample: PASS, local-only
+/srv/majeur/inc/archive.php sha256 unchanged:
+  5e57c59ad2c658f44a1e540ac9b7aa303b68ba76438d4cc84da4c962a3abe314
+php -l /srv/majeur/inc/archive.php: PASS
+```
+
+Not performed:
+
+```text
+production config write
+secret creation
+archive.php transport behavior change
+SSH/SFTP enablement
+NAS write
+external backend activation
+dual-write activation
+production rollout
+nginx/Docker/DB/public URL change
+Architecture Review or Specification reopening
+```
+
+Result:
+
+```text
+3D-T01 implementation complete.
+Implementation Evidence requiring Architecture Review: None.
+Current Active Patch: None.
+STOP: Await Reviewer Gate before authorizing 3D-T02.
 ```

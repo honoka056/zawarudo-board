@@ -1,5 +1,54 @@
 # Next Actions
 
+## NAS-S01 Manual Install Pending
+
+NAS-S01 Archive Serving Cutover is prepared but not installed because Codex
+does not have usable root sudo in this session.
+
+Manual install:
+
+```bash
+sudo bash /home/linne056/codex-test/projects/zawarudo-board/staging/nas-s01-20260704/install-nas-s01-cutover.sh
+```
+
+Manual verification:
+
+```bash
+bash /home/linne056/codex-test/projects/zawarudo-board/staging/nas-s01-20260704/verify-nas-s01-cutover.sh
+```
+
+Manual rollback:
+
+```bash
+sudo bash /home/linne056/codex-test/projects/zawarudo-board/staging/nas-s01-20260704/rollback-nas-s01-cutover.sh
+```
+
+If verification PASS is confirmed, record NAS-S01 as installed/PASS before
+authorizing any `NAS-C01 Linode Volume Dependency Removal START`.
+
+## NAS-M01 Completed - Cost Removal Follow-Up
+
+NAS-M01 Archive Media Backfill To NAS completed on 2026-07-04. The current
+local `/srv/majeur/virtuelles/archive/src/` directory was backfilled to the NAS
+destination with 218 files / 124,526,215 bytes transferred. Source files were
+retained and SHA256 verification matched all 218 files.
+
+Next gates needed before Linode volume cost can be removed:
+
+1. Authorize `NAS-S01 Archive Serving Cutover START`.
+2. Choose serving model:
+   - VPS nginx proxy/cache to NAS origin, preserving `/virtuelles/archive/src/...`;
+   - direct NAS/tunnel/CDN serving only if explicitly accepted;
+   - R2/cloud object storage if cost/reliability tradeoff is preferred.
+3. Test direct image files, MP4/WebM files, Range requests, missing files,
+   cache miss, cache hit, NAS offline behavior, timeout behavior, and rollback.
+4. Fix or compensate for archived `player.php?v=/virtuelles/src/...` video
+   links before removing any Linode media source needed by old archive pages.
+5. Only after serving cutover passes, authorize a separate
+   `NAS-C01 Linode Volume Dependency Removal START`.
+6. Do not delete `/mnt/debian3/virtuelles/archive/src`, remove the Linode
+   volume, change symlinks, or change nginx before the relevant later gate.
+
 ## Before Any Project Work
 
 1. Read every file in `.ai/`.
@@ -213,14 +262,43 @@ commit 25562b5, annotated tag `phase3c1b-complete`. The production tar contains
 instance-config secrets: mode 600, git-ignored, hash pinned in the manifest.
 Do not push the repo to any remote before a secret audit (GIT_MIGRATION_PLAN).
 
-1. Phase 3C-2 Storage Backend Externalization: START approved 2026-07-03,
-   architecture stage. Architecture Review produced:
+1. Phase 3C-2 Storage Backend Externalization Reference Implementation is
+   CLOSED with status IMPLEMENTATION VERIFIED. Specification review verdict
+   APPROVED; status FROZEN. C2-RI-01 Backend Interface +
+   LocalFilesystemBackend is PASS. C2-RI-02 Local Backend Selection Wiring is
+   reviewer-confirmed PASS. C2-RI-03 Manifest Schema vNext For Legs is
+   reviewer-confirmed PASS. C2-RI-04 SSH/SFTP Backend Harness, Disabled By
+   Default is reviewer-confirmed PASS. C2-RI-05 Optional External Dual-Write,
+   Disabled By Default is reviewer-confirmed PASS. C2-RI-06 Optional External
+   Dual-Write Rehearsal is reviewer-confirmed PASS. Current Active Patch is
+   None.
+   Architecture Review:
    `PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_ARCHITECTURE_REVIEW_20260703.md`.
-   Awaiting reviewer decisions D1-D3 (accept/adjust recommendations R1-R5,
-   confirm scope excludes transaction persistence/queue, authorize spec
-   drafting). Next artifact after that: Phase 3C-2 Frozen Specification.
-   No implementation, production change, or NAS write before the new
-   specification is frozen.
+   Frozen Specification:
+   `PHASE3C2_STORAGE_BACKEND_EXTERNALIZATION_SPECIFICATION_DRAFT_20260703.md`.
+   C2-RI rollback artifacts:
+   `backups/archive.php.bak-phase3c2-ri01-20260703` and
+   `backups/archive.php.bak-phase3c2-ri02-20260703`,
+   `backups/archive.php.bak-phase3c2-ri03-20260703`,
+   `backups/archive.php.bak-phase3c2-ri04-20260703`, and
+   `backups/archive.php.bak-phase3c2-ri05-20260703`. C2-RI-06 rehearsal
+   evidence:
+   `staging/phase3c2-ri06-rehearsal/evidence.json`.
+   Phase 3D Production Rollout Planning has started. Draft artifact:
+   `PHASE3D_PRODUCTION_ROLLOUT_PLAN_20260703.md`. 3D-G1 Readiness Audit is
+   reviewer-confirmed PASS; audit artifact:
+   `PHASE3D_G1_READINESS_AUDIT_20260703.md`. 3D-G2 Production Transport Patch
+   Plan is reviewer-confirmed PASS / APPROVED; plan artifact:
+   `PHASE3D_G2_PRODUCTION_TRANSPORT_PATCH_PLAN_20260703.md`. 3D-T01 Secret
+   Path And Config Contract is implemented and awaiting reviewer gate;
+   artifact:
+   `PHASE3D_T01_SECRET_PATH_CONFIG_CONTRACT_20260703.md`; validator:
+   `staging/phase3d-t01/validate_archive_external_config.php`. Current Active
+   Patch is None. Production rollout is NOT GRANTED. 3D-T02 is NOT GRANTED.
+   No production external backend activation, NAS write, SSH/SFTP production
+   write, archive.php transport behavior change, nginx/Docker/DB change,
+   public URL change, C3/object storage work, or rollout execution before a
+   later explicit gate.
 2. Future-work findings F1-F7 from the Final Verification Review (staged
    publish, DB row verification, index verification, auto-feature isolation,
    production E2E validation, .stage/.evidence retention + nginx dotfile
