@@ -1,4 +1,55 @@
+---
+Charter: v1.1
+Slot: SESSION_LOG (Charter §6)
+---
+
 # Session Log
+
+## §6 Snapshot (2026-07-06)
+
+Governance sessions since Charter adoption. Append-only. Pre-Charter
+session history preserved below unchanged.
+
+### 2026-07-06 · Claude (Opus 4.7) · GOV-INIT-01 + GOV-GIT-06 gate + GOV-GIT-07A
+
+- Session initialized against a detached HEAD in the primary worktree
+  (`d842f94`), pre-dating the VPS to GitHub integration merge on
+  `origin/main` (`5b51b66`).
+- Discovered that `.ai/ENGINEERING_GOVERNANCE_CHARTER.md` and
+  `.ai/GOV_GIT_06_POST_MIGRATION_VALIDATION_AND_BASELINE.md` had been
+  drafted locally on 2026-07-05 but were never committed. Preserved both
+  files to `/tmp/zawarudo-preserve-20260706/` (sha256 verified).
+- Also discovered that the five Charter §6 slot files (`CURRENT_STATUS`,
+  `PROJECT_MAP`, `DECISIONS`, `NEXT_ACTIONS`, `SESSION_LOG`) already
+  existed on `origin/main` as legacy project-side documents (they came
+  in via the VPS-side merge).
+- Reviewer proposed Option D (two-tier initialization). Approved with
+  two amendments: replace time-based staleness with a commit fingerprint
+  (`LastVerifiedCommit`); relax the Fast Path branch condition from
+  "HEAD on `main`" to "HEAD on any branch with a synced tracked
+  upstream". Non-FF merge caveat documented in GOV-INIT-01 §6.
+- Operator ran `sudo chown -R linne056:linne056 staging/thread-ordering-rework-phase2-20260622`
+  to unblock removal of the root-owned duplicate subtree.
+- Removed the duplicate subtree
+  (`staging/thread-ordering-rework-phase2-20260622/apply-backup-20260622-022717/`
+  — content sha256-verified byte-for-byte identical to `origin/main`).
+- Created branch `feature/gov-init-01-and-07a` from `origin/main`
+  (`5b51b66`).
+- Restored the two preserved files.
+- Commit 1 (`9355813`): Charter v1.1 (rewritten §6 with Fast Path and
+  Full Bootstrap), `GOV_GIT_06_POST_MIGRATION_VALIDATION_AND_BASELINE.md`
+  with REVIEWER GATE PASSED status, `GOV_INIT_01_TWO_TIER_INITIALIZATION_20260706.md`.
+- Reviewer paused mid-session to run a Reviewer Gate mid-work; state
+  reported honestly; reviewer chose R2 (finish Commit 2 first, then
+  gate both together).
+- Commit 2: GOV-GIT-07A baseline wrap — YAML front-matter and §6
+  Snapshot sections on all five baseline files; `LastVerifiedCommit` set
+  to Commit 1 SHA on `.ai/CURRENT_STATUS.md`; new
+  `.ai/GOVERNANCE_INDEX.md`; new
+  `.ai/GOV_GIT_07A_BASELINE_INDEX_20260706.md`.
+- Session paused before push/merge for reviewer decision.
+
+## Legacy Session Log (pre-Charter)
 
 ## 2026-06-20 Local GitHub Tooling Readiness Check
 

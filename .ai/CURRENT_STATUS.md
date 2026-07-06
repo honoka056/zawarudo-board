@@ -1,4 +1,33 @@
+---
+Charter: v1.1
+Slot: CURRENT_STATUS (Charter §6)
+Phase: governance bootstrap (post GOV-GIT-06 gate, post GOV-INIT-01)
+Gate: GOV-GIT-07A pending reviewer merge; then GOV-GIT-07B
+LastVerifiedCommit: 9355813e6909bb46eefff8d7cfb4d07c84b5e69f
+LastVerifiedBy: reviewer session 2026-07-06
+LastVerifiedAt: 2026-07-06
+---
+
 # Current Status
+
+## §6 Snapshot (2026-07-06)
+
+- **Phase**: Governance bootstrap. Charter v1.1 in force after GOV-INIT-01.
+- **Gate**: GOV-GIT-07A pending reviewer merge; then GOV-GIT-07B (NAS +
+  VPS pull verification).
+- **Repository baseline before this patch**: `origin/main` = `5b51b66`.
+- **Preservation refs**: `origin/vps/master` (`312541d`),
+  `origin/vps/wip` (`5afc29b`); integration record
+  `origin/integrate-vps` (`5b51b66`).
+- **Fast Path status for the next session on this workstation**: eligible
+  after merge and clean pull (see Charter §6.1).
+- **Next recommended action**: after merge, open GOV-GIT-07B for NAS + VPS
+  sync verification.
+
+Governance reads that answer "where are we right now" should treat the
+§6 Snapshot as authoritative and the material below as preserved legacy
+context. Any change to `LastVerifiedCommit` above must be paired with a
+reviewer gate decision recorded in `DECISIONS.md`.
 
 ## Overall Status
 

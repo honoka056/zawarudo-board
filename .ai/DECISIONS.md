@@ -1,4 +1,39 @@
+---
+Charter: v1.1
+Slot: DECISIONS (Charter §6)
+---
+
 # Decisions
+
+## §6 Snapshot (2026-07-06)
+
+Governance decisions since Charter adoption. Append-only. Pre-Charter
+engineering decisions are preserved below unchanged.
+
+### 2026-07-06 · GOV-GIT-06 · Reviewer Gate PASSED
+
+Post-migration baseline validated and accepted. `origin/main` = `5b51b66`
+before this patch series. See
+`GOV_GIT_06_POST_MIGRATION_VALIDATION_AND_BASELINE.md`.
+
+### 2026-07-06 · GOV-INIT-01 · Charter v1.1 — two-tier initialization
+
+Amend Charter §6 to introduce Fast Path and Full Bootstrap. Reduces
+routine per-session governance startup from tens of minutes to under one
+minute when the working state is verifiably in sync. `LastVerifiedCommit`
+fingerprint mechanism introduced; `HEAD^` tolerance accepted; non-FF
+merge caveat documented. See
+`GOV_INIT_01_TWO_TIER_INITIALIZATION_20260706.md`.
+
+### 2026-07-06 · GOV-GIT-07A · Baseline preserve + wrap
+
+Add YAML front-matter with `LastVerifiedCommit` to
+`.ai/CURRENT_STATUS.md`; add lighter front-matter and a short §6 Snapshot
+section to the other four Charter §6 slot files; introduce
+`.ai/GOVERNANCE_INDEX.md`. Historical content preserved verbatim beneath
+each snapshot. See `GOV_GIT_07A_BASELINE_INDEX_20260706.md`.
+
+## Legacy (pre-Charter) Decisions
 
 ## 2026-07-03
 

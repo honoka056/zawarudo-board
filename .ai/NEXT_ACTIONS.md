@@ -1,4 +1,54 @@
+---
+Charter: v1.1
+Slot: NEXT_ACTIONS (Charter §6)
+---
+
 # Next Actions
+
+## §6 Snapshot (2026-07-06)
+
+Current governance work queue. Reviewer-gated unless otherwise noted.
+Legacy engineering next-actions preserved below.
+
+### Immediate
+
+- **GOV-GIT-07B — NAS + VPS pull-verification.** Confirm both operational
+  hosts can `git pull` `origin/main` cleanly after this patch merges.
+  Blocker: nothing (patch just needs to merge first).
+- **Fast Path shake-down.** After merge, prove that a fresh session on
+  this workstation can complete Fast Path initialization in under one
+  minute per Charter §6.1.
+
+### Near-term
+
+- **GOV-GIT-07 (secret scanner + CI).** Add a secret scanner and
+  lightweight syntax/link checks. From GOV-GIT-01 §12.
+- **Governance release tag policy.** Establish first tagged baseline per
+  Charter §7 (suggested `v2026.07.06` after this patch merges).
+- **Branch lifecycle documentation.** Expand Charter §5 into an
+  operational guide once we have real feature/incident/archive branch
+  experience.
+
+### Deferred (require separate reviewer gate)
+
+- Legacy branch cleanup review (Charter §5, GOV-GIT-06 §5 rule 8) —
+  `vps-wip`, `master`, `integrate-vps` local branches; corresponding
+  remotes; `phase3c1b-complete` tag disposition.
+- Structuring patch: introduce `runbooks/`, `architecture/`, `scripts/`
+  top-level directories per Charter §4; gradually promote stable material
+  out of `staging/`.
+- SSH key governance patch (later, if needed for automated sync).
+- Non-FF merge tolerance for Fast Path (GOV-INIT-01 §6 future refinement).
+
+### Non-governance programmes with governance touchpoints
+
+- Archive/storage externalization (Phase 3C-2 architecture review authored;
+  Phase 3D production rollout plan authored). See `PHASE3C2_*` and
+  `PHASE3D_*`.
+- Konomi storage volume handoff. See
+  `HANDOFF_STORAGE_VOLUME_KONOMI_20260704.md`.
+
+## Legacy Next Actions (pre-Charter)
 
 ## Before Any Project Work
 

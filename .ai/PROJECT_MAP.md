@@ -1,4 +1,39 @@
+---
+Charter: v1.1
+Slot: PROJECT_MAP (Charter §6)
+---
+
 # Project Map
+
+## §6 Snapshot (2026-07-06)
+
+Governance layout after GOV-INIT-01 and GOV-GIT-07A:
+
+- **Charter**: `.ai/ENGINEERING_GOVERNANCE_CHARTER.md` (v1.1).
+- **Charter §6 baseline slots**: `.ai/CURRENT_STATUS.md`,
+  `.ai/PROJECT_MAP.md` (this file), `.ai/DECISIONS.md`,
+  `.ai/NEXT_ACTIONS.md`, `.ai/SESSION_LOG.md`.
+- **Canonical index**: `.ai/GOVERNANCE_INDEX.md` — pointer file naming
+  every §6 slot, patch document, handoff, and programme record.
+- **Governance patches**: `GOV_GIT_*.md`, `GOV_INIT_*.md` under `.ai/`.
+- **Programme documents** (non-governance but referenced by governance):
+  `PHASE3*`, `ARCHIVE_*`, `NAS_*`, `HANDOFF_*` under `.ai/`.
+
+Repository ground truth:
+
+- Remote: `git@github.com:honoka056/zawarudo-board.git`
+- Baseline branch: `main`
+- Preservation refs: `origin/vps/master`, `origin/vps/wip`
+- Integration record: `origin/integrate-vps`
+- Working directories on this workstation:
+  `/home/linne056/codex-test/projects/zawarudo-board` (primary),
+  `/tmp/zawarudo-board-integrate` (secondary worktree used during
+  GOV-GIT-05 merge; still checked out at `integrate-vps`).
+
+Material below this section is legacy planning-era content from the
+pre-Charter handoff package. It remains valid as historical context and
+as the current inventory of programme documents, but §6 slot semantics
+are governed by the snapshot above.
 
 ## Handoff Package
 
